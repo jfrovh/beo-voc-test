@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Business English · woordenschattest</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d2330;--muted:#5d6676;--line:#dcd8cf;--accent:#2f5d8a;
+--ok:#1f7a4d;--okbg:#e5f4ec;--bad:#b3261e;--badbg:#fbe9e7;--hint:#8a5a00;--chip:#eef1f5}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--card:#1d2128;--ink:#e8eaee;--muted:#a3abb8;
+--line:#333944;--accent:#7fb0e0;--ok:#5fd19a;--okbg:#17352a;--bad:#ff8a80;--badbg:#3d1d1b;--hint:#e8b85c;--chip:#272c35}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+font-size:19px;line-height:1.45;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+h1{font-size:1.15rem;margin:0;font-weight:650}
+.tabs{display:flex;gap:6px}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);
+border-radius:12px;padding:10px 16px;cursor:pointer;min-height:46px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){button.primary{color:#0e1a26}}
+button.small{padding:6px 12px;min-height:38px;font-size:.9rem}
+button:disabled{opacity:.45}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 22px;margin-bottom:14px}
+.progress{display:flex;gap:14px;flex-wrap:wrap;font-size:.92rem;color:var(--muted);margin-bottom:10px}
+.progress b{color:var(--ink)}
+.bar{height:6px;background:var(--chip);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.bar>div{height:100%;background:var(--accent);width:0}
+.meta{font-size:.82rem;color:var(--muted);margin-bottom:6px}
+.nl{font-size:1.35rem;font-weight:650;margin:2px 0 12px}
+.zin{font-size:1.25rem;margin:0 0 10px;font-style:italic}
+.zin .gap{font-style:normal;display:inline-block;min-width:4.5em;border-bottom:2px solid var(--accent);text-align:center;color:var(--accent)}
+.vorm{display:inline-block;background:var(--chip);border-radius:8px;padding:2px 10px;font-size:.9rem;margin-bottom:10px}
+.pattern{font-family:ui-monospace,Menlo,monospace;font-size:1.25rem;letter-spacing:.12em;margin:4px 0 2px;white-space:pre-wrap}
+.patinfo{font-size:.85rem;color:var(--muted);margin-bottom:12px}
+input[type=text]{width:100%;font-size:1.4rem;padding:12px 14px;border-radius:12px;border:2px solid var(--line);
+background:var(--bg);color:var(--ink);outline:none}
+input[type=text]:focus{border-color:var(--accent)}
+input.ok{border-color:var(--ok);background:var(--okbg)}
+input.bad{border-color:var(--bad);background:var(--badbg)}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.fb{margin-top:14px;border-radius:12px;padding:12px 14px;display:none}
+.fb.ok{display:block;background:var(--okbg);color:var(--ink);border-left:5px solid var(--ok)}
+.fb.bad{display:block;background:var(--badbg);color:var(--ink);border-left:5px solid var(--bad)}
+.fb .t{font-weight:700;margin-bottom:4px}
+.fb.ok .t{color:var(--ok)} .fb.bad .t{color:var(--bad)}
+.hinted{color:var(--hint);font-size:.9rem}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.85rem}
+.later{color:var(--ok);font-weight:600;white-space:nowrap}
+.opt{display:flex;flex-direction:column;gap:10px;margin:10px 0 16px}
+.opt label{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.opt input{width:22px;height:22px}
+.muted{color:var(--muted)}
+.big{font-size:2.2rem;font-weight:700;margin:6px 0}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Business English · woordenschat</h1>
+  <div class="tabs">
+    <button class="small" id="tabTest">Test</button>
+    <button class="small" id="tabFout">Fout beantwoord (<span id="nFout">0</span>)</button>
+  </div>
+</header>
+
+<!-- START -->
+<section id="scrStart" class="card hidden">
+  <div id="resumeBox" class="hidden" style="margin-bottom:16px">
+    <button class="primary" id="btnResume">Verdergaan met je ronde</button>
+    <div class="muted" id="resumeInfo" style="font-size:.9rem;margin-top:6px"></div>
+  </div>
+  <div style="font-weight:650">Kies wat je wil oefenen</div>
+  <div class="opt" id="optSet">
+    <label><input type="radio" name="set" value="all" checked> <span>Alles (<span id="nAll"></span>)</span></label>
+    <label><input type="radio" name="set" value="Money Matters"> <span>Money Matters (<span id="nMM"></span>)</span></label>
+    <label><input type="radio" name="set" value="Economic Trends"> <span>Economic Trends (<span id="nET"></span>)</span></label>
+  </div>
+  <div class="opt">
+    <label><input type="checkbox" id="optRandom" checked> <span>Willekeurige volgorde</span></label>
+  </div>
+  <button class="primary" id="btnStart">Start</button>
+  <p class="muted" style="font-size:.88rem;margin:14px 0 0">Typ het Engelse woord of de uitdrukking en druk op Enter.
+  Hoofdletters tellen niet. Een fout woord komt een paar vragen later terug, tot je het één keer juist hebt.
+  Je voortgang wordt op dit toestel bewaard.</p>
+</section>
+
+<!-- VRAAG -->
+<section id="scrQuiz" class="hidden">
+  <div class="progress">
+    <span>Gedaan <b id="pDone">0</b>/<b id="pTot">0</b></span>
+    <span>Juist bij eerste poging <b id="pFirst">0</b></span>
+    <span>Nog in de wachtrij <b id="pQueue">0</b></span>
+  </div>
+  <div class="bar"><div id="pBar"></div></div>
+  <div class="card">
+    <div class="meta" id="qMeta"></div>
+    <div class="nl" id="qNl"></div>
+    <p class="zin" id="qZin"></p>
+    <div id="qVorm" class="vorm hidden"></div>
+    <div class="pattern" id="qPat"></div>
+    <div class="patinfo" id="qPatInfo"></div>
+    <input type="text" id="answer" autocomplete="off" autocorrect="off" autocapitalize="none"
+      spellcheck="false" enterkeyhint="go" aria-label="Jouw antwoord">
+    <div class="row">
+      <button class="primary" id="btnCheck">Controleer</button>
+      <button id="btnHint">Toon hint</button>
+      <button id="btnNext" class="primary hidden">Volgende</button>
+    </div>
+    <div class="fb" id="fb"></div>
+  </div>
+  <div class="row">
+    <button class="small" id="btnRestart">Opnieuw beginnen</button>
+  </div>
+</section>
+
+<!-- EINDE -->
+<section id="scrEnd" class="card hidden">
+  <div class="muted">Ronde klaar</div>
+  <div class="big" id="eScore"></div>
+  <div id="eInfo" class="muted"></div>
+  <h3 style="margin:18px 0 6px">Fout in deze ronde</h3>
+  <div id="eList"></div>
+  <div class="row" style="margin-top:16px">
+    <button class="primary" id="btnPractice2">Oefen alleen mijn foute woorden</button>
+    <button id="btnHome">Nieuwe ronde kiezen</button>
+  </div>
+</section>
+
+<!-- FOUTENLIJST -->
+<section id="scrFout" class="card hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+    <h3 style="margin:0">Fout beantwoord</h3>
+    <div class="row" style="margin:0">
+      <button class="primary small" id="btnPractice">Oefen alleen mijn foute woorden</button>
+      <button class="small" id="btnClearFout">Lijst wissen</button>
+    </div>
+  </div>
+  <p class="muted" style="font-size:.88rem">Elk woord dat je ooit fout had, blijft hier staan. "Later wel juist" betekent dat je het daarna juist hebt getypt.</p>
+  <div id="foutList"></div>
+  <div class="row"><button class="small" id="btnBack">Terug</button></div>
+</section>
+</div>
+
+<script>
+"use strict";
+const ITEMS = [{"id":"MM-001","bundel":"Money Matters","thema":"Investment","soort":"woord","nl":"aandelen (telbaar: 1 share, 500 shares)","zin":"She bought 500 ___ in Dairy Crest last year.","vorm":"meervoud","antwoord":"shares","alt":[],"uitleg":"share = één aandeel, telbaar; stock = de aandelen als geheel (verzamelwoord).","zn":false},{"id":"MM-002","bundel":"Money Matters","thema":"Investment","soort":"woord","nl":"de aandelen (verzamelwoord, enkelvoud)","zin":"The company's ___ has lost a third of its value this year.","vorm":"","antwoord":"stock","alt":[],"uitleg":"stock is hier één geheel (has); shares zou 'have' vragen.","zn":false},{"id":"MM-003","bundel":"Money Matters","thema":"Investment","soort":"woord","nl":"belang (jouw deel van het bedrijf, vaak in %)","zin":"Time Warner bought a 25.5 percent ___ in the company.","vorm":"","antwoord":"stake","alt":["share"],"uitleg":"a stake in (bedrijf) / a stake of (%); *a 25% share in* mag ook, maar de bundel gebruikt stake (één share = één aandeel).","zn":false},{"id":"MM-004","bundel":"Money Matters","thema":"Investment","soort":"woord","nl":"aandelenbezit, eigen vermogen","zin":"Investors who buy shares own a stake, or ___, in that company.","vorm":"","antwoord":"equity","alt":[],"uitleg":"equity = wat van de eigenaars is; meervoud equities = aandelen.","zn":false},{"id":"MM-005","bundel":"Money Matters","thema":"Investment","soort":"woord","nl":"aandeelhouder","zin":"He is now the biggest ___ in EasyJet.","vorm":"","antwoord":"shareholder","alt":["stockholder"],"uitleg":"the biggest shareholder in a company; AmE ook stockholder.","zn":false},{"id":"MM-006","bundel":"Money Matters","thema":"Investment","soort":"woord","nl":"minderheids- (minder dan de helft van de aandelen)","zin":"As a ___ shareholder, she has little say over the board.","vorm":"","antwoord":"minority","alt":[],"uitleg":"a minority shareholder ↔ the controlling shareholder (heeft de controle).","zn":false},{"id":"MM-007","bundel":"Money Matters","thema":"Investment","soort":"woord","nl":"dividend (deel van de winst voor de aandeelhouders)","zin":"Strong profits allowed the firm to pay shareholders a ___ of 8.5 pence.","vorm":"","antwoord":"dividend","alt":[],"uitleg":"pay shareholders a dividend; a special dividend = een extra dividend.","zn":false},{"id":"MM-008","bundel":"Money Matters","thema":"Investment","soort":"woord","nl":"obligaties (schuldbewijzen)","zin":"Governments and companies issue ___ to borrow money from investors.","vorm":"meervoud","antwoord":"bonds","alt":[],"uitleg":"bond = je leent geld uit aan een staat of bedrijf; share = je wordt mede-eigenaar.","zn":false},{"id":"MM-009","bundel":"Money Matters","thema":"Investment","soort":"woord","nl":"rendementen (van een belegging)","zin":"Bond ___ have risen sharply this week.","vorm":"meervoud","antwoord":"yields","alt":[],"uitleg":"bond yields have risen; a healthy 5.3 per cent yield.","zn":false},{"id":"MM-010","bundel":"Money Matters","thema":"Investment","soort":"woord","nl":"effecten (aandelen en obligaties samen)","zin":"The former banker was charged with ___ fraud.","vorm":"","antwoord":"securities","alt":[],"uitleg":"securities = aandelen + obligaties; altijd meervoud.","zn":false},{"id":"MM-011","bundel":"Money Matters","thema":"Investment","soort":"woord","nl":"beleggen, investeren (in)","zin":"Many pension funds ___ in small, fast-growing firms.","vorm":"","antwoord":"invest","alt":[],"uitleg":"invest in something; het zelfstandig naamwoord is investment.","zn":false},{"id":"MM-012","bundel":"Money Matters","thema":"Investment","soort":"woord","nl":"institutioneel (een pensioenfonds, verzekeraar ...)","zin":"A pension fund is a typical ___ investor.","vorm":"","antwoord":"institutional","alt":[],"uitleg":"an institutional investor ↔ a private investor (een gewone persoon).","zn":false},{"id":"MM-013","bundel":"Money Matters","thema":"Investment","soort":"woord","nl":"bezitten (eigenaar zijn)","zin":"Thousands of small investors ___ shares in the company.","vorm":"","antwoord":"own","alt":[],"uitleg":"own = bezitten; owe = verschuldigd zijn. Eén letter verschil, andere richting.","zn":false},{"id":"MM-014","bundel":"Money Matters","thema":"Investment","soort":"woord","nl":"is verschuldigd (moet nog betalen)","zin":"The company still ___ the bank £80m.","vorm":"3e persoon enkelvoud (-s)","antwoord":"owes","alt":[],"uitleg":"owe – owed – owed = moeten terugbetalen; owns = bezit.","zn":false},{"id":"MM-015","bundel":"Money Matters","thema":"Investment","soort":"woord","nl":"lenen van iemand (je krijgt het geld)","zin":"Small firms often ___ money from the bank to expand.","vorm":"","antwoord":"borrow","alt":[],"uitleg":"borrow FROM: het geld komt naar jou. lend TO: het geld gaat van jou weg.","zn":false},{"id":"MM-016","bundel":"Money Matters","thema":"Investment","soort":"woord","nl":"uitlenen aan iemand (je geeft het geld)","zin":"Banks are less willing to ___ money to small businesses.","vorm":"","antwoord":"lend","alt":["loan"],"uitleg":"lend TO: de bank geeft. borrow FROM: de klant krijgt. (AmE ook: loan als werkwoord.)","zn":false},{"id":"MM-017","bundel":"Money Matters","thema":"Investment","soort":"woord","nl":"leende uit (gaf geld aan)","zin":"Last year the bank ___ £2m to the start-up.","vorm":"verleden tijd","antwoord":"lent","alt":["loaned"],"uitleg":"lend – lent – lent (onregelmatig); niet 'lended'.","zn":false},{"id":"MM-018","bundel":"Money Matters","thema":"Investment","soort":"woord","nl":"(geld) ophalen, aantrekken","zin":"The firm plans to ___ funds by issuing new shares.","vorm":"","antwoord":"raise","alt":[],"uitleg":"raise money / raise funds = geld ophalen (met lijdend voorwerp).","zn":false},{"id":"MM-019","bundel":"Money Matters","thema":"Investment","soort":"woord","nl":"uitgeven (aandelen, obligaties)","zin":"The company will ___ 30 million new shares next month.","vorm":"","antwoord":"issue","alt":[],"uitleg":"companies issue shares and bonds = ze geven ze uit.","zn":false},{"id":"MM-020","bundel":"Money Matters","thema":"Investment","soort":"woord","nl":"zich inkopen in (aandelen kopen van)","zin":"The broker urged its clients to ___ the company.","vorm":"","antwoord":"buy into","alt":[],"uitleg":"buy into a company: buy – bought – bought.","zn":false},{"id":"MM-021","bundel":"Money Matters","thema":"Investment","soort":"woord","nl":"(effecten)makelaar","zin":"A ___ buys and sells shares on behalf of an investor.","vorm":"","antwoord":"broker","alt":["stockbroker"],"uitleg":"broker of stockbroker: koopt en verkoopt voor een belegger.","zn":false},{"id":"MM-022","bundel":"Money Matters","thema":"Investment","soort":"woord","nl":"hedge (hedgefonds: speculatief beleggingsfonds)","zin":"The ___ fund bet that the share price would fall.","vorm":"","antwoord":"hedge","alt":[],"uitleg":"a hedge fund ↔ an investment fund.","zn":false},{"id":"MM-023","bundel":"Money Matters","thema":"Investment","soort":"woord","nl":"geld, middelen (geen beleggingsfondsen hier)","zin":"The company borrowed ___ from the bank for its expansion.","vorm":"meervoud","antwoord":"funds","alt":[],"uitleg":"funds (mv.) = geld, middelen; a fund (enk.) = een fonds.","zn":false},{"id":"MM-024","bundel":"Money Matters","thema":"Investment","soort":"woord","nl":"fonds (fondsbeheerder = ___ manager)","zin":"As a ___ manager, she decides which shares to buy.","vorm":"","antwoord":"fund","alt":[],"uitleg":"fund manager / fund management = fondsbeheerder / fondsbeheer.","zn":false},{"id":"MM-025","bundel":"Money Matters","thema":"Investment","soort":"woord","nl":"risico- (risicokapitaal voor start-ups)","zin":"The start-up was financed by a ___ capital firm.","vorm":"","antwoord":"venture","alt":[],"uitleg":"venture capital = risicokapitaal, ontelbaar.","zn":false},{"id":"MM-026","bundel":"Money Matters","thema":"Investment","soort":"woord","nl":"inbreng (kapitaalinbreng: vers geld erin)","zin":"The airline received a fresh cash ___ of $30m.","vorm":"","antwoord":"injection","alt":[],"uitleg":"a cash injection = vers geld in het bedrijf.","zn":false},{"id":"MM-027","bundel":"Money Matters","thema":"Investment","soort":"woord","nl":"in ruil voor","zin":"The bank gave the loan ___ a stake in the company.","vorm":"","antwoord":"in exchange for","alt":["in return for"],"uitleg":"in exchange for = in return for (synoniemen).","zn":false},{"id":"MM-028","bundel":"Money Matters","thema":"Investment","soort":"woord","nl":"vervaldag (einde van de looptijd)","zin":"The bond pays a fixed sum annually until ___.","vorm":"","antwoord":"maturity","alt":[],"uitleg":"until maturity = tot de obligatie terugbetaald wordt.","zn":false},{"id":"MM-029","bundel":"Money Matters","thema":"Investment","soort":"woord","nl":"hoofdsom (het geleende bedrag zelf)","zin":"You must repay the ___ amount of the loan in full.","vorm":"","antwoord":"principal","alt":[],"uitleg":"principal = het geleende bedrag; interest = de rente erbovenop.","zn":false},{"id":"MM-030","bundel":"Money Matters","thema":"Investment","soort":"afkorting","nl":"rendement op de investering (ROI)","zin":"Managers watch the ___ (ROI) of every project.","vorm":"","antwoord":"return on investment","alt":[],"uitleg":"ROI = return on investment; return ON, niet 'of'.","zn":false},{"id":"MM-031","bundel":"Money Matters","thema":"Stock exchange","soort":"woord","nl":"beurs (stock ___)","zin":"The firm's listing on the stock ___ raised £400m.","vorm":"","antwoord":"market","alt":["exchange"],"uitleg":"stock market = stock exchange = de beurs.","zn":false},{"id":"MM-032","bundel":"Money Matters","thema":"Stock exchange","soort":"woord","nl":"beursgenoteerd (≠ van de staat)","zin":"On its first day as a ___ company, its shares rose 18%.","vorm":"","antwoord":"public","alt":[],"uitleg":"a public company = beursgenoteerd, geen staatsbedrijf (valse vriend).","zn":false},{"id":"MM-033","bundel":"Money Matters","thema":"Stock exchange","soort":"woord","nl":"niet-beursgenoteerd","zin":"A ___ company has fewer shareholders and is not listed.","vorm":"","antwoord":"private","alt":[],"uitleg":"private company ↔ public company.","zn":false},{"id":"MM-034","bundel":"Money Matters","thema":"Stock exchange","soort":"woord","nl":"ging (naar de beurs: ___ public)","zin":"Google ___ public in August 2004.","vorm":"verleden tijd","antwoord":"went","alt":[],"uitleg":"go public = naar de beurs gaan; go – went – gone.","zn":false},{"id":"MM-035","bundel":"Money Matters","thema":"Stock exchange","soort":"woord","nl":"naar de beurs gebracht","zin":"The firm was ___ on the London stock market in 1999.","vorm":"voltooid deelwoord","antwoord":"floated","alt":[],"uitleg":"float a company = naar de beurs brengen; de beursgang = flotation.","zn":false},{"id":"MM-036","bundel":"Money Matters","thema":"Stock exchange","soort":"woord","nl":"beursgang","zin":"The stock market ___ raised £500m for the group.","vorm":"","antwoord":"flotation","alt":[],"uitleg":"a stock market flotation = beursgang (ook IPO).","zn":false},{"id":"MM-037","bundel":"Money Matters","thema":"Stock exchange","soort":"afkorting","nl":"beursintroductie (IPO)","zin":"Investors snapped up the shares sold in the ___ (IPO).","vorm":"","antwoord":"initial public offering","alt":[],"uitleg":"IPO = initial public offering = beursintroductie.","zn":false},{"id":"MM-038","bundel":"Money Matters","thema":"Stock exchange","soort":"woord","nl":"beursgenoteerd","zin":"It is New Zealand's biggest ___ company.","vorm":"","antwoord":"listed","alt":[],"uitleg":"listed on the Nasdaq = genoteerd op de Nasdaq.","zn":false},{"id":"MM-039","bundel":"Money Matters","thema":"Stock exchange","soort":"woord","nl":"werd verhandeld (aan een koers)","zin":"The shares ___ at $64.52 in New York yesterday.","vorm":"verleden tijd","antwoord":"traded","alt":[],"uitleg":"trade at $64.52 = verhandeld worden aan die koers.","zn":false},{"id":"MM-040","bundel":"Money Matters","thema":"Stock exchange","soort":"woord","nl":"handels- (marktomstandigheden = ___ conditions)","zin":"Retailers were hit by tough ___ conditions on the High Street.","vorm":"","antwoord":"trading","alt":[],"uitleg":"tough trading conditions = moeilijke marktomstandigheden.","zn":false},{"id":"MM-041","bundel":"Money Matters","thema":"Stock exchange","soort":"woord","nl":"wisselden (van eigenaar: ___ hands)","zin":"Some 14 million shares ___ hands on the first day.","vorm":"verleden tijd","antwoord":"changed","alt":[],"uitleg":"change hands = van eigenaar wisselen, verhandeld worden.","zn":false},{"id":"MM-042","bundel":"Money Matters","thema":"Stock exchange","soort":"woord","nl":"sloot (slotkoers)","zin":"The shares ___ at 352p, up 4% on the day.","vorm":"verleden tijd","antwoord":"closed","alt":[],"uitleg":"close at 352p = slotkoers 352p; stand at = noteren op (op dat moment).","zn":false},{"id":"MM-043","bundel":"Money Matters","thema":"Stock exchange","soort":"woord","nl":"noteerde (stond op)","zin":"By midday the shares ___ 2 per cent lower at 360.75p.","vorm":"verleden tijd","antwoord":"stood","alt":[],"uitleg":"stand – stood – stood; stand at = noteren op.","zn":false},{"id":"MM-044","bundel":"Money Matters","thema":"Stock exchange","soort":"woord","nl":"won (koerswinst)","zin":"Shares in BP ___ 1.1 percent yesterday.","vorm":"verleden tijd","antwoord":"gained","alt":[],"uitleg":"gain = stijgen, winnen (koers); posted strong gains.","zn":false},{"id":"MM-045","bundel":"Money Matters","thema":"Stock exchange","soort":"woord","nl":"verloor","zin":"The shares ___ a third of their value in a year.","vorm":"verleden tijd","antwoord":"lost","alt":[],"uitleg":"lose – lost – lost; loss = het verlies (zn.).","zn":false},{"id":"MM-046","bundel":"Money Matters","thema":"Stock exchange","soort":"woord","nl":"koers (aandelenkoers = share ___)","zin":"The firm's share ___ fell $5 after the ruling.","vorm":"","antwoord":"price","alt":[],"uitleg":"share price = stock price = aandelenkoers.","zn":false},{"id":"MM-047","bundel":"Money Matters","thema":"Stock exchange","soort":"afkorting","nl":"winst per aandeel (EPS)","zin":"Analysts expect ___ (EPS) of 33 cents.","vorm":"","antwoord":"earnings per share","alt":[],"uitleg":"EPS = earnings per share.","zn":false},{"id":"MM-048","bundel":"Money Matters","thema":"Stock exchange","soort":"woord","nl":"degelijk, betrouwbaar topaandeel","zin":"Shell is a classic ___ company.","vorm":"","antwoord":"blue chip","alt":[],"uitleg":"a blue chip / UK blue-chip companies.","zn":false},{"id":"MM-049","bundel":"Money Matters","thema":"Stock exchange","soort":"woord","nl":"inkoop (van eigen aandelen)","zin":"The board launched a share ___ worth £1bn.","vorm":"","antwoord":"buy-back","alt":[],"uitleg":"a share buy-back = het bedrijf koopt eigen aandelen terug.","zn":true},{"id":"MM-050","bundel":"Money Matters","thema":"Stock exchange","soort":"woord","nl":"index (beursindex)","zin":"The FTSE 100 is the best-known stock ___ in London.","vorm":"","antwoord":"index","alt":[],"uitleg":"a stock index = één getal voor een groep aandelen.","zn":false},{"id":"MM-051","bundel":"Money Matters","thema":"Stock exchange","soort":"woord","nl":"dochteronderneming","zin":"The bank sold its insurance ___ to a rival.","vorm":"","antwoord":"subsidiary","alt":[],"uitleg":"subsidiary = dochteronderneming; géén beursterm (odd one out in Set I).","zn":false},{"id":"MM-052","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"zicht- (zichtrekening = ___ account)","zin":"Your salary is paid into your ___ account.","vorm":"","antwoord":"current","alt":[],"uitleg":"current account = zichtrekening; savings account = spaarrekening.","zn":false},{"id":"MM-053","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"spaar- (spaarrekening)","zin":"Put the money you don't need in a ___ account.","vorm":"","antwoord":"savings","alt":[],"uitleg":"savings account: savings met -s.","zn":false},{"id":"MM-054","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"gestort","zin":"The cheque was ___ into her current account.","vorm":"voltooid deelwoord","antwoord":"deposited","alt":[],"uitleg":"deposit = storten; withdraw = afhalen.","zn":false},{"id":"MM-055","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"(geld) afhalen","zin":"You can ___ cash from any ATM in the country.","vorm":"","antwoord":"withdraw","alt":[],"uitleg":"withdraw – withdrew – withdrawn; deposit = het omgekeerde.","zn":false},{"id":"MM-056","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"(geld)opname","zin":"Most banks set a daily cash ___ limit.","vorm":"","antwoord":"withdrawal","alt":[],"uitleg":"a cash withdrawal limit; withdrawal = zn., withdraw = ww.","zn":false},{"id":"MM-057","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"overschrijven","zin":"I'll ___ the money to your savings account tonight.","vorm":"","antwoord":"transfer","alt":[],"uitleg":"transfer money to an account; pay by bank transfer.","zn":false},{"id":"MM-058","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"afgehouden","zin":"The monthly fee will be ___ from your account.","vorm":"voltooid deelwoord","antwoord":"deducted","alt":["debited"],"uitleg":"deduct from = afhouden van.","zn":false},{"id":"MM-059","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"(rekening)afschriften","zin":"Carefully check your bank ___ every month.","vorm":"meervoud","antwoord":"statements","alt":[],"uitleg":"bank statement = rekeningafschrift.","zn":false},{"id":"MM-060","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"domiciliëring (direct ___)","zin":"I pay my phone bill by direct ___.","vorm":"","antwoord":"debit","alt":[],"uitleg":"direct debit = domiciliëring; standing order = doorlopende opdracht.","zn":false},{"id":"MM-061","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"doorlopende (opdracht: ___ order)","zin":"Set up a ___ order to pay your rent every month.","vorm":"","antwoord":"standing","alt":[],"uitleg":"standing order = vast bedrag op vaste dag; direct debit = de schuldeiser haalt het af.","zn":false},{"id":"MM-062","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"lening (≠ loon)","zin":"She took out a bank ___ to buy a car.","vorm":"","antwoord":"loan","alt":[],"uitleg":"loan = lening (valse vriend: niet 'loon', dat is wage/salary).","zn":false},{"id":"MM-063","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"nam (een lening, verzekering)","zin":"They ___ a mortgage to buy their flat.","vorm":"verleden tijd","antwoord":"took out","alt":[],"uitleg":"take out a loan / a mortgage / insurance; take – took – taken.","zn":false},{"id":"MM-064","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"hypotheek(lening)","zin":"A fixed-rate ___ protects you from rising interest rates.","vorm":"","antwoord":"mortgage","alt":[],"uitleg":"take out a mortgage; de t spreek je niet uit.","zn":false},{"id":"MM-065","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"kredietverstrekker","zin":"Nationwide is a major High Street ___.","vorm":"","antwoord":"lender","alt":[],"uitleg":"lender = wie uitleent; borrower = wie leent.","zn":false},{"id":"MM-066","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"lenen (leenkosten = ___ costs)","zin":"Higher interest rates mean higher ___ costs for firms.","vorm":"","antwoord":"borrowing","alt":[],"uitleg":"borrowing costs = the cost of borrowing.","zn":false},{"id":"MM-067","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"rente (rentevoet = ___ rate)","zin":"The Bank of England kept the ___ rate at 2%.","vorm":"","antwoord":"interest","alt":[],"uitleg":"interest rate = rentevoet; interest payments = rentebetalingen.","zn":false},{"id":"MM-068","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"betalingen (rentebetalingen)","zin":"Struggling firms find it hard to meet interest ___.","vorm":"meervoud","antwoord":"payments","alt":[],"uitleg":"meet interest payments = de rente kunnen betalen.","zn":false},{"id":"MM-069","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"basis- (basisrente)","zin":"Mortgage holders welcomed a cut in the ___ rate.","vorm":"","antwoord":"base","alt":["bank"],"uitleg":"base rate = basisrente van de centrale bank.","zn":false},{"id":"MM-070","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"verhoging (renteverhoging: rate ___)","zin":"Markets expect an interest rate ___ of 0.25 percent.","vorm":"","antwoord":"hike","alt":["rise"],"uitleg":"rate hike = rate rise = renteverhoging; rate cut = renteverlaging.","zn":false},{"id":"MM-071","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"verlagingen (renteverlagingen)","zin":"Exporters are calling for rate ___ to weaken the currency.","vorm":"meervoud","antwoord":"cuts","alt":[],"uitleg":"rate cuts ↔ rate hikes.","zn":false},{"id":"MM-072","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"onveranderd (voorlopig)","zin":"The central bank left interest rates ___ at 2%.","vorm":"","antwoord":"on hold","alt":["unchanged"],"uitleg":"keep / leave rates on hold = de rente niet veranderen.","zn":false},{"id":"MM-073","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"stijgen (vanzelf)","zin":"Economists warn that interest rates may ___ again next year.","vorm":"","antwoord":"rise","alt":[],"uitleg":"rise = vanzelf stijgen, zonder lijdend voorwerp; raise = iets verhogen.","zn":false},{"id":"MM-074","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"verhogen (iemand verhoogt iets)","zin":"The Fed may ___ interest rates again in March.","vorm":"","antwoord":"raise","alt":[],"uitleg":"raise + lijdend voorwerp (raise rates); rise gebeurt vanzelf.","zn":false},{"id":"MM-075","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"stegen (vanzelf)","zin":"Interest rates ___ three times last year.","vorm":"verleden tijd","antwoord":"rose","alt":[],"uitleg":"rise – rose – risen (onregelmatig); raise – raised – raised.","zn":false},{"id":"MM-076","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"verhoogde","zin":"The bank ___ its rates by a quarter point.","vorm":"verleden tijd","antwoord":"raised","alt":[],"uitleg":"raise – raised – raised: iemand doet het (lijdend voorwerp: its rates).","zn":false},{"id":"MM-077","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"verlaagde","zin":"The Bank of England ___ interest rates last week.","vorm":"verleden tijd","antwoord":"cut","alt":[],"uitleg":"cut – cut – cut: drie keer dezelfde vorm.","zn":false},{"id":"MM-078","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"eenheids- (eenheidsmunt)","zin":"Britain never joined the ___ currency.","vorm":"","antwoord":"single","alt":[],"uitleg":"the single currency = de euro.","zn":false},{"id":"MM-079","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"wissel- (wisselkoers)","zin":"The euro-dollar ___ rate hit a new low.","vorm":"","antwoord":"exchange","alt":[],"uitleg":"exchange rate = wisselkoers; interest rate = rentevoet.","zn":false},{"id":"MM-080","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"score (kredietwaardigheid: credit ___)","zin":"With a poor credit ___, it is hard to get a loan.","vorm":"","antwoord":"rating","alt":["record","history","score"],"uitleg":"an excellent / a poor credit rating.","zn":false},{"id":"MM-081","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"verzekering (levensverzekering)","zin":"He took out life ___ to protect his family.","vorm":"","antwoord":"insurance","alt":[],"uitleg":"life insurance, ontelbaar: geen 'an insurance'.","zn":false},{"id":"MM-082","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"vermogens- (vermogensbeheer)","zin":"The bank sold its ___ management arm.","vorm":"","antwoord":"asset","alt":[],"uitleg":"asset management = vermogensbeheer.","zn":false},{"id":"MM-083","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"financiering (ontelbaar)","zin":"If you need ___ to fund growth, talk to your bank first.","vorm":"","antwoord":"finance","alt":["funding"],"uitleg":"finance = financiering (ontelbaar); funding mag ook.","zn":false},{"id":"MM-084","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"winstgevend (in the ___)","zin":"After two bad years, the airline swung back into the ___.","vorm":"","antwoord":"black","alt":[],"uitleg":"in the black = winst; in the red = verlies.","zn":false},{"id":"MM-085","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"verlieslatend (in the ___)","zin":"Cisco sank into the ___ last quarter.","vorm":"","antwoord":"red","alt":[],"uitleg":"in / into the red = verlies; in the black = winst.","zn":false},{"id":"MM-086","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"kwijtschelden (een schuld)","zin":"The banks agreed to ___ £80m of debt.","vorm":"","antwoord":"waive","alt":["write off"],"uitleg":"waive debt = kwijtschelden, in return for control of the company.","zn":false},{"id":"MM-087","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"terugbetalen","zin":"Students can ___ the loan after they graduate.","vorm":"","antwoord":"pay back","alt":["pay off","repay"],"uitleg":"pay back / pay off a loan; pay – paid – paid.","zn":false},{"id":"MM-088","bundel":"Money Matters","thema":"Finance and banking","soort":"woord","nl":"instellingen (financiële instellingen)","zin":"Banks and other financial ___ must report suspicious payments.","vorm":"meervoud","antwoord":"institutions","alt":[],"uitleg":"financial institutions = banken, verzekeraars ...","zn":false},{"id":"ET-001","bundel":"Economic Trends","thema":"1 Reporting results","soort":"woord","nl":"boekte (winst of verlies)","zin":"The bank ___ a loss of more than $12 billion.","vorm":"verleden tijd","antwoord":"posted","alt":[],"uitleg":"post a profit / a loss = boeken.","zn":false},{"id":"ET-002","bundel":"Economic Trends","thema":"1 Reporting results","soort":"woord","nl":"maakte bekend, onthulde","zin":"The carmaker ___ that it is in merger talks.","vorm":"verleden tijd","antwoord":"revealed","alt":["reported"],"uitleg":"reveal: een onderwerp maakt iets bekend; emerge: het nieuws komt zelf boven.","zn":false},{"id":"ET-003","bundel":"Economic Trends","thema":"1 Reporting results","soort":"woord","nl":"bleek, kwam aan het licht","zin":"It ___ that the firm had inflated its profits.","vorm":"verleden tijd","antwoord":"emerged","alt":[],"uitleg":"it emerged that ... (zonder lijdend voorwerp); reveal heeft wel een onderwerp dat bekendmaakt.","zn":false},{"id":"ET-004","bundel":"Economic Trends","thema":"1 Reporting results","soort":"woord","nl":"enquête","zin":"A new ___ of 2,000 shoppers suggests confidence is falling.","vorm":"","antwoord":"survey","alt":["study"],"uitleg":"a survey of = een enquête bij; the survey found that ...","zn":false},{"id":"ET-005","bundel":"Economic Trends","thema":"1 Reporting results","soort":"woord","nl":"bewijs (ontelbaar)","zin":"The figures provide further ___ that sales are falling.","vorm":"","antwoord":"evidence","alt":[],"uitleg":"evidence is ontelbaar: nooit 'evidences'.","zn":false},{"id":"ET-006","bundel":"Economic Trends","thema":"1 Reporting results","soort":"woord","nl":"winst, inkomsten (van een bedrijf)","zin":"Apple's second-quarter ___ rose 12%.","vorm":"","antwoord":"earnings","alt":[],"uitleg":"earnings altijd meervoud; second-quarter earnings.","zn":false},{"id":"ET-007","bundel":"Economic Trends","thema":"1 Reporting results","soort":"woord","nl":"omzet","zin":"Group ___ slipped 2% to 9.79bn euros.","vorm":"","antwoord":"turnover","alt":[],"uitleg":"turnover = omzet (BrE); revenue(s) mag ook in het Engels, maar begint niet met t.","zn":false},{"id":"ET-008","bundel":"Economic Trends","thema":"1 Reporting results","soort":"woord","nl":"vóór belasting","zin":"The group reported ___ profits of £1.2bn.","vorm":"","antwoord":"pre-tax","alt":[],"uitleg":"pre-tax profits = winst vóór belasting.","zn":false},{"id":"ET-009","bundel":"Economic Trends","thema":"1 Reporting results","soort":"woord","nl":"per kwartaal, kwartaal-","zin":"The company publishes its ___ earnings in April.","vorm":"","antwoord":"quarterly","alt":[],"uitleg":"quarterly zonder rangtelwoord; met rangtelwoord: first-quarter earnings.","zn":false},{"id":"ET-010","bundel":"Economic Trends","thema":"1 Reporting results","soort":"woord","nl":"ooit opgetekend","zin":"It was one of the lowest figures ___.","vorm":"","antwoord":"on record","alt":[],"uitleg":"on record = ooit gemeten; on the record = officieel, citeerbaar.","zn":false},{"id":"ET-011","bundel":"Economic Trends","thema":"1 Reporting results","soort":"woord","nl":"vertrouwen (consumentenvertrouwen)","zin":"Lower petrol prices boosted consumer ___.","vorm":"","antwoord":"confidence","alt":[],"uitleg":"consumer confidence; confident = bn.","zn":false},{"id":"ET-012","bundel":"Economic Trends","thema":"1 Reporting results","soort":"woord","nl":"stijgende (beurs: a ___ market)","zin":"In a ___ market, prices are in an upward trend.","vorm":"","antwoord":"bull","alt":[],"uitleg":"bull stoot zijn hoorns omhoog = stijgend; bear slaat naar beneden = dalend.","zn":false},{"id":"ET-013","bundel":"Economic Trends","thema":"1 Reporting results","soort":"woord","nl":"dalende (beurs: a ___ market)","zin":"In a ___ market, share prices keep dropping.","vorm":"","antwoord":"bear","alt":[],"uitleg":"bear slaat met zijn klauw naar beneden = dalend; bull = stijgend.","zn":false},{"id":"ET-014","bundel":"Economic Trends","thema":"2 Downward trends","soort":"woord","nl":"daalde licht","zin":"Sales ___ 1.5% in October as shoppers stayed at home.","vorm":"verleden tijd","antwoord":"slipped","alt":["slid"],"uitleg":"slip = een beetje wegglijden (klein); slump = kelderen (groot).","zn":false},{"id":"ET-015","bundel":"Economic Trends","thema":"2 Downward trends","soort":"woord","nl":"korte, kleine daling","zin":"After a ___ in annual profits, the group expects growth again.","vorm":"","antwoord":"dip","alt":["drop","decline","downturn"],"uitleg":"a dip = even dalen en weer op.","zn":false},{"id":"ET-016","bundel":"Economic Trends","thema":"2 Downward trends","soort":"woord","nl":"zijn gekelderd (zeer sterk gedaald)","zin":"Steel prices have ___ since the summer.","vorm":"voltooid deelwoord","antwoord":"plummeted","alt":["plunged"],"uitleg":"plummet = vrije val (sterkst); spelling: dubbele m, enkele t → plummeted (niet plummetted).","zn":false},{"id":"ET-017","bundel":"Economic Trends","thema":"2 Downward trends","soort":"woord","nl":"sterke daling (zn.)","zin":"The profit warning caused a ___ in the share price.","vorm":"","antwoord":"plunge","alt":[],"uitleg":"a plunge in = een sterke daling; plunge kan ook ww. zijn.","zn":false},{"id":"ET-018","bundel":"Economic Trends","thema":"2 Downward trends","soort":"woord","nl":"kelderde (daalde sterk)","zin":"Profits ___ 20% in the second half.","vorm":"verleden tijd","antwoord":"slumped","alt":["sank"],"uitleg":"slump = sterk dalen; slip = licht dalen.","zn":false},{"id":"ET-019","bundel":"Economic Trends","thema":"2 Downward trends","soort":"woord","nl":"verloor (koers)","zin":"Shares in the bank ___ 3.5% yesterday.","vorm":"verleden tijd","antwoord":"shed","alt":["slid","sank","slipped","slumped"],"uitleg":"shed – shed – shed; ook: shed workers = banen schrappen.","zn":false},{"id":"ET-020","bundel":"Economic Trends","thema":"2 Downward trends","soort":"woord","nl":"terrein (___ verliezen)","zin":"The firm is losing ___ to its Japanese rivals.","vorm":"","antwoord":"ground","alt":[],"uitleg":"lose ground to = terrein verliezen aan.","zn":false},{"id":"ET-021","bundel":"Economic Trends","thema":"2 Downward trends","soort":"woord","nl":"kromp","zin":"The economy ___ by 0.3% in the third quarter.","vorm":"verleden tijd","antwoord":"shrank","alt":[],"uitleg":"shrink – shrank – shrunk; verleden tijd = shrank, *shrunk* is het voltooid deelwoord.","zn":false},{"id":"ET-022","bundel":"Economic Trends","thema":"2 Downward trends","soort":"woord","nl":"verminderd (iemand doet het)","zin":"The company has ___ its debt by 80 percent.","vorm":"voltooid deelwoord","antwoord":"reduced","alt":[],"uitleg":"reduce + lijdend voorwerp (its debt); decline gebeurt vanzelf.","zn":false},{"id":"ET-023","bundel":"Economic Trends","thema":"2 Downward trends","soort":"woord","nl":"gedaald (vanzelf)","zin":"Domestic debt has ___ for the third year in a row.","vorm":"voltooid deelwoord","antwoord":"declined","alt":["dropped","dipped","dwindled","decreased","fallen"],"uitleg":"decline zonder lijdend voorwerp; reduce = iemand verlaagt iets.","zn":false},{"id":"ET-024","bundel":"Economic Trends","thema":"2 Downward trends","soort":"woord","nl":"dieptepunt (zn.)","zin":"The dollar hit a three-month ___ against the yen.","vorm":"","antwoord":"low","alt":[],"uitleg":"a three-month low (zn.); down = bijwoord (down 2%).","zn":false},{"id":"ET-025","bundel":"Economic Trends","thema":"2 Downward trends","soort":"woord","nl":"lager (bijwoord)","zin":"Profit was £117m, ___ from £550m a year earlier.","vorm":"","antwoord":"down","alt":[],"uitleg":"down from = vorige waarde; down by = het verschil.","zn":false},{"id":"ET-026","bundel":"Economic Trends","thema":"2 Downward trends","soort":"woord","nl":"sterk, steil","zin":"Analysts warned of a ___ decline in profits.","vorm":"","antwoord":"steep","alt":["sharp","severe","significant"],"uitleg":"a steep / sharp decline; slight = licht.","zn":false},{"id":"ET-027","bundel":"Economic Trends","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"vertraging","zin":"Retailers fear a ___ in consumer spending.","vorm":"","antwoord":"slowdown","alt":["slump"],"uitleg":"a slowdown in (zn., één woord); slow down = ww. (twee woorden).","zn":true},{"id":"ET-028","bundel":"Economic Trends","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"faillissement","zin":"The airline filed for ___ in May.","vorm":"","antwoord":"bankruptcy","alt":[],"uitleg":"file for bankruptcy; bankrupt = bn. (go bankrupt).","zn":false},{"id":"ET-029","bundel":"Economic Trends","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"failliet (informeel: go ___)","zin":"The travel group went ___ four years ago.","vorm":"","antwoord":"bust","alt":["bankrupt"],"uitleg":"go bust (informeel) = go bankrupt.","zn":false},{"id":"ET-030","bundel":"Economic Trends","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"verlieslatend","zin":"The chain will close 40 ___ stores.","vorm":"","antwoord":"loss-making","alt":[],"uitleg":"loss-making = verlieslatend (met koppelteken, vóór een zn.).","zn":false},{"id":"ET-031","bundel":"Economic Trends","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"noodlijdend","zin":"The ___ company asked its banks for more time.","vorm":"","antwoord":"struggling","alt":[],"uitleg":"struggling = noodlijdend; struggle to survive = worstelen om te overleven.","zn":false},{"id":"ET-032","bundel":"Economic Trends","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"zonder ... vallen (opraken)","zin":"The airline could ___ cash by March.","vorm":"","antwoord":"run out of","alt":[],"uitleg":"run out of cash / money / steam; run into problems = iets anders.","zn":false},{"id":"ET-033","bundel":"Economic Trends","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"kostenbesparend","zin":"The group announced new ___ measures.","vorm":"","antwoord":"cost-cutting","alt":["cost-saving"],"uitleg":"cost-cutting vóór een zn.; cuts = het zn. (job cuts).","zn":false},{"id":"ET-034","bundel":"Economic Trends","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"fors geschrapt","zin":"The carmaker has ___ 13,000 jobs.","vorm":"voltooid deelwoord","antwoord":"slashed","alt":["shed"],"uitleg":"slash = fors verlagen of schrappen (iemand doet het); crash = iets stort in.","zn":false},{"id":"ET-035","bundel":"Economic Trends","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"ontslaan","zin":"The firm was forced to ___ 8,500 employees.","vorm":"","antwoord":"lay off","alt":[],"uitleg":"lay off – laid off – laid off.","zn":false},{"id":"ET-036","bundel":"Economic Trends","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"herstructurering(s-)","zin":"The board unveiled a ___ plan to save the group.","vorm":"","antwoord":"restructuring","alt":["rescue","recovery"],"uitleg":"restructuring vóór een zn.; restructure = ww.","zn":false},{"id":"ET-037","bundel":"Economic Trends","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"waarschuwing (winstwaarschuwing)","zin":"Shares fell after the retailer issued a profit ___.","vorm":"","antwoord":"warning","alt":[],"uitleg":"issue a profit warning.","zn":false},{"id":"ET-038","bundel":"Economic Trends","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"getroffen","zin":"Sales were ___ by tough competition.","vorm":"voltooid deelwoord","antwoord":"hit","alt":["hurt","harmed"],"uitleg":"be hit by = getroffen worden door; hit – hit – hit.","zn":false},{"id":"ET-039","bundel":"Economic Trends","thema":"4 Upward trends","soort":"woord","nl":"steeg (klom)","zin":"Shares ___ 0.6 percent to 42.4 euros.","vorm":"verleden tijd","antwoord":"climbed","alt":[],"uitleg":"climb = gewoon stijgen; jump/surge = sterk.","zn":false},{"id":"ET-040","bundel":"Economic Trends","thema":"4 Upward trends","soort":"woord","nl":"sprong (sterke stijging, zn.)","zin":"The group reported a 20% ___ in pre-tax profits.","vorm":"","antwoord":"jump","alt":[],"uitleg":"a jump in profits; jump kan ook ww. zijn.","zn":false},{"id":"ET-041","bundel":"Economic Trends","thema":"4 Upward trends","soort":"woord","nl":"sterke stijging (zn.)","zin":"A ___ in oil prices hit airline shares.","vorm":"","antwoord":"surge","alt":["spike"],"uitleg":"a surge in = sterke stijging; spike = plotse piek.","zn":false},{"id":"ET-042","bundel":"Economic Trends","thema":"4 Upward trends","soort":"woord","nl":"zijn de hoogte ingeschoten","zin":"House prices have ___ by 25% in two years.","vorm":"voltooid deelwoord","antwoord":"soared","alt":["surged","shot up"],"uitleg":"soar is alleen ww. (geen 'a soar').","zn":false},{"id":"ET-043","bundel":"Economic Trends","thema":"4 Upward trends","soort":"woord","nl":"hoogtepunt (zn.)","zin":"Oil hit a record ___ of $70.88 a barrel.","vorm":"","antwoord":"high","alt":[],"uitleg":"a record high (zn.); niet 'height'.","zn":false},{"id":"ET-044","bundel":"Economic Trends","thema":"4 Upward trends","soort":"woord","nl":"niveaus, peil","zin":"Car sales are at record ___.","vorm":"meervoud","antwoord":"levels","alt":["highs"],"uitleg":"at record levels; niet 'stages'.","zn":false},{"id":"ET-045","bundel":"Economic Trends","thema":"4 Upward trends","soort":"woord","nl":"ongewijzigd","zin":"The base rate remained ___ at 0.5%.","vorm":"","antwoord":"unchanged","alt":["steady","stable"],"uitleg":"remain unchanged = gelijk blijven.","zn":false},{"id":"ET-046","bundel":"Economic Trends","thema":"4 Upward trends","soort":"woord","nl":"steeg lichtjes (___ higher)","zin":"Prices ___ higher on Friday, gaining just 0.1% in quiet trading.","vorm":"verleden tijd","antwoord":"edged","alt":[],"uitleg":"edge higher / edge up = een randje hoger; edge down = lichtjes dalen.","zn":false},{"id":"ET-047","bundel":"Economic Trends","thema":"4 Upward trends","soort":"woord","nl":"kwartpunt (0,25 procentpunt)","zin":"The bank announced a ___ rise in interest rates.","vorm":"","antwoord":"quarter-point","alt":[],"uitleg":"a quarter-point rise = +0,25 procentpunt.","zn":false},{"id":"ET-048","bundel":"Economic Trends","thema":"4 Upward trends","soort":"woord","nl":"gestegen (vanzelf)","zin":"Prices have ___ by 60% in a decade.","vorm":"voltooid deelwoord","antwoord":"risen","alt":[],"uitleg":"rise – rose – risen; raise – raised – raised.","zn":false},{"id":"ET-049","bundel":"Economic Trends","thema":"4 Upward trends","soort":"woord","nl":"stijging (zn.)","zin":"Profits showed a 17% ___ on last year.","vorm":"","antwoord":"increase","alt":["improvement"],"uitleg":"an increase on last year = vergeleken met; an increase in = wat stijgt.","zn":false},{"id":"ET-050","bundel":"Economic Trends","thema":"4 Upward trends","soort":"woord","nl":"steeg","zin":"Prices ___ by around £3,500 last year.","vorm":"verleden tijd","antwoord":"went up","alt":[],"uitleg":"go up – went up – gone up.","zn":false},{"id":"ET-051","bundel":"Economic Trends","thema":"5 Growth and recovery","soort":"woord","nl":"herstel (zn.)","zin":"Low rates should keep the economic ___ on track.","vorm":"","antwoord":"recovery","alt":[],"uitleg":"recovery = zn.; recover = ww.","zn":false},{"id":"ET-052","bundel":"Economic Trends","thema":"5 Growth and recovery","soort":"woord","nl":"opveren, herstellen","zin":"The economy should ___ next year from a deep slump.","vorm":"","antwoord":"rebound","alt":["recover"],"uitleg":"rebound from = opveren na.","zn":false},{"id":"ET-053","bundel":"Economic Trends","thema":"5 Growth and recovery","soort":"woord","nl":"opleving","zin":"Economists expect a ___ in activity next year.","vorm":"","antwoord":"pick-up","alt":[],"uitleg":"a pick-up in (zn., koppelteken); pick up = ww.","zn":true},{"id":"ET-054","bundel":"Economic Trends","thema":"5 Growth and recovery","soort":"woord","nl":"verbetering","zin":"This is a significant ___ on the previous year.","vorm":"","antwoord":"improvement","alt":["increase"],"uitleg":"an improvement on = vergeleken met het vorige jaar.","zn":false},{"id":"ET-055","bundel":"Economic Trends","thema":"5 Growth and recovery","soort":"woord","nl":"gestimuleerd, een duw gegeven","zin":"Profits were ___ by a rise in sales.","vorm":"voltooid deelwoord","antwoord":"boosted","alt":[],"uitleg":"boost = een duw omhoog geven.","zn":false},{"id":"ET-056","bundel":"Economic Trends","thema":"5 Growth and recovery","soort":"woord","nl":"winstgevendheid","zin":"After three bad years, the airline returned to ___.","vorm":"","antwoord":"profitability","alt":["profit"],"uitleg":"return to profitability (zn.); profitable = bn.","zn":false},{"id":"ET-057","bundel":"Economic Trends","thema":"5 Growth and recovery","soort":"woord","nl":"maakte (winst)","zin":"The group ___ a profit of $1.7bn last year.","vorm":"verleden tijd","antwoord":"made","alt":[],"uitleg":"make a profit (niet 'do'); make – made – made.","zn":false},{"id":"ET-058","bundel":"Economic Trends","thema":"5 Growth and recovery","soort":"woord","nl":"stabiel","zin":"Unemployment held ___ at 5.6%.","vorm":"","antwoord":"steady","alt":["stable"],"uitleg":"hold steady = stabiel blijven; steady growth = gestage groei.","zn":false},{"id":"ET-059","bundel":"Economic Trends","thema":"5 Growth and recovery","soort":"woord","nl":"traag, moeizaam","zin":"Global growth remains ___ despite low interest rates.","vorm":"","antwoord":"sluggish","alt":["slow","subdued","stagnant"],"uitleg":"sluggish = traag; robust = krachtig.","zn":false},{"id":"ET-060","bundel":"Economic Trends","thema":"5 Growth and recovery","soort":"woord","nl":"krachtig","zin":"Analysts point to ___ growth in Asia.","vorm":"","antwoord":"robust","alt":["rapid"],"uitleg":"robust growth; sluggish = het omgekeerde.","zn":false},{"id":"ET-061","bundel":"Economic Trends","thema":"5 Growth and recovery","soort":"woord","nl":"spoor (op schema: on ___)","zin":"After the crisis, the company is back on ___.","vorm":"","antwoord":"track","alt":[],"uitleg":"back on track = de trein staat terug op het spoor.","zn":false},{"id":"ET-062","bundel":"Economic Trends","thema":"5 Growth and recovery","soort":"woord","nl":"doelstellingen","zin":"The firm failed to meet its sales ___.","vorm":"meervoud","antwoord":"targets","alt":[],"uitleg":"meet / hit targets = doelstellingen halen.","zn":false},{"id":"ET-063","bundel":"Economic Trends","thema":"6 Forecasts and estimates","soort":"woord","nl":"voorspeld","zin":"Growth is ___ to slow next year.","vorm":"voltooid deelwoord","antwoord":"forecast","alt":["predicted","projected"],"uitleg":"forecast – forecast – forecast; niet 'forecasted' (zegt de sleutel van de bundel).","zn":false},{"id":"ET-064","bundel":"Economic Trends","thema":"6 Forecasts and estimates","soort":"woord","nl":"schattingen","zin":"Quarterly profits beat analysts' ___.","vorm":"meervoud","antwoord":"estimates","alt":["expectations"],"uitleg":"beat estimates / expectations = beter dan verwacht.","zn":false},{"id":"ET-065","bundel":"Economic Trends","thema":"6 Forecasts and estimates","soort":"woord","nl":"verwacht (passief)","zin":"Profits are ___ to rise by 5%.","vorm":"voltooid deelwoord","antwoord":"expected","alt":["estimated","predicted","projected","forecast"],"uitleg":"is/are expected to = passief; analysts are expecting = actief.","zn":false},{"id":"ET-066","bundel":"Economic Trends","thema":"6 Forecasts and estimates","soort":"woord","nl":"verwachten (actief, -ing)","zin":"Analysts are ___ profits to rise by 5%.","vorm":"-ing-vorm","antwoord":"expecting","alt":[],"uitleg":"are expecting = actief (iemand verwacht); are expected to = passief.","zn":false},{"id":"ET-067","bundel":"Economic Trends","thema":"6 Forecasts and estimates","soort":"woord","nl":"vooruitzicht (de algemene sfeer)","zin":"The company gave a gloomy ___ for next year.","vorm":"","antwoord":"outlook","alt":[],"uitleg":"outlook = de sfeer; forecast = het getal.","zn":false},{"id":"ET-068","bundel":"Economic Trends","thema":"6 Forecasts and estimates","soort":"woord","nl":"bleef (achter bij: ___ short of)","zin":"Sales ___ short of expectations.","vorm":"verleden tijd","antwoord":"fell","alt":[],"uitleg":"fall short of – fell short of = achterblijven bij.","zn":false},{"id":"ET-069","bundel":"Economic Trends","thema":"6 Forecasts and estimates","soort":"woord","nl":"in lijn met","zin":"Results were ___ expectations.","vorm":"","antwoord":"in line with","alt":[],"uitleg":"in line with expectations = zoals verwacht.","zn":false},{"id":"ET-070","bundel":"Economic Trends","thema":"6 Forecasts and estimates","soort":"woord","nl":"waarschijnlijk","zin":"Prices are ___ to rise further.","vorm":"","antwoord":"likely","alt":[],"uitleg":"be likely to: met 'be' ervoor.","zn":false},{"id":"ET-071","bundel":"Economic Trends","thema":"6 Forecasts and estimates","soort":"woord","nl":"zo goed als zeker (be ___ to)","zin":"Interest rates are ___ to rise next month.","vorm":"","antwoord":"set","alt":[],"uitleg":"be set to = zo goed als zeker; in krantenkoppen valt 'be' weg.","zn":false},{"id":"ET-072","bundel":"Economic Trends","thema":"6 Forecasts and estimates","soort":"woord","nl":"blijft (nog af te wachten)","zin":"It ___ to be seen whether the plan will work.","vorm":"3e persoon enkelvoud (-s)","antwoord":"remains","alt":[],"uitleg":"it remains to be seen whether ... = dat is nog af te wachten.","zn":false},{"id":"ET-073","bundel":"Economic Trends","thema":"6 Forecasts and estimates","soort":"woord","nl":"zwakker dan verwacht","zin":"Shares fell after ___ earnings.","vorm":"","antwoord":"weaker-than-expected","alt":["worse-than-expected"],"uitleg":"weaker-than-expected vóór een zn., met koppeltekens; ↔ stronger-than-expected.","zn":false},{"id":"ET-074","bundel":"Economic Trends","thema":"6 Forecasts and estimates","soort":"woord","nl":"haalde niet","zin":"The carmaker ___ its sales forecasts for the third year running.","vorm":"verleden tijd","antwoord":"missed","alt":[],"uitleg":"miss a forecast / target = niet halen; beat = overtreffen.","zn":false},{"id":"ET-075","bundel":"Economic Trends","thema":"6 Forecasts and estimates","soort":"woord","nl":"overtrof","zin":"Results ___ expectations, and the shares rose 5%.","vorm":"verleden tijd","antwoord":"beat","alt":[],"uitleg":"beat – beat – beaten; ↔ fell short of.","zn":false},{"id":"ET-076","bundel":"Economic Trends","thema":"7 Acronyms and cultural references","soort":"afkorting","nl":"algemene vergadering van aandeelhouders (AGM)","zin":"Shareholders will vote at the ___ (AGM) in May.","vorm":"","antwoord":"annual general meeting","alt":[],"uitleg":"AGM = annual general meeting.","zn":false},{"id":"ET-077","bundel":"Economic Trends","thema":"7 Acronyms and cultural references","soort":"afkorting","nl":"bbp (GDP)","zin":"The country's ___ (GDP) grew by 2% last year.","vorm":"","antwoord":"gross domestic product","alt":[],"uitleg":"GDP = gross domestic product = bbp.","zn":false},{"id":"ET-078","bundel":"Economic Trends","thema":"7 Acronyms and cultural references","soort":"afkorting","nl":"Europese Centrale Bank (ECB)","zin":"The ___ (ECB) left interest rates unchanged.","vorm":"","antwoord":"European Central Bank","alt":[],"uitleg":"ECB = European Central Bank.","zn":false},{"id":"ET-079","bundel":"Economic Trends","thema":"7 Acronyms and cultural references","soort":"afkorting","nl":"Amerikaanse centrale bank (Fed)","zin":"The ___ (Fed) raised rates by a quarter point.","vorm":"","antwoord":"Federal Reserve","alt":[],"uitleg":"the Fed = the Federal Reserve.","zn":false},{"id":"ET-080","bundel":"Economic Trends","thema":"7 Acronyms and cultural references","soort":"afkorting","nl":"kmo (SME)","zin":"Every ___ (SME) needs access to finance.","vorm":"","antwoord":"small and medium-sized enterprise","alt":["small and medium enterprise","small and mid-sized enterprise","small or medium-sized enterprise"],"uitleg":"SME = small and medium-sized enterprise = kmo.","zn":false},{"id":"ET-081","bundel":"Economic Trends","thema":"7 Acronyms and cultural references","soort":"afkorting","nl":"onderzoek en ontwikkeling (R&D)","zin":"The firm spends 15% of its revenue on ___ (R&D).","vorm":"","antwoord":"research and development","alt":[],"uitleg":"R&D = research and development.","zn":false},{"id":"ET-082","bundel":"Economic Trends","thema":"7 Acronyms and cultural references","soort":"afkorting","nl":"btw (VAT)","zin":"All prices include ___ (VAT) at 21%.","vorm":"","antwoord":"value added tax","alt":[],"uitleg":"VAT = value added tax = btw.","zn":false},{"id":"ET-083","bundel":"Economic Trends","thema":"7 Acronyms and cultural references","soort":"afkorting","nl":"OESO (OECD)","zin":"The ___ (OECD) cut its growth forecast for Europe.","vorm":"","antwoord":"Organisation for Economic Co-operation and Development","alt":["Organization for Economic Co-operation and Development"],"uitleg":"OECD = Organisation for Economic Co-operation and Development.","zn":false},{"id":"ET-084","bundel":"Economic Trends","thema":"7 Acronyms and cultural references","soort":"afkorting","nl":"Wereldhandelsorganisatie (WTO)","zin":"China joined the ___ (WTO) in 2001.","vorm":"","antwoord":"World Trade Organization","alt":["World Trade Organisation"],"uitleg":"WTO = World Trade Organization.","zn":false},{"id":"ET-085","bundel":"Economic Trends","thema":"7 Acronyms and cultural references","soort":"cultuur","nl":"de winkelstraat; de Britse detailhandel","zin":"Retailers on the ___ had a bad Christmas.","vorm":"","antwoord":"High Street","alt":[],"uitleg":"the High Street = de winkelstraat, en bij uitbreiding de Britse winkels.","zn":false},{"id":"ET-086","bundel":"Economic Trends","thema":"7 Acronyms and cultural references","soort":"cultuur","nl":"het financiële district van New York; de beleggerswereld","zin":"___ fell sharply after the Fed's decision.","vorm":"","antwoord":"Wall Street","alt":[],"uitleg":"Wall Street = de beurs en de beleggers in New York.","zn":false},{"id":"ET-087","bundel":"Economic Trends","thema":"7 Acronyms and cultural references","soort":"cultuur","nl":"wettelijke feestdag (VK)","zin":"The banks are closed on Monday because it's a ___.","vorm":"","antwoord":"bank holiday","alt":[],"uitleg":"bank holiday (BrE) = national holiday (AmE).","zn":false}];
+const BYID = Object.fromEntries(ITEMS.map(i => [i.id, i]));
+const KEY = "beo_voc_test_v1";
+
+// ---------- antwoordcontrole ----------
+function norm(s){
+  return (s||"").normalize("NFKC").toLowerCase()
+    .replace(/[‘’‛`´]/g,"'")
+    .replace(/[‐-―−]/g,"-")
+    .replace(/[.,!?;:]+$/,"")
+    .trim().replace(/\s+/g," ");
+}
+function key(s){ return norm(s).replace(/&/g," and ").replace(/[-\s']/g,""); }
+function judge(item, typed){
+  const k = key(typed);
+  if(!k) return {ok:false, empty:true};
+  if(k === key(item.antwoord)){
+    // zelfstandig naamwoord getypt als werkwoord met spatie (slow down, pick up, buy back)
+    const spatie = item.zn && norm(typed).includes(" ") && !norm(item.antwoord).includes(" ");
+    return {ok:true, alt:false, spatie};
+  }
+  for(const a of item.alt){ if(k === key(a)) return {ok:true, alt:true}; }
+  return {ok:false};
+}
+
+// ---------- hint ----------
+function pattern(ans, reveal){
+  let n = 0; let out = "";
+  for(const ch of ans){
+    if(/[a-z0-9&]/i.test(ch)){ out += (n < reveal ? ch : "_"); n++; }
+    else if(ch === " ") out += "   ";
+    else out += ch;
+  }
+  return out.split("").join(" ").replace(/ {7}/g,"     ");
+}
+function patInfo(ans){
+  const words = ans.trim().split(/\s+/);
+  const letters = ans.replace(/[^a-z0-9]/gi,"").length;
+  const dash = ans.includes("-") ? ", met koppelteken" : "";
+  return words.length === 1 ? `1 woord, ${letters} letters${dash}`
+       : `${words.length} woorden (${words.map(w=>w.replace(/[^a-z0-9]/gi,"").length).join(" + ")} letters)${dash}`;
+}
+
+// ---------- opslag ----------
+let S = load();
+function load(){
+  try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && s.wrong) return s; }catch(e){}
+  return {round:null, wrong:{}};
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+// ---------- schermen ----------
+const $ = id => document.getElementById(id);
+function show(id){
+  for(const s of ["scrStart","scrQuiz","scrEnd","scrFout"]) $(s).classList.toggle("hidden", s!==id);
+  $("nFout").textContent = Object.keys(S.wrong).length;
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function rich(s){ return esc(s).replace(/\*(.+?)\*/g, "<i>$1</i>"); }
+
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+function startRound(ids, label, random){
+  const q = random ? shuffle(ids.slice()) : ids.slice();
+  S.round = {label, total:q.length, queue:q, done:0, first:0, hinted:0,
+             seen:{}, wrongThisRound:{}, phase:"ask", hint:false, last:null, finished:false};
+  save(); renderQuestion(); show("scrQuiz");
+}
+
+function homeScreen(){
+  $("nAll").textContent = ITEMS.length;
+  $("nMM").textContent = ITEMS.filter(i=>i.bundel==="Money Matters").length;
+  $("nET").textContent = ITEMS.filter(i=>i.bundel==="Economic Trends").length;
+  const r = S.round;
+  if(r && !r.finished){
+    $("resumeBox").classList.remove("hidden");
+    $("resumeInfo").textContent = `${r.label}: ${r.done} van ${r.total} gedaan, ${r.queue.length} nog in de wachtrij.`;
+  } else $("resumeBox").classList.add("hidden");
+  show("scrStart");
+}
+
+function cur(){ return BYID[S.round.queue[0]]; }
+
+function renderQuestion(){
+  const r = S.round, it = cur();
+  $("pDone").textContent = r.done; $("pTot").textContent = r.total;
+  $("pFirst").textContent = r.first; $("pQueue").textContent = r.queue.length;
+  $("pBar").style.width = (100*r.done/Math.max(1,r.total)) + "%";
+  const soort = it.soort === "afkorting" ? " · schrijf de afkorting voluit"
+              : it.soort === "cultuur" ? " · culturele verwijzing" : "";
+  $("qMeta").textContent = `${it.bundel} · ${it.thema}${soort}` + ((r.seen[it.id]||0) > (r.phase === "feedback" ? 1 : 0) ? " · herhaling" : "");
+  $("qNl").textContent = it.nl;
+  $("qZin").innerHTML = esc(it.zin).replace("___", '<span class="gap">?</span>');
+  if(it.vorm){ $("qVorm").textContent = "Vorm: " + it.vorm; $("qVorm").classList.remove("hidden"); }
+  else $("qVorm").classList.add("hidden");
+  $("qPat").textContent = pattern(it.antwoord, r.hint ? 2 : 1);
+  $("qPatInfo").textContent = patInfo(it.antwoord) + (r.hint ? " · hint gebruikt" : "");
+  const inp = $("answer");
+  inp.value = r.phase === "feedback" && r.last ? r.last.typed : "";
+  inp.readOnly = r.phase === "feedback";
+  inp.className = r.phase === "feedback" && r.last ? (r.last.ok ? "ok" : "bad") : "";
+  $("btnCheck").classList.toggle("hidden", r.phase === "feedback");
+  $("btnHint").classList.toggle("hidden", r.phase === "feedback");
+  $("btnHint").disabled = r.hint;
+  $("btnNext").classList.toggle("hidden", r.phase !== "feedback");
+  const fb = $("fb");
+  if(r.phase === "feedback" && r.last) fb.className = "fb " + (r.last.ok ? "ok":"bad"), fb.innerHTML = r.last.html;
+  else { fb.className = "fb"; fb.innerHTML = ""; }
+  setTimeout(()=>{ inp.focus(); }, 30);
+}
+
+let autoTimer = null;
+function check(){
+  const r = S.round; if(!r || r.phase !== "ask") return;
+  const it = cur(), typed = $("answer").value;
+  const res = judge(it, typed);
+  if(res.empty){ $("answer").focus(); return; }
+  const firstTime = !r.seen[it.id];
+  r.seen[it.id] = (r.seen[it.id]||0) + 1;
+  let html;
+  if(res.ok){
+    if(firstTime && !r.hint) r.first++;
+    if(r.hint) r.hinted++;
+    if(S.wrong[it.id]) S.wrong[it.id].laterCorrect = true;   // ooit fout, nu juist
+    html = `<div class="t">Juist${r.hint ? ' <span class="hinted">(met hint)</span>' : ''}</div>`
+         + (res.alt ? `<div>Ook goed. De bundel gebruikt: <b>${esc(it.antwoord)}</b></div>` : "")
+         + (res.spatie ? `<div class="hinted">Juist, maar als zelfstandig naamwoord schrijf je <i>${esc(it.antwoord)}</i> (één woord of met koppelteken).</div>` : "")
+         + `<div>${rich(it.uitleg)}</div>`;
+  } else {
+    r.wrongThisRound[it.id] = (r.wrongThisRound[it.id]||0) + 1;
+    const w = S.wrong[it.id] || {count:0, laterCorrect:false};
+    w.count++; w.laterCorrect = false; S.wrong[it.id] = w;
+    const alts = it.alt.length ? `<div class="muted" style="font-size:.9rem">Ook goed: ${it.alt.map(esc).join(", ")}</div>` : "";
+    html = `<div class="t">Niet juist</div>`
+         + `<div>Juist antwoord: <b>${esc(it.antwoord)}</b></div>`
+         + `<div>Jij typte: <b>${esc(typed.trim())}</b></div>${alts}`
+         + `<div style="margin-top:6px">${rich(it.uitleg)}</div>`;
+  }
+  r.last = {ok:res.ok, typed, html};
+  r.phase = "feedback";
+  save(); renderQuestion(); show("scrQuiz");
+  clearTimeout(autoTimer);
+  if(res.ok) autoTimer = setTimeout(next, 2200);
+}
+
+function next(){
+  clearTimeout(autoTimer);
+  const r = S.round; if(!r || r.phase !== "feedback") return;
+  const id = r.queue.shift();
+  if(r.last && !r.last.ok){
+    const gap = 5 + Math.floor(Math.random()*4);   // 5 tot 8 vragen verder
+    r.queue.splice(Math.min(gap, r.queue.length), 0, id);
+  } else {
+    r.done++;
+  }
+  r.phase = "ask"; r.hint = false; r.last = null;
+  if(r.queue.length === 0){ r.finished = true; save(); endScreen(); return; }
+  save(); renderQuestion();
+}
+
+function hint(){
+  const r = S.round; if(!r || r.phase !== "ask" || r.hint) return;
+  r.hint = true; save(); renderQuestion();
+}
+
+function endScreen(){
+  const r = S.round;
+  const pct = Math.round(100*r.first/Math.max(1,r.total));
+  $("eScore").textContent = `${r.first} / ${r.total} (${pct} %)`;
+  $("eInfo").textContent = `juist bij de eerste poging zonder hint · ${r.hinted} keer met hint · ${Object.keys(r.wrongThisRound).length} woorden minstens één keer fout`;
+  const ids = Object.keys(r.wrongThisRound);
+  $("eList").innerHTML = ids.length ? table(ids, id => r.wrongThisRound[id], false) : '<p class="muted">Geen enkele fout. Sterk.</p>';
+  $("btnPractice2").disabled = Object.keys(S.wrong).length === 0;
+  show("scrEnd");
+}
+
+function table(ids, countOf, withLater){
+  ids.sort((a,b)=>countOf(b)-countOf(a) || a.localeCompare(b));
+  let h = `<table><thead><tr><th>Woord</th><th>Betekenis</th><th>Fout</th>${withLater?"<th></th>":""}</tr></thead><tbody>`;
+  for(const id of ids){
+    const it = BYID[id]; if(!it) continue;
+    h += `<tr data-id="${id}"><td><b>${esc(it.antwoord)}</b><div class="muted" style="font-size:.8rem">${esc(it.bundel)}</div></td>`
+       + `<td>${esc(it.nl)}</td><td>${countOf(id)}×</td>`
+       + (withLater ? `<td>${S.wrong[id].laterCorrect ? '<span class="later">✓ later wel juist</span>' : ""}</td>` : "")
+       + `</tr>`;
+  }
+  return h + "</tbody></table>";
+}
+
+function foutScreen(){
+  const ids = Object.keys(S.wrong);
+  $("foutList").innerHTML = ids.length ? table(ids, id => S.wrong[id].count, true)
+    : '<p class="muted">Nog geen foute woorden.</p>';
+  $("btnPractice").disabled = ids.length === 0;
+  $("btnClearFout").disabled = ids.length === 0;
+  show("scrFout");
+}
+
+function practiceWrong(){
+  const ids = Object.keys(S.wrong);
+  if(!ids.length) return;
+  startRound(ids, `Foute woorden (${ids.length})`, true);
+}
+
+// ---------- events ----------
+$("btnStart").onclick = () => {
+  const set = document.querySelector('input[name=set]:checked').value;
+  const ids = ITEMS.filter(i => set === "all" || i.bundel === set).map(i => i.id);
+  const label = set === "all" ? `Alles (${ids.length})` : `${set} (${ids.length})`;
+  startRound(ids, label, $("optRandom").checked);
+};
+$("btnResume").onclick = () => { renderQuestion(); show("scrQuiz"); };
+$("btnCheck").onclick = check;
+$("btnNext").onclick = next;
+$("btnHint").onclick = hint;
+$("btnRestart").onclick = () => {
+  if(confirm("Deze ronde stoppen en opnieuw beginnen? Je foutenlijst blijft bewaard.")){
+    clearTimeout(autoTimer); S.round = null; save(); homeScreen();
+  }
+};
+$("btnPractice").onclick = practiceWrong;
+$("btnPractice2").onclick = practiceWrong;
+$("btnHome").onclick = () => { S.round = null; save(); homeScreen(); };
+$("btnClearFout").onclick = () => { if(confirm("De hele foutenlijst wissen?")){ S.wrong = {}; save(); foutScreen(); } };
+$("tabFout").onclick = foutScreen;
+$("btnBack").onclick = $("tabTest").onclick = () => {
+  const r = S.round;
+  if(r && !r.finished){ renderQuestion(); show("scrQuiz"); }
+  else if(r && r.finished) endScreen();
+  else homeScreen();
+};
+$("answer").addEventListener("keydown", e => {
+  if(e.key !== "Enter") return;
+  e.preventDefault();
+  if(e.repeat) return;
+  const r = S.round; if(!r) return;
+  if(r.phase === "ask") check(); else next();
+});
+document.addEventListener("keydown", e => {
+  if(e.key !== "Enter" || e.target === $("answer") || e.repeat) return;
+  const r = S.round;
+  if(r && r.phase === "feedback" && !$("scrQuiz").classList.contains("hidden")){ e.preventDefault(); next(); }
+});
+
+// ---------- start ----------
+(function init(){
+  const r = S.round;
+  if(r && !r.finished){ renderQuestion(); show("scrQuiz"); }
+  else homeScreen();
+})();
+</script>
+</body>
+</html>
