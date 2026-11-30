@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Business English · afkortingen</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d2330;--muted:#5d6676;--line:#dcd8cf;--accent:#2f5d8a;
+--ok:#1f7a4d;--okbg:#e5f4ec;--bad:#b3261e;--badbg:#fbe9e7;--warn:#8a5a00;--chip:#eef1f5}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--card:#1d2128;--ink:#e8eaee;--muted:#a3abb8;
+--line:#333944;--accent:#7fb0e0;--ok:#5fd19a;--okbg:#17352a;--bad:#ff8a80;--badbg:#3d1d1b;--warn:#e8b85c;--chip:#272c35}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+font-size:19px;line-height:1.45;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+h1{font-size:1.15rem;margin:0;font-weight:650}
+.tabs{display:flex;gap:6px}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);
+border-radius:12px;padding:10px 16px;cursor:pointer;min-height:46px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){button.primary{color:#0e1a26}}
+button.small{padding:6px 12px;min-height:38px;font-size:.9rem}
+button:disabled{opacity:.45}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 22px;margin-bottom:14px}
+.progress{display:flex;gap:14px;flex-wrap:wrap;font-size:.92rem;color:var(--muted);margin-bottom:10px}
+.progress b{color:var(--ink)}
+.bar{height:6px;background:var(--chip);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.bar>div{height:100%;background:var(--accent);width:0}
+.meta{font-size:.82rem;color:var(--muted);margin-bottom:6px}
+.nl{font-size:1.35rem;font-weight:650;margin:2px 0 12px}
+.zin{font-size:1.25rem;margin:0 0 10px;font-style:italic}
+.zin .gap{font-style:normal;display:inline-block;min-width:4.5em;border-bottom:2px solid var(--accent);text-align:center;color:var(--accent)}
+.vorm{display:inline-block;background:var(--chip);border-radius:8px;padding:2px 10px;font-size:.9rem;margin-bottom:12px}
+#qZin{margin-bottom:14px}
+input[type=text]{width:100%;font-size:1.4rem;padding:12px 14px;border-radius:12px;border:2px solid var(--line);
+background:var(--bg);color:var(--ink);outline:none}
+input[type=text]:focus{border-color:var(--accent)}
+input.ok{border-color:var(--ok);background:var(--okbg)}
+input.bad{border-color:var(--bad);background:var(--badbg)}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.fb{margin-top:14px;border-radius:12px;padding:12px 14px;display:none}
+.fb.ok{display:block;background:var(--okbg);color:var(--ink);border-left:5px solid var(--ok)}
+.fb.bad{display:block;background:var(--badbg);color:var(--ink);border-left:5px solid var(--bad)}
+.fb .t{font-weight:700;margin-bottom:4px}
+.fb.ok .t{color:var(--ok)} .fb.bad .t{color:var(--bad)}
+.note{color:var(--warn);font-size:.9rem}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.85rem}
+.later{color:var(--ok);font-weight:600;white-space:nowrap}
+.opt{display:flex;flex-direction:column;gap:10px;margin:10px 0 16px}
+.opt label{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.opt input{width:22px;height:22px}
+.muted{color:var(--muted)}
+.big{font-size:2.2rem;font-weight:700;margin:6px 0}
+.synbox{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.synq{font-weight:600;margin-bottom:10px}
+.synq .muted{font-weight:400;font-size:.9rem;display:block}
+.fb.shown{display:block;background:var(--chip);border-left:5px solid var(--line)}
+.toplink{font-size:.85rem;color:var(--muted);display:block;margin-bottom:6px}.toplink a{color:var(--accent);text-decoration:none}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toplink"><a href="index.html">Voc-test</a> · <a href="woordenlijst.html">Woordenlijst 150</a> · <a href="vertaaltest.html">Vertaaltest</a> · <b>Afkortingen</b></nav>
+<header>
+  <h1>Business English · afkortingen</h1>
+  <div class="tabs">
+    <button class="small" id="tabTest">Test</button>
+    <button class="small" id="tabFout">Fout beantwoord (<span id="nFout">0</span>)</button>
+  </div>
+</header>
+
+<!-- START -->
+<section id="scrStart" class="card hidden">
+  <div id="resumeBox" class="hidden" style="margin-bottom:16px">
+    <button class="primary" id="btnResume">Verdergaan met je ronde</button>
+    <div class="muted" id="resumeInfo" style="font-size:.9rem;margin-top:6px"></div>
+  </div>
+  <div style="font-weight:650">Kies wat je wil oefenen</div>
+  <div class="opt" id="optSet">
+    <label><input type="radio" name="set" value="all" checked> <span>Beide richtingen (<span id="nAll"></span>)</span></label>
+    <label><input type="radio" name="set" value="Afkorting → voluit"> <span>Afkorting → voluit (<span id="nMM"></span>)</span></label>
+    <label><input type="radio" name="set" value="Voluit/NL → afkorting"> <span>Voluit/NL → afkorting, met culturele verwijzingen (<span id="nET"></span>)</span></label>
+  </div>
+  <div class="opt">
+    <label><input type="checkbox" id="optRandom" checked> <span>Willekeurige volgorde</span></label>
+  </div>
+  <button class="primary" id="btnStart">Start</button>
+  <p class="muted" style="font-size:.88rem;margin:14px 0 0">Typ het Engelse woord of de uitdrukking en druk op Enter.
+  Hoofdletters tellen niet. Een fout woord komt een paar vragen later terug, tot je het één keer juist hebt.
+  Je voortgang wordt op dit toestel bewaard.</p>
+</section>
+
+<!-- VRAAG -->
+<section id="scrQuiz" class="hidden">
+  <div class="progress">
+    <span>Gedaan <b id="pDone">0</b>/<b id="pTot">0</b></span>
+    <span>Juist bij eerste poging <b id="pFirst">0</b></span>
+    <span>Nog in de wachtrij <b id="pQueue">0</b></span>
+  </div>
+  <div class="bar"><div id="pBar"></div></div>
+  <div class="card">
+    <div class="meta" id="qMeta"></div>
+    <div class="nl" id="qNl"></div>
+    <p class="zin" id="qZin"></p>
+    <div id="qVorm" class="vorm hidden"></div>
+    <div id="mainBox">
+    <input type="text" id="answer" autocomplete="off" autocorrect="off" autocapitalize="none"
+      spellcheck="false" enterkeyhint="go" aria-label="Jouw antwoord">
+    <div class="row">
+      <button class="primary" id="btnCheck">Controleer</button>
+      <button id="btnOwn" class="small hidden">Mijn antwoord was ook juist</button>
+    </div>
+    <div class="fb" id="fb"></div>
+    </div>
+    <div id="synBox" class="synbox hidden">
+      <div id="synQ" class="synq"></div>
+      <input type="text" id="synAnswer" autocomplete="off" autocorrect="off" autocapitalize="none"
+        spellcheck="false" enterkeyhint="go" aria-label="Synoniem">
+      <div class="row">
+        <button class="primary" id="btnSynCheck">Controleer</button>
+        <button id="btnSynSkip">Sla over</button>
+        <button id="btnSynOwn" class="small hidden">Mijn antwoord was ook juist</button>
+      </div>
+      <div class="fb" id="synFb"></div>
+    </div>
+    <div class="row"><button id="btnNext" class="primary hidden">Volgende</button></div>
+  </div>
+  <div class="row">
+    <button class="small" id="btnRestart">Opnieuw beginnen</button>
+  </div>
+</section>
+
+<!-- EINDE -->
+<section id="scrEnd" class="card hidden">
+  <div class="muted">Ronde klaar</div>
+  <div class="big" id="eScore"></div>
+  <div id="eInfo" class="muted"></div>
+  <h3 style="margin:18px 0 6px">Fout in deze ronde</h3>
+  <div id="eList"></div>
+  <h3 style="margin:18px 0 6px">Synoniemen om te onthouden</h3>
+  <div id="eSynList"></div>
+  <div class="row" style="margin-top:16px">
+    <button class="primary" id="btnPractice2">Oefen alleen mijn foute woorden</button>
+    <button id="btnHome">Nieuwe ronde kiezen</button>
+  </div>
+</section>
+
+<!-- FOUTENLIJST -->
+<section id="scrFout" class="card hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+    <h3 style="margin:0">Fout beantwoord</h3>
+    <div class="row" style="margin:0">
+      <button class="primary small" id="btnPractice">Oefen alleen mijn foute woorden</button>
+      <button class="small" id="btnClearFout">Lijst wissen</button>
+    </div>
+  </div>
+  <p class="muted" style="font-size:.88rem">Elk woord dat je ooit fout had, blijft hier staan. "Later wel juist" betekent dat je het daarna juist hebt getypt.</p>
+  <div id="foutList"></div>
+  <h3 style="margin:20px 0 4px">Synoniemen om te onthouden</h3>
+  <p class="muted" style="font-size:.88rem;margin-top:0">Een gemist synoniem maakt de hoofdvraag niet fout, maar komt later nog eens terug.</p>
+  <div id="synList"></div>
+  <div class="row"><button class="small" id="btnBack">Terug</button></div>
+</section>
+</div>
+
+<script>
+"use strict";
+const ITEMS = [{"id":"AF-001","bundel":"Afkorting → voluit","thema":"Afkorting → voluit","soort":"woord","nl":"GDP · schrijf voluit","zin":"The country's GDP (= ___) grew by 2% last year.","vorm":"","antwoord":"gross domestic product","alt":[],"synoniemen":[],"uitleg":"GDP = gross domestic product = bbp (bruto binnenlands product).","zn":false},{"id":"AF-002","bundel":"Voluit/NL → afkorting","thema":"Voluit/NL → afkorting","soort":"woord","nl":"gross domestic product · bbp (bruto binnenlands product)","zin":"The country's ___ grew by 2% last year.","vorm":"","antwoord":"GDP","alt":[],"synoniemen":[],"uitleg":"gross domestic product = GDP.","zn":false},{"id":"AF-003","bundel":"Afkorting → voluit","thema":"Afkorting → voluit","soort":"woord","nl":"VAT · schrijf voluit","zin":"All prices in the shop include VAT (= ___) at 21%.","vorm":"","antwoord":"value added tax","alt":[],"synoniemen":[],"uitleg":"VAT = value added tax = btw.","zn":false},{"id":"AF-004","bundel":"Voluit/NL → afkorting","thema":"Voluit/NL → afkorting","soort":"woord","nl":"value added tax · btw","zin":"All prices in the shop include ___ at 21%.","vorm":"","antwoord":"VAT","alt":[],"synoniemen":[],"uitleg":"value added tax = VAT.","zn":false},{"id":"AF-005","bundel":"Afkorting → voluit","thema":"Afkorting → voluit","soort":"woord","nl":"IMF · schrijf voluit","zin":"The IMF (= ___) lent Greece billions of euros.","vorm":"","antwoord":"International Monetary Fund","alt":[],"synoniemen":[],"uitleg":"IMF = International Monetary Fund = Internationaal Monetair Fonds.","zn":false},{"id":"AF-006","bundel":"Voluit/NL → afkorting","thema":"Voluit/NL → afkorting","soort":"woord","nl":"International Monetary Fund · Internationaal Monetair Fonds","zin":"The ___ lent Greece billions of euros.","vorm":"","antwoord":"IMF","alt":[],"synoniemen":[],"uitleg":"International Monetary Fund = IMF.","zn":false},{"id":"AF-007","bundel":"Afkorting → voluit","thema":"Afkorting → voluit","soort":"woord","nl":"OECD · schrijf voluit","zin":"The OECD (= ___) cut its growth forecast for Europe.","vorm":"","antwoord":"Organisation for Economic Co-operation and Development","alt":["Organization for Economic Co-operation and Development"],"synoniemen":[],"uitleg":"OECD = Organisation for Economic Co-operation and Development = OESO.","zn":false},{"id":"AF-008","bundel":"Voluit/NL → afkorting","thema":"Voluit/NL → afkorting","soort":"woord","nl":"Organisation for Economic Co-operation and Development · OESO","zin":"The ___ cut its growth forecast for Europe.","vorm":"","antwoord":"OECD","alt":[],"synoniemen":[],"uitleg":"Organisation for Economic Co-operation and Development = OECD.","zn":false},{"id":"AF-009","bundel":"Afkorting → voluit","thema":"Afkorting → voluit","soort":"woord","nl":"WTO · schrijf voluit","zin":"China joined the WTO (= ___) in 2001.","vorm":"","antwoord":"World Trade Organization","alt":["World Trade Organisation"],"synoniemen":[],"uitleg":"WTO = World Trade Organization = Wereldhandelsorganisatie.","zn":false},{"id":"AF-010","bundel":"Voluit/NL → afkorting","thema":"Voluit/NL → afkorting","soort":"woord","nl":"World Trade Organization · Wereldhandelsorganisatie","zin":"China joined the ___ in 2001.","vorm":"","antwoord":"WTO","alt":[],"synoniemen":[],"uitleg":"World Trade Organization = WTO.","zn":false},{"id":"AF-011","bundel":"Afkorting → voluit","thema":"Afkorting → voluit","soort":"woord","nl":"OPEC · schrijf voluit","zin":"Oil prices rose after OPEC (= ___) agreed to cut output.","vorm":"","antwoord":"Organization of the Petroleum Exporting Countries","alt":["Organisation of the Petroleum Exporting Countries","Organization of Petroleum Exporting Countries","Organisation of Petroleum Exporting Countries"],"synoniemen":[],"uitleg":"OPEC = Organization of the Petroleum Exporting Countries = kartel van olie-exporterende landen.","zn":false},{"id":"AF-012","bundel":"Voluit/NL → afkorting","thema":"Voluit/NL → afkorting","soort":"woord","nl":"Organization of the Petroleum Exporting Countries · kartel van olie-exporterende landen","zin":"Oil prices rose after ___ agreed to cut output.","vorm":"","antwoord":"OPEC","alt":[],"synoniemen":[],"uitleg":"Organization of the Petroleum Exporting Countries = OPEC.","zn":false},{"id":"AF-013","bundel":"Afkorting → voluit","thema":"Afkorting → voluit","soort":"woord","nl":"TTIP · schrijf voluit","zin":"Talks on TTIP (= ___) between the EU and the US collapsed.","vorm":"","antwoord":"Transatlantic Trade and Investment Partnership","alt":[],"synoniemen":[],"uitleg":"TTIP = Transatlantic Trade and Investment Partnership = gepland handelsakkoord EU–VS (nooit gesloten).","zn":false},{"id":"AF-014","bundel":"Voluit/NL → afkorting","thema":"Voluit/NL → afkorting","soort":"woord","nl":"Transatlantic Trade and Investment Partnership · gepland handelsakkoord EU–VS (nooit gesloten)","zin":"Talks on ___ between the EU and the US collapsed.","vorm":"","antwoord":"TTIP","alt":[],"synoniemen":[],"uitleg":"Transatlantic Trade and Investment Partnership = TTIP.","zn":false},{"id":"AF-015","bundel":"Afkorting → voluit","thema":"Afkorting → voluit","soort":"woord","nl":"CBI · schrijf voluit","zin":"According to the CBI (= ___), factory orders fell in May.","vorm":"","antwoord":"Confederation of British Industry","alt":[],"synoniemen":[],"uitleg":"CBI = Confederation of British Industry = Britse werkgeversorganisatie.","zn":false},{"id":"AF-016","bundel":"Voluit/NL → afkorting","thema":"Voluit/NL → afkorting","soort":"woord","nl":"Confederation of British Industry · Britse werkgeversorganisatie","zin":"According to the ___, factory orders fell in May.","vorm":"","antwoord":"CBI","alt":[],"synoniemen":[],"uitleg":"Confederation of British Industry = CBI.","zn":false},{"id":"AF-017","bundel":"Afkorting → voluit","thema":"Afkorting → voluit","soort":"woord","nl":"EU · schrijf voluit","zin":"Britain left the EU (= ___) in 2020.","vorm":"","antwoord":"European Union","alt":[],"synoniemen":[],"uitleg":"EU = European Union = Europese Unie.","zn":false},{"id":"AF-018","bundel":"Voluit/NL → afkorting","thema":"Voluit/NL → afkorting","soort":"woord","nl":"European Union · Europese Unie","zin":"Britain left the ___ in 2020.","vorm":"","antwoord":"EU","alt":[],"synoniemen":[],"uitleg":"European Union = EU.","zn":false},{"id":"AF-019","bundel":"Afkorting → voluit","thema":"Afkorting → voluit","soort":"woord","nl":"ECB · schrijf voluit","zin":"The ECB (= ___) left interest rates unchanged in Frankfurt.","vorm":"","antwoord":"European Central Bank","alt":[],"synoniemen":[],"uitleg":"ECB = European Central Bank = Europese Centrale Bank.","zn":false},{"id":"AF-020","bundel":"Voluit/NL → afkorting","thema":"Voluit/NL → afkorting","soort":"woord","nl":"European Central Bank · Europese Centrale Bank","zin":"The ___ left interest rates unchanged in Frankfurt.","vorm":"","antwoord":"ECB","alt":[],"synoniemen":[],"uitleg":"European Central Bank = ECB.","zn":false},{"id":"AF-021","bundel":"Afkorting → voluit","thema":"Afkorting → voluit","soort":"woord","nl":"Fed · schrijf voluit","zin":"The Fed (= ___) raised US interest rates by a quarter point.","vorm":"","antwoord":"Federal Reserve","alt":["Federal Reserve System","Federal Reserve Board"],"synoniemen":[],"uitleg":"Fed = Federal Reserve = Amerikaanse centrale bank.","zn":false},{"id":"AF-022","bundel":"Voluit/NL → afkorting","thema":"Voluit/NL → afkorting","soort":"woord","nl":"Federal Reserve · Amerikaanse centrale bank","zin":"The ___ raised US interest rates by a quarter point.","vorm":"","antwoord":"Fed","alt":["Federal"],"synoniemen":[],"uitleg":"Federal Reserve = Fed.","zn":false},{"id":"AF-023","bundel":"Afkorting → voluit","thema":"Afkorting → voluit","soort":"woord","nl":"MPC · schrijf voluit","zin":"The Bank of England's MPC (= ___) voted to keep rates on hold.","vorm":"","antwoord":"Monetary Policy Committee","alt":[],"synoniemen":[],"uitleg":"MPC = Monetary Policy Committee = rentecomité van de Bank of England.","zn":false},{"id":"AF-024","bundel":"Voluit/NL → afkorting","thema":"Voluit/NL → afkorting","soort":"woord","nl":"Monetary Policy Committee · rentecomité van de Bank of England","zin":"The Bank of England's ___ voted to keep rates on hold.","vorm":"","antwoord":"MPC","alt":[],"synoniemen":[],"uitleg":"Monetary Policy Committee = MPC.","zn":false},{"id":"AF-025","bundel":"Afkorting → voluit","thema":"Afkorting → voluit","soort":"woord","nl":"FSA · schrijf voluit","zin":"The FSA (= ___) fined the bank for mis-selling.","vorm":"","antwoord":"Financial Services Authority","alt":[],"synoniemen":[],"uitleg":"FSA = Financial Services Authority = (vroegere) Britse financiële toezichthouder.","zn":false},{"id":"AF-026","bundel":"Voluit/NL → afkorting","thema":"Voluit/NL → afkorting","soort":"woord","nl":"Financial Services Authority · (vroegere) Britse financiële toezichthouder","zin":"The ___ fined the bank for mis-selling.","vorm":"","antwoord":"FSA","alt":[],"synoniemen":[],"uitleg":"Financial Services Authority = FSA.","zn":false},{"id":"AF-027","bundel":"Afkorting → voluit","thema":"Afkorting → voluit","soort":"woord","nl":"SEC · schrijf voluit","zin":"The SEC (= ___) is investigating the firm for fraud.","vorm":"","antwoord":"Securities and Exchange Commission","alt":[],"synoniemen":[],"uitleg":"SEC = Securities and Exchange Commission = Amerikaanse beurswaakhond.","zn":false},{"id":"AF-028","bundel":"Voluit/NL → afkorting","thema":"Voluit/NL → afkorting","soort":"woord","nl":"Securities and Exchange Commission · Amerikaanse beurswaakhond","zin":"The ___ is investigating the firm for fraud.","vorm":"","antwoord":"SEC","alt":[],"synoniemen":[],"uitleg":"Securities and Exchange Commission = SEC.","zn":false},{"id":"AF-029","bundel":"Afkorting → voluit","thema":"Afkorting → voluit","soort":"woord","nl":"IPO · schrijf voluit","zin":"The start-up raised $1bn in its IPO (= ___).","vorm":"","antwoord":"initial public offering","alt":["initial public offer"],"synoniemen":[],"uitleg":"IPO = initial public offering = beursintroductie.","zn":false},{"id":"AF-030","bundel":"Voluit/NL → afkorting","thema":"Voluit/NL → afkorting","soort":"woord","nl":"initial public offering · beursintroductie","zin":"The start-up raised $1bn in its ___.","vorm":"","antwoord":"IPO","alt":[],"synoniemen":[],"uitleg":"initial public offering = IPO.","zn":false},{"id":"AF-031","bundel":"Afkorting → voluit","thema":"Afkorting → voluit","soort":"woord","nl":"LSE · schrijf voluit","zin":"The firm moved its listing to the LSE (= ___).","vorm":"","antwoord":"London Stock Exchange","alt":[],"synoniemen":[],"uitleg":"LSE = London Stock Exchange = Londense beurs.","zn":false},{"id":"AF-032","bundel":"Voluit/NL → afkorting","thema":"Voluit/NL → afkorting","soort":"woord","nl":"London Stock Exchange · Londense beurs","zin":"The firm moved its listing to the ___.","vorm":"","antwoord":"LSE","alt":[],"synoniemen":[],"uitleg":"London Stock Exchange = LSE.","zn":false},{"id":"AF-033","bundel":"Afkorting → voluit","thema":"Afkorting → voluit","soort":"woord","nl":"NYSE · schrijf voluit","zin":"Shares in the company began trading on the NYSE (= ___).","vorm":"","antwoord":"New York Stock Exchange","alt":[],"synoniemen":[],"uitleg":"NYSE = New York Stock Exchange = beurs van New York.","zn":false},{"id":"AF-034","bundel":"Voluit/NL → afkorting","thema":"Voluit/NL → afkorting","soort":"woord","nl":"New York Stock Exchange · beurs van New York","zin":"Shares in the company began trading on the ___.","vorm":"","antwoord":"NYSE","alt":[],"synoniemen":[],"uitleg":"New York Stock Exchange = NYSE.","zn":false},{"id":"AF-035","bundel":"Afkorting → voluit","thema":"Afkorting → voluit","soort":"woord","nl":"Nasdaq · schrijf voluit","zin":"Apple and Microsoft are listed on the Nasdaq (= ___).","vorm":"","antwoord":"National Association of Securities Dealers Automated Quotations","alt":["National Association of Securities Dealers Automated Quotation","National Association of Securities Dealers Automated Quotations System"],"synoniemen":[],"uitleg":"Nasdaq = National Association of Securities Dealers Automated Quotations = Amerikaanse (tech)beurs.","zn":false},{"id":"AF-036","bundel":"Voluit/NL → afkorting","thema":"Voluit/NL → afkorting","soort":"woord","nl":"National Association of Securities Dealers Automated Quotations · Amerikaanse (tech)beurs","zin":"Apple and Microsoft are listed on the ___.","vorm":"","antwoord":"Nasdaq","alt":[],"synoniemen":[],"uitleg":"National Association of Securities Dealers Automated Quotations = Nasdaq.","zn":false},{"id":"AF-037","bundel":"Afkorting → voluit","thema":"Afkorting → voluit","soort":"woord","nl":"FTSE 100 · schrijf voluit","zin":"The FTSE 100 (= ___) closed 1% higher in London.","vorm":"","antwoord":"Financial Times Stock Exchange 100","alt":["Financial Times Stock Exchange","Financial Times Stock Exchange 100 Index","Financial Times Stock Exchange Index"],"synoniemen":[],"uitleg":"FTSE 100 = Financial Times Stock Exchange 100 = Londense beursindex van de 100 grootste bedrijven ('footsie').","zn":false},{"id":"AF-038","bundel":"Voluit/NL → afkorting","thema":"Voluit/NL → afkorting","soort":"woord","nl":"Financial Times Stock Exchange 100 · Londense beursindex van de 100 grootste bedrijven ('footsie')","zin":"The ___ closed 1% higher in London.","vorm":"","antwoord":"FTSE 100","alt":["FTSE","FTSE 100 index","Footsie"],"synoniemen":[],"uitleg":"Financial Times Stock Exchange 100 = FTSE 100.","zn":false},{"id":"AF-039","bundel":"Afkorting → voluit","thema":"Afkorting → voluit","soort":"woord","nl":"ROI · schrijf voluit","zin":"Managers check the ROI (= ___) of every project.","vorm":"","antwoord":"return on investment","alt":[],"synoniemen":[],"uitleg":"ROI = return on investment = rendement op de investering.","zn":false},{"id":"AF-040","bundel":"Voluit/NL → afkorting","thema":"Voluit/NL → afkorting","soort":"woord","nl":"return on investment · rendement op de investering","zin":"Managers check the ___ of every project.","vorm":"","antwoord":"ROI","alt":[],"synoniemen":[],"uitleg":"return on investment = ROI.","zn":false},{"id":"AF-041","bundel":"Afkorting → voluit","thema":"Afkorting → voluit","soort":"woord","nl":"CEO · schrijf voluit","zin":"The CEO (= ___) resigned after the scandal.","vorm":"","antwoord":"chief executive officer","alt":[],"synoniemen":[],"uitleg":"CEO = chief executive officer = topman, algemeen directeur.","zn":false},{"id":"AF-042","bundel":"Voluit/NL → afkorting","thema":"Voluit/NL → afkorting","soort":"woord","nl":"chief executive officer · topman, algemeen directeur","zin":"The ___ resigned after the scandal.","vorm":"","antwoord":"CEO","alt":[],"synoniemen":[],"uitleg":"chief executive officer = CEO.","zn":false},{"id":"AF-043","bundel":"Afkorting → voluit","thema":"Afkorting → voluit","soort":"woord","nl":"AGM · schrijf voluit","zin":"Shareholders will vote at the AGM (= ___) in May.","vorm":"","antwoord":"annual general meeting","alt":[],"synoniemen":[],"uitleg":"AGM = annual general meeting = algemene vergadering van aandeelhouders.","zn":false},{"id":"AF-044","bundel":"Voluit/NL → afkorting","thema":"Voluit/NL → afkorting","soort":"woord","nl":"annual general meeting · algemene vergadering van aandeelhouders","zin":"Shareholders will vote at the ___ in May.","vorm":"","antwoord":"AGM","alt":[],"synoniemen":[],"uitleg":"annual general meeting = AGM.","zn":false},{"id":"AF-045","bundel":"Afkorting → voluit","thema":"Afkorting → voluit","soort":"woord","nl":"HR · schrijf voluit","zin":"Send your CV to the HR (= ___) department.","vorm":"","antwoord":"human resources","alt":[],"synoniemen":[],"uitleg":"HR = human resources = personeelsdienst.","zn":false},{"id":"AF-046","bundel":"Voluit/NL → afkorting","thema":"Voluit/NL → afkorting","soort":"woord","nl":"human resources · personeelsdienst","zin":"Send your CV to the ___ department.","vorm":"","antwoord":"HR","alt":[],"synoniemen":[],"uitleg":"human resources = HR.","zn":false},{"id":"AF-047","bundel":"Afkorting → voluit","thema":"Afkorting → voluit","soort":"woord","nl":"PR · schrijf voluit","zin":"The firm hired a PR (= ___) agency after the crisis.","vorm":"","antwoord":"public relations","alt":[],"synoniemen":[],"uitleg":"PR = public relations = pr, externe communicatie.","zn":false},{"id":"AF-048","bundel":"Voluit/NL → afkorting","thema":"Voluit/NL → afkorting","soort":"woord","nl":"public relations · pr, externe communicatie","zin":"The firm hired a ___ agency after the crisis.","vorm":"","antwoord":"PR","alt":[],"synoniemen":[],"uitleg":"public relations = PR.","zn":false},{"id":"AF-049","bundel":"Afkorting → voluit","thema":"Afkorting → voluit","soort":"woord","nl":"R&D · schrijf voluit","zin":"The company spends 15% of revenue on R&D (= ___).","vorm":"","antwoord":"research and development","alt":[],"synoniemen":[],"uitleg":"R&D = research and development = onderzoek en ontwikkeling.","zn":false},{"id":"AF-050","bundel":"Voluit/NL → afkorting","thema":"Voluit/NL → afkorting","soort":"woord","nl":"research and development · onderzoek en ontwikkeling","zin":"The company spends 15% of revenue on ___.","vorm":"","antwoord":"R&D","alt":[],"synoniemen":[],"uitleg":"research and development = R&D.","zn":false},{"id":"AF-051","bundel":"Afkorting → voluit","thema":"Afkorting → voluit","soort":"woord","nl":"SME · schrijf voluit","zin":"Every SME (= ___) needs access to bank finance.","vorm":"","antwoord":"small and medium-sized enterprise","alt":["small and medium enterprise","small and mid-sized enterprise","small or medium-sized enterprise","small and medium-size enterprise"],"synoniemen":[],"uitleg":"SME = small and medium-sized enterprise = kmo.","zn":false},{"id":"AF-052","bundel":"Voluit/NL → afkorting","thema":"Voluit/NL → afkorting","soort":"woord","nl":"small and medium-sized enterprise · kmo","zin":"Every ___ needs access to bank finance.","vorm":"","antwoord":"SME","alt":[],"synoniemen":[],"uitleg":"small and medium-sized enterprise = SME.","zn":false},{"id":"AF-053","bundel":"Afkorting → voluit","thema":"Afkorting → voluit","soort":"woord","nl":"ATM · schrijf voluit","zin":"You can withdraw cash from any ATM (= ___).","vorm":"","antwoord":"automated teller machine","alt":["automatic teller machine"],"synoniemen":[],"uitleg":"ATM = automated teller machine = geldautomaat.","zn":false},{"id":"AF-054","bundel":"Voluit/NL → afkorting","thema":"Voluit/NL → afkorting","soort":"woord","nl":"automated teller machine · geldautomaat","zin":"You can withdraw cash from any ___.","vorm":"","antwoord":"ATM","alt":["cash machine","cashpoint"],"synoniemen":[],"uitleg":"automated teller machine = ATM.","zn":false},{"id":"AF-055","bundel":"Voluit/NL → afkorting","thema":"Culturele verwijzing","soort":"cultuur","nl":"het financiële district van New York; de Amerikaanse beleggerswereld","zin":"Traders on ___ reacted badly to the news from Washington.","vorm":"","antwoord":"Wall Street","alt":["Wall St"],"synoniemen":[],"uitleg":"Wall Street = het financiële district van New York; de Amerikaanse beleggerswereld.","zn":false},{"id":"AF-056","bundel":"Voluit/NL → afkorting","thema":"Culturele verwijzing","soort":"cultuur","nl":"Amerikaanse beursindex van 30 grote bedrijven","zin":"The ___ fell 500 points on Monday.","vorm":"","antwoord":"Dow Jones","alt":["Dow Jones Industrial Average","Dow","Dow Jones index","Dow Jones average"],"synoniemen":[],"uitleg":"Dow Jones = Amerikaanse beursindex van 30 grote bedrijven.","zn":false},{"id":"AF-057","bundel":"Voluit/NL → afkorting","thema":"Culturele verwijzing","soort":"cultuur","nl":"de winkelstraat; de Britse detailhandel","zin":"Retailers on the ___ had a bad Christmas.","vorm":"","antwoord":"High Street","alt":[],"synoniemen":[],"uitleg":"High Street = de winkelstraat; de Britse detailhandel.","zn":false},{"id":"AF-058","bundel":"Voluit/NL → afkorting","thema":"Culturele verwijzing","soort":"cultuur","nl":"wettelijke feestdag (VK)","zin":"The banks are closed on Monday because it is a ___.","vorm":"","antwoord":"bank holiday","alt":["public holiday","national holiday"],"synoniemen":[],"uitleg":"bank holiday = wettelijke feestdag (VK).","zn":false}];
+const BYID = Object.fromEntries(ITEMS.map(i => [i.id, i]));
+const KEY = "beo_afkortingen_v1";
+
+// ---------- antwoordcontrole ----------
+function norm(s){
+  return (s||"").normalize("NFKC").toLowerCase()
+    .replace(/[‘’‛`´]/g,"'")
+    .replace(/[‐-―−]/g,"-")
+    .replace(/[.,!?;:]+$/,"")
+    .trim().replace(/\s+/g," ");
+}
+function key(s){ return norm(s).replace(/^the\s+/,"").replace(/&/g," and ").replace(/[-\s'.]/g,"").replace(/s$/,""); }
+function judge(item, typed){
+  const k = key(typed);
+  if(!k) return {ok:false, empty:true};
+  if(k === key(item.antwoord)){
+    // zelfstandig naamwoord getypt als werkwoord met spatie (slow down, pick up, buy back)
+    const spatie = item.zn && norm(typed).includes(" ") && !norm(item.antwoord).includes(" ");
+    return {ok:true, alt:false, spatie};
+  }
+  for(const a of item.alt){ if(k === key(a)) return {ok:true, alt:true}; }
+  for(const g of (S.approved||[])){ if(g.id === item.id && key(g.typed) === k) return {ok:true, alt:true, own:true}; }
+  return {ok:false};
+}
+
+// ---------- opslag ----------
+let S = load();
+function load(){
+  try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && s.wrong){ s.approved = s.approved || []; s.synWrong = s.synWrong || {}; return s; } }catch(e){}
+  return {round:null, wrong:{}, approved:[], synWrong:{}};
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+// ---------- schermen ----------
+const $ = id => document.getElementById(id);
+function show(id){
+  for(const s of ["scrStart","scrQuiz","scrEnd","scrFout"]) $(s).classList.toggle("hidden", s!==id);
+  $("nFout").textContent = Object.keys(S.wrong).length + Object.keys(S.synWrong).length;
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function rich(s){ return esc(s).replace(/\*(.+?)\*/g, "<i>$1</i>"); }
+
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+function startRound(ids, label, random, synIds){
+  let q = random ? shuffle(ids.slice()) : ids.slice();
+  for(const s of (synIds||[])) q.splice(Math.floor(Math.random()*(q.length+1)), 0, "syn:" + s);
+  const initial = Object.fromEntries(q.map(e => [e, true]));
+  S.round = {label, total:q.length, mainTotal:ids.length, queue:q, initial, done:0, first:0,
+             seen:{}, wrongThisRound:{}, synMissedThisRound:{}, phase:"ask", last:null, syn:null, finished:false};
+  prepareTurn(); save(); renderQuestion(); show("scrQuiz");
+}
+
+function homeScreen(){
+  $("nAll").textContent = ITEMS.length;
+  $("nMM").textContent = ITEMS.filter(i=>i.bundel==="Afkorting → voluit").length;
+  $("nET").textContent = ITEMS.filter(i=>i.bundel==="Voluit/NL → afkorting").length;
+  const r = S.round;
+  if(r && !r.finished){
+    $("resumeBox").classList.remove("hidden");
+    $("resumeInfo").textContent = `${r.label}: ${r.done} van ${r.total} gedaan, ${r.queue.length} nog in de wachtrij.`;
+  } else $("resumeBox").classList.add("hidden");
+  show("scrStart");
+}
+
+const isSyn = e => typeof e === "string" && e.startsWith("syn:");
+function headId(){ const h = S.round.queue[0]; return isSyn(h) ? h.slice(4) : h; }
+function cur(){ return BYID[headId()]; }
+
+// synoniemvraag later in de ronde: vertrekt van het bundelwoord
+function prepareTurn(){
+  const r = S.round; if(!r || !r.queue.length) return;
+  if(isSyn(r.queue[0])){
+    const it = cur();
+    r.phase = "synonly";
+    r.syn = {id: it.id, given: it.antwoord, targets: it.synoniemen.slice(), phase: "ask", revisit: true};
+  }
+}
+
+// ---------- synoniemen ----------
+function synTargets(it, typed){
+  const set = [it.antwoord, ...it.synoniemen];
+  const k = key(typed);
+  const rest = set.filter(w => key(w) !== k);
+  return rest.length === set.length ? set : rest;   // typte hij een gewoon alternatief, dan telt de hele set
+}
+function judgeSyn(syn, typed){
+  const k = key(typed);
+  if(!k) return false;
+  if(key(syn.given) === k) return false;              // hetzelfde woord nog eens telt niet
+  if(syn.targets.some(w => key(w) === k)) return true;
+  return (S.approved||[]).some(g => g.id === syn.id && g.soort === "synoniem" && key(g.typed) === k);
+}
+function synMissed(id){
+  const w = S.synWrong[id] || {count:0, laterCorrect:false};
+  w.count++; w.laterCorrect = false; S.synWrong[id] = w;
+  S.round.synMissedThisRound[id] = (S.round.synMissedThisRound[id]||0) + 1;
+}
+function queueSyn(id){
+  const r = S.round, e = "syn:" + id;
+  if(r.queue.indexOf(e, 1) !== -1) return false;
+  const gap = 5 + Math.floor(Math.random()*4);
+  r.queue.splice(Math.min(gap, r.queue.length), 0, e);
+  return true;
+}
+function checkSyn(){
+  const r = S.round; if(!r || !r.syn || r.syn.phase !== "ask") return;
+  const syn = r.syn, typed = $("synAnswer").value, ok = judgeSyn(syn, typed);
+  const all = syn.targets.map(w => `<b>${esc(w)}</b>`).join(" of ");
+  syn.typed = typed; syn.ok = ok; syn.phase = "fb";
+  if(ok){
+    if(S.synWrong[syn.id]) S.synWrong[syn.id].laterCorrect = true;
+    syn.html = `<div class="t">Juist</div>` + (syn.targets.length > 1 ? `<div>Synoniemen hier: ${all}</div>` : "");
+  } else {
+    synMissed(syn.id);
+    syn.queued = syn.revisit ? true : queueSyn(syn.id);
+    syn.html = `<div class="t">${key(typed) ? "Niet juist" : "Geen antwoord"}</div><div>Synoniem: ${all}</div>`
+             + (key(typed) ? `<div>Jij typte: <b>${esc(typed.trim())}</b></div>` : "")
+             + `<div class="muted" style="font-size:.9rem">Dit telt niet als fout op de hoofdvraag. Het synoniem komt later nog eens terug.</div>`;
+  }
+  save(); renderQuestion(); show("scrQuiz");
+}
+function skipSyn(){
+  const r = S.round; if(!r || !r.syn || r.syn.phase !== "ask") return;
+  const syn = r.syn;
+  syn.skipped = true; syn.phase = "fb"; syn.ok = true;   // geen straf; nu mag het synoniem getoond worden
+  syn.html = `<div class="t">Overgeslagen</div><div>Synoniem: ${syn.targets.map(w => `<b>${esc(w)}</b>`).join(" of ")}</div>`;
+  save(); renderQuestion();
+}
+function ownSyn(){
+  const r = S.round; if(!r || !r.syn || r.syn.phase !== "fb" || r.syn.ok) return;
+  const syn = r.syn;
+  S.approved.push({id: syn.id, antwoord: syn.targets.join(" / "), typed: syn.typed.trim(), soort: "synoniem", datum: new Date().toISOString()});
+  const w = S.synWrong[syn.id]; if(w){ w.count--; if(w.count <= 0) delete S.synWrong[syn.id]; }
+  const m = r.synMissedThisRound; if(m[syn.id]){ m[syn.id]--; if(m[syn.id] <= 0) delete m[syn.id]; }
+  if(syn.queued && !syn.revisit){ const i = r.queue.indexOf("syn:" + syn.id, 1); if(i !== -1) r.queue.splice(i, 1); }
+  syn.ok = true; syn.queued = false;
+  syn.html = `<div class="t">Goedgekeurd</div><div>Je synoniem <b>${esc(syn.typed.trim())}</b> telt als juist en staat in de lijst "door Oscar goedgekeurd".</div>`;
+  save(); renderQuestion(); show("scrQuiz");
+}
+
+function renderQuestion(){
+  const r = S.round, it = cur();
+  $("pDone").textContent = r.done; $("pTot").textContent = r.total;
+  $("pFirst").textContent = r.first; $("pQueue").textContent = r.queue.length;
+  $("pBar").style.width = (100*r.done/Math.max(1,r.total)) + "%";
+  const synOnly = r.phase === "synonly";
+  const soort = synOnly ? " · synoniemvraag"
+              : it.soort === "afkorting" ? " · schrijf de afkorting voluit"
+              : it.soort === "cultuur" ? " · culturele verwijzing" : "";
+  const synOpen = r.syn && r.syn.phase === "ask";   // themanaam kan het synoniem bevatten (Stock exchange, Growth and recovery)
+  $("qMeta").textContent = synOpen ? `${it.bundel}${synOnly ? " · synoniemvraag" : ""}`
+    : `${it.bundel} · ${it.thema}${soort}` + (!synOnly && (r.seen[it.id]||0) > (r.phase === "feedback" ? 1 : 0) ? " · herhaling" : "");
+  $("qNl").textContent = it.nl;
+  $("qZin").innerHTML = esc(it.zin).replace("___", '<span class="gap">?</span>');
+  if(it.vorm){ $("qVorm").textContent = "Vorm: " + it.vorm; $("qVorm").classList.remove("hidden"); }
+  else $("qVorm").classList.add("hidden");
+  // hoofdvraag
+  $("mainBox").classList.toggle("hidden", synOnly);
+  const inp = $("answer");
+  inp.value = r.phase === "feedback" && r.last ? r.last.typed : "";
+  inp.readOnly = r.phase === "feedback";
+  inp.className = r.phase === "feedback" && r.last ? (r.last.ok ? "ok" : "bad") : "";
+  const synAsk = r.syn && r.syn.phase === "ask";
+  $("btnCheck").classList.toggle("hidden", r.phase !== "ask");
+  $("btnNext").classList.toggle("hidden", !(r.phase === "feedback" && !synAsk) && !(synOnly && r.syn.phase === "fb"));
+  $("btnOwn").classList.toggle("hidden", !(r.phase === "feedback" && r.last && !r.last.ok));
+  const fb = $("fb");
+  // zolang de synoniemvraag openstaat: niets tonen dat het synoniem verklapt (uitleg, bundelwoord, alternatieven)
+  if(r.phase === "feedback" && r.last && synAsk)
+    fb.className = "fb ok", fb.innerHTML = `<div class="t">Juist</div><div class="muted" style="font-size:.9rem">De uitleg volgt na de synoniemvraag.</div>`;
+  else if(r.phase === "feedback" && r.last) fb.className = "fb " + (r.last.ok ? "ok":"bad"), fb.innerHTML = r.last.html;
+  else { fb.className = "fb"; fb.innerHTML = ""; }
+  // synoniemvraag
+  const sb = $("synBox");
+  sb.classList.toggle("hidden", !r.syn);
+  if(r.syn){
+    $("synQ").innerHTML = synOnly
+      ? `Synoniemvraag: welk ander woord past hier, naast <b>${esc(r.syn.given)}</b>?`
+      : `Juist! Ken je ook een synoniem? <span class="muted">Een ander woord dat hier past, naast <b>${esc(r.syn.given)}</b>.</span>`;
+    const si = $("synAnswer");
+    si.value = r.syn.phase === "fb" && !r.syn.skipped ? (r.syn.typed||"") : "";
+    si.readOnly = r.syn.phase === "fb";
+    si.className = r.syn.phase === "fb" && !r.syn.skipped ? (r.syn.ok ? "ok" : "bad") : "";
+    $("btnSynCheck").classList.toggle("hidden", !synAsk);
+    $("btnSynSkip").classList.toggle("hidden", !synAsk);
+    $("btnSynOwn").classList.toggle("hidden", !(r.syn.phase === "fb" && !r.syn.ok));
+    const sf = $("synFb");
+    if(r.syn.phase === "fb" && r.syn.html) sf.className = "fb " + (r.syn.skipped ? "" : (r.syn.ok ? "ok" : "bad")) + (r.syn.skipped ? " shown" : ""), sf.innerHTML = r.syn.html;
+    else { sf.className = "fb"; sf.innerHTML = ""; }
+  }
+  setTimeout(()=>{ (r.syn ? $("synAnswer") : inp).focus(); }, 30);
+}
+
+let autoTimer = null;
+function check(){
+  const r = S.round; if(!r || r.phase !== "ask") return;
+  const it = cur(), typed = $("answer").value;
+  const res = judge(it, typed);
+  if(res.empty){ $("answer").focus(); return; }
+  const firstTime = !r.seen[it.id];
+  r.seen[it.id] = (r.seen[it.id]||0) + 1;
+  let html;
+  if(res.ok){
+    if(firstTime) r.first++;
+    if(S.wrong[it.id]) S.wrong[it.id].laterCorrect = true;   // ooit fout, nu juist
+    html = `<div class="t">Juist</div>`
+         + (res.alt ? `<div>Ook goed. De bundel gebruikt: <b>${esc(it.antwoord)}</b></div>` : "")
+         + (res.spatie ? `<div class="note">Juist, maar als zelfstandig naamwoord schrijf je <i>${esc(it.antwoord)}</i> (één woord of met koppelteken).</div>` : "")
+         + `<div>${rich(it.uitleg)}</div>`;
+  } else {
+    r.wrongThisRound[it.id] = (r.wrongThisRound[it.id]||0) + 1;
+    const w = S.wrong[it.id] || {count:0, laterCorrect:false};
+    w.count++; w.laterCorrect = false; S.wrong[it.id] = w;
+    const alts = it.alt.length ? `<div class="muted" style="font-size:.9rem">Ook goed: ${it.alt.map(esc).join(", ")}</div>` : "";
+    html = `<div class="t">Niet juist</div>`
+         + `<div>Juist antwoord: <b>${esc(it.antwoord)}</b></div>`
+         + `<div>Jij typte: <b>${esc(typed.trim())}</b></div>${alts}`
+         + `<div style="margin-top:6px">${rich(it.uitleg)}</div>`;
+  }
+  r.last = {ok:res.ok, typed, html, firstTime};
+  r.phase = "feedback";
+  if(res.ok && it.synoniemen.length)
+    r.syn = {id: it.id, given: typed.trim(), targets: synTargets(it, typed), phase: "ask", revisit: false};
+  save(); renderQuestion(); show("scrQuiz");
+  clearTimeout(autoTimer);
+  if(res.ok && !r.syn) autoTimer = setTimeout(next, 2200);
+}
+
+function next(){
+  clearTimeout(autoTimer);
+  const r = S.round; if(!r) return;
+  if(r.syn && r.syn.phase === "ask") return;            // eerst de synoniemvraag (of Sla over)
+  const head = r.queue[0];
+  if(r.phase === "synonly"){
+    if(!r.syn || r.syn.phase !== "fb") return;
+    r.queue.shift();
+    if(!r.syn.ok && !r.syn.skipped){
+      const gap = 5 + Math.floor(Math.random()*4);
+      r.queue.splice(Math.min(gap, r.queue.length), 0, head);
+    } else if(r.initial[head]){ r.done++; delete r.initial[head]; }
+  } else {
+    if(r.phase !== "feedback") return;
+    r.queue.shift();
+    if(r.last && !r.last.ok){
+      const gap = 5 + Math.floor(Math.random()*4);   // 5 tot 8 vragen verder
+      r.queue.splice(Math.min(gap, r.queue.length), 0, head);
+    } else if(r.initial[head]){ r.done++; delete r.initial[head]; }
+  }
+  r.phase = "ask"; r.last = null; r.syn = null;
+  if(r.queue.length === 0){ r.finished = true; save(); endScreen(); return; }
+  prepareTurn(); save(); renderQuestion();
+}
+
+// "Mijn antwoord was ook juist": telt als juist, uit wachtrij en foutenlijst, en gelogd om na te kijken
+function ownCorrect(){
+  const r = S.round; if(!r || r.phase !== "feedback" || !r.last || r.last.ok) return;
+  const it = cur();
+  S.approved.push({id: it.id, antwoord: it.antwoord, typed: r.last.typed.trim(), datum: new Date().toISOString()});
+  const w = S.wrong[it.id];
+  if(w){ w.count--; if(w.count <= 0) delete S.wrong[it.id]; }
+  if(r.wrongThisRound[it.id]){ r.wrongThisRound[it.id]--; if(r.wrongThisRound[it.id] <= 0) delete r.wrongThisRound[it.id]; }
+  if(r.last.firstTime) r.first++;
+  r.last.ok = true;
+  r.last.html = `<div class="t">Goedgekeurd</div><div>Je antwoord <b>${esc(r.last.typed.trim())}</b> telt als juist en staat in de lijst "door Oscar goedgekeurd" om na te kijken.</div><div>De bundel gebruikt: <b>${esc(it.antwoord)}</b></div>`;
+  save(); renderQuestion(); show("scrQuiz");
+}
+
+function endScreen(){
+  const r = S.round;
+  const tot = r.mainTotal ?? r.total;
+  const pct = Math.round(100*r.first/Math.max(1,tot));
+  $("eScore").textContent = `${r.first} / ${tot} (${pct} %)`;
+  const nSyn = Object.keys(r.synMissedThisRound||{}).length;
+  $("eInfo").textContent = `juist bij de eerste poging · ${Object.keys(r.wrongThisRound).length} woorden minstens één keer fout · ${nSyn} synoniemen gemist`;
+  const ids = Object.keys(r.wrongThisRound);
+  $("eList").innerHTML = ids.length ? table(ids, id => r.wrongThisRound[id], false) : '<p class="muted">Geen enkele fout. Sterk.</p>';
+  const sids = Object.keys(r.synMissedThisRound||{});
+  $("eSynList").innerHTML = sids.length ? synTable(sids, id => r.synMissedThisRound[id], false) : '<p class="muted">Geen synoniemen gemist.</p>';
+  $("btnPractice2").disabled = Object.keys(S.wrong).length + Object.keys(S.synWrong).length === 0;
+  show("scrEnd");
+}
+
+function table(ids, countOf, withLater){
+  ids.sort((a,b)=>countOf(b)-countOf(a) || a.localeCompare(b));
+  let h = `<table><thead><tr><th>Woord</th><th>Betekenis</th><th>Fout</th>${withLater?"<th></th>":""}</tr></thead><tbody>`;
+  for(const id of ids){
+    const it = BYID[id]; if(!it) continue;
+    h += `<tr data-id="${id}"><td><b>${esc(it.antwoord)}</b><div class="muted" style="font-size:.8rem">${esc(it.bundel)}</div></td>`
+       + `<td>${esc(it.nl)}</td><td>${countOf(id)}×</td>`
+       + (withLater ? `<td>${S.wrong[id].laterCorrect ? '<span class="later">✓ later wel juist</span>' : ""}</td>` : "")
+       + `</tr>`;
+  }
+  return h + "</tbody></table>";
+}
+function synTable(ids, countOf, withLater){
+  ids.sort((a,b)=>countOf(b)-countOf(a) || a.localeCompare(b));
+  let h = `<table><thead><tr><th>Woord</th><th>Synoniem(en)</th><th>Gemist</th>${withLater?"<th></th>":""}</tr></thead><tbody>`;
+  for(const id of ids){
+    const it = BYID[id]; if(!it) continue;
+    h += `<tr data-syn="${id}"><td><b>${esc(it.antwoord)}</b><div class="muted" style="font-size:.8rem">${esc(it.nl)}</div></td>`
+       + `<td>${it.synoniemen.map(esc).join(", ")}</td><td>${countOf(id)}×</td>`
+       + (withLater ? `<td>${S.synWrong[id].laterCorrect ? '<span class="later">✓ later wel juist</span>' : ""}</td>` : "")
+       + `</tr>`;
+  }
+  return h + "</tbody></table>";
+}
+
+function foutScreen(){
+  const ids = Object.keys(S.wrong), sids = Object.keys(S.synWrong);
+  $("foutList").innerHTML = ids.length ? table(ids, id => S.wrong[id].count, true)
+    : '<p class="muted">Nog geen foute woorden.</p>';
+  $("synList").innerHTML = sids.length ? synTable(sids, id => S.synWrong[id].count, true)
+    : '<p class="muted">Nog geen gemiste synoniemen.</p>';
+  $("btnPractice").disabled = ids.length + sids.length === 0;
+  $("btnClearFout").disabled = ids.length + sids.length === 0;
+  show("scrFout");
+}
+
+function practiceWrong(){
+  const ids = Object.keys(S.wrong);
+  const sids = Object.keys(S.synWrong).filter(id => !S.wrong[id]);
+  if(!ids.length && !sids.length) return;
+  startRound(ids, `Foute woorden (${ids.length + sids.length})`, true, sids);
+}
+
+// ---------- events ----------
+$("btnStart").onclick = () => {
+  const set = document.querySelector('input[name=set]:checked').value;
+  const ids = ITEMS.filter(i => set === "all" || i.bundel === set).map(i => i.id);
+  const label = set === "all" ? `Alles (${ids.length})` : `${set} (${ids.length})`;
+  startRound(ids, label, $("optRandom").checked);
+};
+$("btnResume").onclick = () => { renderQuestion(); show("scrQuiz"); };
+$("btnCheck").onclick = check;
+$("btnNext").onclick = next;
+$("btnOwn").onclick = ownCorrect;
+$("btnSynCheck").onclick = checkSyn;
+$("btnSynSkip").onclick = skipSyn;
+$("btnSynOwn").onclick = ownSyn;
+$("btnRestart").onclick = () => {
+  if(confirm("Deze ronde stoppen en opnieuw beginnen? Je foutenlijst blijft bewaard.")){
+    clearTimeout(autoTimer); S.round = null; save(); homeScreen();
+  }
+};
+$("btnPractice").onclick = practiceWrong;
+$("btnPractice2").onclick = practiceWrong;
+$("btnHome").onclick = () => { S.round = null; save(); homeScreen(); };
+$("btnClearFout").onclick = () => { if(confirm("De hele foutenlijst wissen (ook de synoniemen)?")){ S.wrong = {}; S.synWrong = {}; save(); foutScreen(); } };
+$("tabFout").onclick = foutScreen;
+$("btnBack").onclick = $("tabTest").onclick = () => {
+  const r = S.round;
+  if(r && !r.finished){ renderQuestion(); show("scrQuiz"); }
+  else if(r && r.finished) endScreen();
+  else homeScreen();
+};
+function onEnter(){
+  const r = S.round; if(!r || $("scrQuiz").classList.contains("hidden")) return;
+  if(r.syn && r.syn.phase === "ask") return checkSyn();
+  if(r.phase === "ask") return check();
+  next();
+}
+for(const id of ["answer", "synAnswer"]){
+  $(id).addEventListener("keydown", e => {
+    if(e.key !== "Enter") return;
+    e.preventDefault(); e.stopPropagation();
+    if(!e.repeat) onEnter();
+  });
+}
+document.addEventListener("keydown", e => {
+  if(e.key !== "Enter" || e.repeat || e.target.tagName === "BUTTON") return;
+  const r = S.round;
+  if(r && (r.phase === "feedback" || r.phase === "synonly")){ e.preventDefault(); onEnter(); }
+});
+
+// ---------- start ----------
+(function init(){
+  const r = S.round;
+  if(r && !r.finished){ renderQuestion(); show("scrQuiz"); }
+  else homeScreen();
+})();
+</script>
+</body>
+</html>
