@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Business English · vertaaltest NL → EN</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d2330;--muted:#5d6676;--line:#dcd8cf;--accent:#2f5d8a;
+--ok:#1f7a4d;--okbg:#e5f4ec;--bad:#b3261e;--badbg:#fbe9e7;--warn:#8a5a00;--warnbg:#fdf3dc;--chip:#eef1f5;--mark:#fff1a8}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--card:#1d2128;--ink:#e8eaee;--muted:#a3abb8;
+--line:#333944;--accent:#7fb0e0;--ok:#5fd19a;--okbg:#17352a;--bad:#ff8a80;--badbg:#3d1d1b;--warn:#e8b85c;--warnbg:#3a2f17;--chip:#272c35;--mark:#5a4d12}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+font-size:19px;line-height:1.45;-webkit-text-size-adjust:100%}
+.wrap{max-width:780px;margin:0 auto;padding:16px 16px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+h1{font-size:1.15rem;margin:0;font-weight:650}
+.toplink{font-size:.85rem;color:var(--accent);text-decoration:none;display:inline-block;margin-bottom:6px}
+.tabs{display:flex;gap:6px}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);
+border-radius:12px;padding:10px 16px;cursor:pointer;min-height:46px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){button.primary{color:#0e1a26}}
+button.small{padding:6px 12px;min-height:38px;font-size:.9rem}
+button.tiny{padding:3px 10px;min-height:30px;font-size:.8rem;border-radius:9px;margin-left:6px}
+button:disabled{opacity:.45}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 22px;margin-bottom:14px}
+.progress{display:flex;gap:14px;flex-wrap:wrap;font-size:.92rem;color:var(--muted);margin-bottom:10px}
+.progress b{color:var(--ink)}
+.bar{height:6px;background:var(--chip);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.bar>div{height:100%;background:var(--accent);width:0}
+.meta{font-size:.82rem;color:var(--muted);margin-bottom:6px}
+.nl{font-size:1.3rem;font-weight:600;margin:2px 0 14px}
+textarea{width:100%;min-height:7.5em;font:inherit;font-size:1.15rem;padding:12px 14px;border-radius:12px;border:2px solid var(--line);
+background:var(--bg);color:var(--ink);outline:none;resize:vertical}
+textarea:focus{border-color:var(--accent)}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.hintkey{font-size:.8rem;color:var(--muted)}
+.fb{margin-top:16px}
+.score{font-size:1.3rem;font-weight:700;margin-bottom:8px}
+.score.full{color:var(--ok)} .score.part{color:var(--warn)}
+ul.els{list-style:none;padding:0;margin:0 0 12px}
+ul.els li{padding:8px 10px;border-radius:10px;margin-bottom:6px}
+li.ok{background:var(--okbg)} li.bad{background:var(--badbg)} li.warn{background:var(--warnbg)}
+.ic{font-weight:700;margin-right:6px}
+li.ok .ic{color:var(--ok)} li.bad .ic{color:var(--bad)} li.warn .ic{color:var(--warn)}
+.lab{font-weight:600}
+.ux{font-size:.92rem;margin-top:2px}
+.model{background:var(--chip);border-radius:12px;padding:12px 14px;margin-top:8px}
+.model .t{font-size:.82rem;color:var(--muted);margin-bottom:4px}
+mark{background:var(--mark);color:inherit;border-radius:4px;padding:0 2px}
+.note{font-size:.85rem;color:var(--muted);margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.82rem}
+.later{color:var(--ok);font-weight:600;white-space:nowrap}
+.opt{display:flex;flex-direction:column;gap:10px;margin:10px 0 16px}
+.opt label{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.opt input{width:22px;height:22px}
+.muted{color:var(--muted)}
+.big{font-size:2.2rem;font-weight:700;margin:6px 0}
+.ov{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.ov .nl{font-size:1.05rem;margin-bottom:6px}
+.mine{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;white-space:pre-wrap}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="toplink" href="index.html">← Woordenschattest</a>
+<header>
+  <h1>Business English · vertaaltest NL → EN</h1>
+  <div class="tabs">
+    <button class="small" id="tabTest">Test</button>
+    <button class="small" id="tabOef">Nog te oefenen (<span id="nOef">0</span>)</button>
+  </div>
+</header>
+
+<section id="scrStart" class="card hidden">
+  <div id="resumeBox" class="hidden" style="margin-bottom:16px">
+    <button class="primary" id="btnResume">Verdergaan met je ronde</button>
+    <div class="muted" id="resumeInfo" style="font-size:.9rem;margin-top:6px"></div>
+  </div>
+  <p style="margin-top:0">20 Nederlandse zinnen om in <b>formeel Business English</b> te vertalen, van makkelijk naar pittig.
+  Na elke zin zie je welke sleutelelementen erin zitten, welke typische fouten de test vond, en de modelvertaling.</p>
+  <div class="opt">
+    <label><input type="checkbox" id="optRandom"> <span>Willekeurige volgorde (anders van makkelijk naar pittig)</span></label>
+  </div>
+  <button class="primary" id="btnStart">Start</button>
+  <p class="muted" style="font-size:.88rem;margin:14px 0 0">De controle zoekt sleutelelementen en bekende fouten. Het is geen volledige correctie:
+  een andere, correcte formulering kan ook juist zijn. Zie je dat, tik dan op "Mijn versie was ook juist".
+  Een zin onder 100 % komt later in de ronde terug. Je voortgang wordt op dit toestel bewaard.</p>
+</section>
+
+<section id="scrQuiz" class="hidden">
+  <div class="progress">
+    <span>Gedaan <b id="pDone">0</b>/<b id="pTot">0</b></span>
+    <span>Score eerste poging <b id="pScore">0 %</b></span>
+    <span>Nog in de wachtrij <b id="pQueue">0</b></span>
+  </div>
+  <div class="bar"><div id="pBar"></div></div>
+  <div class="card">
+    <div class="meta" id="qMeta"></div>
+    <div class="nl" id="qNl"></div>
+    <textarea id="answer" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false"
+      aria-label="Jouw vertaling" placeholder="Typ hier je Engelse vertaling"></textarea>
+    <div class="row">
+      <button class="primary" id="btnCheck">Controleer</button>
+      <button class="primary hidden" id="btnNext">Volgende</button>
+      <span class="hintkey" id="keyHint">of Cmd/Ctrl + Enter</span>
+    </div>
+    <div class="fb hidden" id="fb"></div>
+  </div>
+  <div class="row"><button class="small" id="btnRestart">Opnieuw beginnen</button></div>
+</section>
+
+<section id="scrEnd" class="card hidden">
+  <div class="muted">Ronde klaar</div>
+  <div class="big" id="eScore"></div>
+  <div class="muted" id="eInfo"></div>
+  <div id="eList"></div>
+  <div class="row" style="margin-top:16px">
+    <button class="primary" id="btnPractice2">Oefen alleen "Nog te oefenen"</button>
+    <button id="btnHome">Nieuwe ronde</button>
+  </div>
+</section>
+
+<section id="scrOef" class="card hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+    <h3 style="margin:0">Nog te oefenen</h3>
+    <div class="row" style="margin:0">
+      <button class="primary small" id="btnPractice">Oefen deze zinnen</button>
+      <button class="small" id="btnClearOef">Lijst wissen</button>
+    </div>
+  </div>
+  <p class="muted" style="font-size:.88rem">Elke zin die ooit onder 100 % bleef, met jouw (laatste onvolledige) antwoord naast de modelvertaling.</p>
+  <div id="oefList"></div>
+  <div class="row"><button class="small" id="btnBack">Terug</button></div>
+</section>
+</div>
+
+<script>
+"use strict";
+const Z = [{"niveau":"makkelijk","nl":"De omzet steeg met 5% tot €200 miljoen.","model":"Turnover rose by 5% to €200m.","elementen":[{"label":"omzet","patronen":["\\b(turnover|revenues?|sales)\\b"],"uitleg":"Omzet = *turnover* (BrE), *revenue(s)* of *sales*.","mark":"Turnover"},{"label":"stijgen + by 5%","patronen":["\\b(rose|increased|grew|went up|climbed|jumped|gained|advanced|edged up|surged|soared)\\s+(by\\s+)?5%","\\b(was|were)\\s+up\\s+(by\\s+)?5%","\\b5%\\s+(rise|increase|growth|jump|gain)\\b","\\b(rise|increase|growth|jump|gain)\\s+of\\s+5%"],"uitleg":"Het verschil zet je met *by*: *rose by 5%* (in krantentaal ook *rose 5%*). Nooit *with*.","mark":"rose by 5%"},{"label":"tot €200m (to)","patronen":["\\bto\\s+€200m\\b","\\b(reaching|to stand at|standing at|reached|at)\\s+€200m\\b"],"uitleg":"De eindwaarde zet je met *to*: *to €200m*; €200 miljoen schrijf je *€200m* of *€200 million*.","mark":"to €200m"}],"fouten":[]},{"niveau":"makkelijk","nl":"De bank boekte vorig jaar een verlies van $2 miljard.","model":"The bank posted a loss of $2bn last year.","elementen":[{"label":"verlies boeken","patronen":["\\b(posted|reported|recorded|made|suffered|booked|incurred|announced)\\s+(a\\s+)?([€£$][\\d.,]+(m|bn)?\\s+)?(net\\s+|pre-tax\\s+|full-year\\s+|annual\\s+)?loss(es)?\\b","\\blost\\s+\\$2bn\\b","\\b(registered|sustained)\\s+(a\\s+)?([€£$][\\d.,]+(m|bn)?\\s+)?(net\\s+|pre-tax\\s+)?loss(es)?\\b"],"uitleg":"Een verlies boeken = *post / report / record a loss* (of *make / suffer a loss*).","mark":"posted a loss"},{"label":"$2 miljard = $2bn","patronen":["\\$2bn\\b"],"uitleg":"Een miljard = *a billion*: *$2bn* of *$2 billion*.","mark":"$2bn"},{"label":"vorig jaar + past simple","patronen":["\\blast year\\b"],"uitleg":"Vorig jaar = *last year*; bij een afgesloten tijdstip hoort de past simple (*posted*).","mark":"last year"}],"fouten":[{"id":"pp_last_year","patroon":"\\bha(s|ve)\\s+(posted|reported|recorded|made|suffered|booked)\\b.*\\blast year\\b","uitleg":"Bij een afgesloten tijdstip (*last year*) gebruik je de **past simple** (*posted*), geen present perfect."}]},{"niveau":"makkelijk","nl":"Kleine bedrijven lenen vaak geld van de bank.","model":"Small businesses often borrow money from the bank.","elementen":[{"label":"kleine bedrijven","patronen":["\\b(small|smaller)\\s+(businesses|firms|companies|enterprises)\\b|\\bsmes\\b"],"uitleg":"Kleine bedrijven = *small businesses / small firms* (of *SMEs*).","mark":"Small businesses"},{"label":"lenen van = borrow","patronen":["\\bborrow(s|ed|ing)?\\b","\\btak(e|es|ing)\\s+out\\s+(bank\\s+)?loans?\\b"],"uitleg":"Lenen *van* iemand (je krijgt geld) = *borrow*; *lend* = uitlenen *aan*.","mark":"borrow"},{"label":"borrow ... from","patronen":["\\bborrow(s|ed|ing)?\\s+(money\\s+|funds\\s+|capital\\s+)?from\\b","\\bborrow(s|ed|ing)?\\s+(cash|money|funds|capital)\\s+from\\b","\\btak(e|es|ing)\\s+out\\s+(bank\\s+)?loans?\\s+from\\b"],"uitleg":"*Borrow* (money) *from* the bank.","mark":"money from the bank"},{"label":"vaak","patronen":["\\b(often|frequently|regularly)\\b"],"uitleg":"Vaak = *often*; het bijwoord staat vóór het werkwoord.","mark":"often"}],"fouten":[{"id":"lend_from","patroon":"\\b(lend|lends|lending|lent)\\s+(\\w+\\s+){0,4}from\\b","uitleg":"Lenen *van* = *borrow from*. *Lend* betekent uitlenen *aan* (*lend to*)."}]},{"niveau":"makkelijk","nl":"De Bank of England verhoogde de rente met 0,25 procentpunt.","model":"The Bank of England raised interest rates by 0.25 percentage points.","elementen":[{"label":"verhogen = raise (+ lijdend vw.)","patronen":["\\b(raised|increased|hiked|lifted|put up)\\b"],"uitleg":"Iemand verhoogt iets = *raise* (met lijdend voorwerp): *raised interest rates*.","mark":"raised"},{"label":"de rente","patronen":["\\b(interest\\s+rates?|rates|the\\s+bank\\s+rate|its\\s+key\\s+rate|the\\s+base\\s+rate)\\b","\\bbank\\s+rate\\b","\\b(the|its)\\s+(key|policy|benchmark|main)\\s+(interest\\s+)?rate\\b"],"uitleg":"De rente = *interest rates* (meestal meervoud) of *the base rate*.","mark":"interest rates"},{"label":"met 0.25 procentpunt","patronen":["\\bby\\s+(0\\.25|a quarter of a|one quarter of a)\\s+(percentage\\s+)?points?\\b","\\bby\\s+(0\\.25|a quarter of a)\\s+(%\\s*)?points?\\b","\\bby\\s+25\\s+basis\\s+points\\b","\\bby\\s+a\\s+quarter[- ]point\\b","\\bby\\s+0\\.25%","\\ba\\s+quarter[- ](percentage[- ])?point\\b","\\bby\\s+25\\s?(bp|bps|basis points)\\b"],"uitleg":"Met 0,25 procentpunt = *by 0.25 percentage points* (ook *by a quarter of a percentage point* of *by 25 basis points*); decimale punt!","mark":"by 0.25 percentage points"}],"fouten":[{"id":"rose_rates","patroon":"\\brose\\s+(the\\s+)?(interest\\s+)?rates?\\b","uitleg":"*Rose* heeft geen lijdend voorwerp: de bank *raised* interest rates."},{"id":"procentpunt","patroon":"\\bby\\s+0\\.25%","uitleg":"Kleine nuance: 0,25 procent**punt** = *0.25 percentage points*; *0.25%* is strikt genomen een relatieve verandering."}]},{"niveau":"makkelijk","nl":"De aandelen van het bedrijf daalden gisteren met 3%.","model":"The company's shares fell by 3% yesterday.","elementen":[{"label":"aandelen","patronen":["\\b(shares|stock|share price|stock price|shares in)\\b"],"uitleg":"Aandelen = *shares* (telbaar) of *stock*.","mark":"shares"},{"label":"dalen + by 3%","patronen":["\\b(fell|dropped|declined|decreased|slipped|slid|went down|lost|shed|dipped|eased|tumbled|plunged|slumped|sank)\\s+(by\\s+)?3%","\\b(were|was)\\s+down\\s+(by\\s+)?3%","\\b(lost|shed)\\s+3%","\\b3%\\s+(lower|down)\\b","\\b(a\\s+)?3%\\s+(fall|drop|decline|decrease)\\b","\\b(fall|drop|decline|decrease)\\s+of\\s+3%"],"uitleg":"Dalen met 3% = *fell by 3%* (ook *dropped / declined / lost 3%*).","mark":"fell by 3%"},{"label":"gisteren + past simple","patronen":["\\byesterday\\b"],"uitleg":"Gisteren = *yesterday*: past simple (*fell*), geen present perfect.","mark":"yesterday"}],"fouten":[{"id":"falled","patroon":"\\bfalled\\b","uitleg":"*Fall* is onregelmatig: *fall – fell – fallen*."},{"id":"pp_yesterday","patroon":"\\bha(s|ve)\\s+(fallen|dropped|declined|decreased|lost)\\b.*\\byesterday\\b","uitleg":"Bij *yesterday* hoort de **past simple** (*fell*), geen present perfect."}]},{"niveau":"middel","nl":"Sinds 2020 is de werkloosheid gestaag gedaald.","model":"Unemployment has fallen steadily since 2020.","elementen":[{"label":"werkloosheid","patronen":["\\bunemployment\\b|\\bthe jobless rate\\b"],"uitleg":"Werkloosheid = *unemployment* (ontelbaar, zonder *the*).","mark":"Unemployment"},{"label":"present perfect (dalen)","patronen":["\\bha(s|ve)\\s+(been\\s+)?(fallen|declined|dropped|decreased|gone down|come down|falling|declining|decreasing|dropping|steadily\\s+(fallen|declined|decreased|dropped))\\b","\\bha(s|ve)\\s+been\\s+(\\w+\\s+)?(falling|declining|decreasing|dropping)\\b","\\bha(s|ve)\\s+been\\s+in\\s+(a\\s+)?(steady\\s+|gradual\\s+|continuous\\s+)?decline\\b"],"uitleg":"Bij *since* hoort de present perfect: *has fallen*.","mark":"has fallen"},{"label":"gestaag","patronen":["\\b(steadily|gradually|consistently|steady)\\b","\\b(gradual|progressively|continuously|continually)\\b"],"uitleg":"Gestaag = *steadily* (of *gradually*).","mark":"steadily"},{"label":"sinds 2020","patronen":["\\bsince\\s+2020\\b"],"uitleg":"Sinds + startpunt = *since 2020*; niet *from 2020*.","mark":"since 2020"}],"fouten":[{"id":"since_ps","patroon":"^(?!.*\\b(has|have|had)\\b).*\\bsince\\b","uitleg":"Bij *since* + startpunt gebruik je de **present perfect** (*has fallen since 2020*), geen past simple."},{"id":"from_2020","patroon":"\\bfrom 2020\\b(?!\\s+(to|until|till))","uitleg":"Sinds 2020 = *since 2020* (met de present perfect), niet *from 2020*."}]},{"niveau":"middel","nl":"Ondanks de crisis maakte de groep een winst van €50 miljoen.","model":"Despite the crisis, the group made a profit of €50m.","elementen":[{"label":"ondanks","patronen":["\\b(despite|in spite of|notwithstanding)\\b"],"uitleg":"Ondanks = *despite* (zonder *of*) of *in spite of*.","mark":"Despite"},{"label":"winst maken","patronen":["\\b(made|posted|reported|recorded|achieved|earned|booked|generated|turned|delivered)\\s+(a\\s+)?([€£$][\\d.,]+(m|bn)?\\s+)?(net\\s+|pre-tax\\s+|full-year\\s+)?profits?\\b","\\bmade\\s+[€£$][\\d.,]+(m|bn)?\\s+(in\\s+)?profits?\\b","\\b(realised|realized)\\s+(a\\s+)?([€£$][\\d.,]+(m|bn)?\\s+)?(net\\s+)?profits?\\b"],"uitleg":"Winst maken = *make a profit* (of *post / report a profit*), nooit *win*.","mark":"made a profit"},{"label":"€50m","patronen":["€50m\\b"],"uitleg":"€50 miljoen = *€50m* of *€50 million*.","mark":"€50m"}],"fouten":[]},{"niveau":"middel","nl":"Het bedrijf gaf een winstwaarschuwing nadat de verkoop tegenviel.","model":"The company issued a profit warning after sales fell short of expectations.","elementen":[{"label":"winstwaarschuwing geven","patronen":["\\b(issued|gave|put out|released|announced|published)\\s+a\\s+profit\\s+warning\\b","\\b(issued|gave|put out|released|announced|published)\\s+a\\s+profits\\s+warning\\b","\\bwarned\\s+on\\s+(its\\s+)?profits?\\b"],"uitleg":"Een winstwaarschuwing geven = *issue a profit warning*.","mark":"issued a profit warning"},{"label":"de verkoop","patronen":["\\bsales\\b"],"uitleg":"De verkoop (cijfers) = *sales*, altijd meervoud.","mark":"sales"},{"label":"tegenvallen","patronen":["\\bfell short( of (expectations|forecasts|estimates|targets))?\\b","\\bdisappoint(ing|ed)\\b","\\bbelow (expectations|forecasts|estimates|target)\\b","\\b(weaker|worse|lower) than expected\\b","\\bmissed (expectations|forecasts|estimates|targets)\\b","\\bfailed to meet (expectations|forecasts|estimates|targets)\\b","\\blower than (anticipated|expected|forecast)\\b","\\b(below|missed|short of)\\s+(its\\s+|their\\s+)?targets?\\b"],"uitleg":"Tegenvallen = *fall short of expectations*, *be disappointing* of *come in below expectations*.","mark":"fell short of expectations"}],"fouten":[{"id":"win_warning","patroon":"\\bwinn?(ing)?\\s+warning\\b","uitleg":"Winstwaarschuwing = *profit warning*."}]},{"niveau":"middel","nl":"Op lange termijn verwachten analisten dat de rente zal stijgen.","model":"In the long term, analysts expect interest rates to rise.","elementen":[{"label":"op lange termijn","patronen":["\\b(in|over) the long (term|run)\\b|\\blong-term\\b|\\bin the longer term\\b"],"uitleg":"Op lange termijn = *in the long term* (of *in the long run*), niet *on*.","mark":"In the long term"},{"label":"verwachten dat ... stijgen","patronen":["\\bexpect(s|ed)?\\b.*\\b(to rise|will rise|to increase|will increase|to go up|will go up|to climb|will climb|would rise)\\b","\\b(are|is)\\s+expected\\s+to\\s+(rise|increase|go up|climb)\\b","\\b(expect|anticipate|forecast|predict)\\w*\\b.*\\b(to rise|will rise|to increase|will increase|to go up|will go up|to climb|will climb|would rise)\\b","\\b(expect|anticipate|forecast|predict)\\w*\\s+(interest\\s+)?rates\\s+(rising|increasing|going up|climbing)\\b","\\b(expect|anticipate|forecast|predict)\\w*\\s+(a|an)\\s+(rise|increase)\\s+in\\s+(interest\\s+)?rates\\b","\\b(expect|anticipate|forecast|predict)\\w*\\s+(rising|increasing|higher)\\s+(interest\\s+)?rates\\b"],"uitleg":"*Expect* + lijdend voorwerp + *to rise* (of *expect that ... will rise*); *rise* omdat de rente vanzelf stijgt.","mark":"expect interest rates to rise"},{"label":"de rente","patronen":["\\b(interest\\s+rates?|rates)\\b"],"uitleg":"De rente = *interest rates*.","mark":"interest rates"}],"fouten":[{"id":"raise_expect","patroon":"\\b(rates?|prices)\\s+(will|to|would)\\s+raise\\b","uitleg":"De rente stijgt vanzelf: *rise*. *Raise* heeft een lijdend voorwerp nodig."}]},{"niveau":"middel","nl":"De economische groei vertraagde in het derde kwartaal tot 1,2%.","model":"Economic growth slowed to 1.2% in the third quarter.","elementen":[{"label":"economische groei","patronen":["\\beconomic\\s+growth\\b|\\bgrowth\\b"],"uitleg":"Economische groei = *economic growth* (niet *economical*).","mark":"Economic growth"},{"label":"vertragen tot 1.2%","patronen":["\\b(slowed|slowed down|eased|decelerated|fell|dropped|declined|weakened|slipped)\\s+(down\\s+)?to\\s+1\\.2%","\\b(decreased|moderated|cooled)\\s+to\\s+1\\.2%"],"uitleg":"Vertragen tot = *slowed to 1.2%*: *to* voor de eindwaarde, decimale punt.","mark":"slowed to 1.2%"},{"label":"in het derde kwartaal","patronen":["\\b(in|during)\\s+the\\s+third\\s+quarter\\b|\\bin\\s+q3\\b|\\bthird-quarter\\b"],"uitleg":"In het derde kwartaal = *in the third quarter* (*Q3*).","mark":"in the third quarter"}],"fouten":[]},{"niveau":"gevorderd","nl":"De centrale bank liet de rente ongewijzigd op 2%.","model":"The central bank left interest rates unchanged at 2%.","elementen":[{"label":"de centrale bank","patronen":["\\bcentral bank\\b"],"uitleg":"De centrale bank = *the central bank*.","mark":"The central bank"},{"label":"ongewijzigd laten","patronen":["\\b(left|kept|held|maintained)\\s+(its\\s+|the\\s+)?(key\\s+|main\\s+|benchmark\\s+|base\\s+)?(interest\\s+)?rates?\\s+(unchanged|on hold|steady|stable)\\b","\\b(held|kept|left)\\s+(its\\s+|the\\s+)?(interest\\s+)?rates?\\s+at\\b","\\brates?\\s+(remained|stayed|were|was)\\s+(unchanged|steady|stable|on hold)\\b","\\b(left|kept|held|maintained)\\s+(its\\s+|the\\s+)?(key|main|benchmark|policy|base)\\s+(interest\\s+)?rate\\s+(unchanged|on hold|steady|stable|at)\\b","\\bleft\\s+bank\\s+rate\\s+(unchanged|on hold|at)\\b","\\bmaintained\\s+(its\\s+|the\\s+)?(interest\\s+)?rates?\\s+at\\b"],"uitleg":"De rente ongewijzigd laten = *leave / keep interest rates unchanged* (of *on hold*).","mark":"left interest rates unchanged"},{"label":"op 2% (at)","patronen":["\\bat\\s+2%"],"uitleg":"Een niveau zet je met *at*: *at 2%*.","mark":"at 2%"}],"fouten":[{"id":"on_2","patroon":"\\b(unchanged|steady|stable|hold)\\s+on\\s+2%","uitleg":"Op 2% = *at 2%*, niet *on*."}]},{"niveau":"gevorderd","nl":"De beursgang bracht £500 miljoen op, maar de aandelen sloten op hun eerste dag 10% lager.","model":"The flotation raised £500m, but the shares closed 10% lower on their first day.","elementen":[{"label":"beursgang","patronen":["\\b(flotation|floatation|ipo|initial public offering|stock market (debut|listing)|listing)\\b"],"uitleg":"Beursgang = *flotation* of *IPO*.","mark":"flotation"},{"label":"opbrengen = raise","patronen":["\\b(raised|generated|brought in|netted)\\s+£500m\\b"],"uitleg":"Geld opbrengen = *raise £500m* (met lijdend voorwerp, dus *raise*).","mark":"raised £500m"},{"label":"sloten 10% lager","patronen":["\\b(closed|ended|finished)\\s+(the\\s+day\\s+|trading\\s+)?(10%\\s+(lower|down)|down\\s+(by\\s+)?10%|lower\\s+by\\s+10%)","\\b(closed|ended|finished)\\s+(\\w+\\s+){0,6}10%\\s+(lower|down|below)"],"uitleg":"Slotkoers lager = *closed 10% lower* (of *closed down 10%*).","mark":"closed 10% lower"},{"label":"op hun eerste dag","patronen":["\\bon\\s+(its|their|the)\\s+first\\s+(day|trading day)\\b|\\bfirst day of trading\\b|\\bdebut\\b"],"uitleg":"Op hun eerste dag = *on their first day (of trading)*.","mark":"on their first day"}],"fouten":[{"id":"brought_up","patroon":"\\bbrought up\\b","uitleg":"Opbrengen = *raise* of *bring in*; *bring up* = ter sprake brengen."}]},{"niveau":"gevorderd","nl":"Door de stijgende kosten moest de keten 2.000 banen schrappen.","model":"Due to rising costs, the chain had to cut 2,000 jobs.","elementen":[{"label":"door = due to","patronen":["\\b(due to|because of|owing to|as a result of|on account of|in the face of)\\b|\\bdriven by\\b|\\bfaced with\\b","\\b(because|as|since)\\s+(\\w+\\s+){0,3}costs\\b"],"uitleg":"Door (oorzaak) = *due to / because of / owing to*, niet *through*.","mark":"Due to"},{"label":"stijgende kosten","patronen":["\\b(rising|higher|increasing|soaring|mounting|growing)\\s+costs\\b","\\b(increased|escalating)\\s+costs\\b","\\bcosts\\s+(were|had been|kept)\\s+(rising|increasing|soaring|going up|climbing)\\b","\\b(the\\s+)?(rise|increase)\\s+in\\s+costs\\b"],"uitleg":"Stijgende kosten = *rising costs*.","mark":"rising costs"},{"label":"banen schrappen + 2,000","patronen":["\\b(cut|shed|axe|slash|eliminate|lose|scrap)\\w*\\s+2,?000\\s+(jobs|positions|posts|roles)\\b","\\blay\\s+off\\s+2,?000\\s+(staff|employees|workers|people)\\b","\\b2,?000\\s+job\\s+(cuts|losses)\\b","\\bmake\\s+2,?000\\s+(staff|employees|workers|people|jobs)\\s+redundant\\b","\\bmake\\s+2,?000\\s+redundancies\\b"],"uitleg":"Banen schrappen = *cut / shed 2,000 jobs*; duizendtal met een **komma** (*2,000*).","mark":"cut 2,000 jobs"},{"label":"moest = had to","patronen":["\\b(had to|was forced to|was obliged to|was compelled to|needed to)\\b"],"uitleg":"Moest = *had to* (of formeler *was forced to*).","mark":"had to"}],"fouten":[{"id":"through","patroon":"\\bthrough\\s+(the\\s+)?(rising|higher|increasing)\\b","uitleg":"Door (oorzaak) = *due to / because of*; *through* = doorheen."},{"id":"komma_2000","patroon":"\\b2000\\s+(jobs|positions|posts|roles|staff|employees|workers|people|redundancies|job)\\b","uitleg":"Netjes: duizendtal met een komma, *2,000 jobs*."}]},{"niveau":"gevorderd","nl":"Zelfs als de verkoop in de komende maanden aantrekt, zal de winst onder de verwachtingen blijven.","model":"Even if sales pick up in the coming months, profits will remain below expectations.","elementen":[{"label":"zelfs als","patronen":["\\beven if\\b|\\beven should\\b"],"uitleg":"Zelfs als = *even if*.","mark":"Even if"},{"label":"aantrekken (present na if)","patronen":["\\b(pick up|picks up|recover|recovers|improve|improves|rebound|rebounds|increase|increases|rise|rises|strengthen|strengthens)\\b","\\b(grow|grows|rally|rallies|accelerate|accelerates)\\b"],"uitleg":"Aantrekken = *pick up* (of *recover, improve*); na *if* staat de present simple, geen *will*.","mark":"pick up"},{"label":"in de komende maanden","patronen":["\\b(in|over|during)\\s+the\\s+(coming|next|following)\\s+(few\\s+)?months\\b","\\b(in|over)\\s+the\\s+months\\s+ahead\\b","\\bin\\s+coming\\s+months\\b"],"uitleg":"In de komende maanden = *in the coming months*.","mark":"in the coming months"},{"label":"onder de verwachtingen blijven","patronen":["\\b(remain|stay|be|come in|fall|lie)\\w*\\s+below\\s+(market\\s+|analysts'?\\s+|the\\s+)?(expectations|forecasts|estimates)\\b","\\bfall\\s+short\\s+of\\s+(market\\s+|analysts'?\\s+)?(expectations|forecasts|estimates)\\b","\\b(remain|stay|be)\\w*\\s+lower\\s+than\\s+(expected|anticipated|forecast)\\b","\\bfail\\w*\\s+to\\s+meet\\s+(market\\s+|analysts'?\\s+)?expectations\\b"],"uitleg":"Onder de verwachtingen blijven = *remain below expectations* (of *fall short of expectations*).","mark":"remain below expectations"}],"fouten":[{"id":"if_will","patroon":"\\bif\\b[^,.;]*\\bwill\\b\\s+(pick up|recover|improve|rebound|increase|rise)","uitleg":"Na *if* geen *will*: *if sales pick up*, ... *profits will remain* ..."},{"id":"even_though","patroon":"\\beven though\\b","uitleg":"*Even though* = hoewel (het is zo). Zelfs als (misschien) = *even if*."}]},{"niveau":"gevorderd","nl":"Het bedrijf heeft zijn schuld sinds vorig jaar met 40% verminderd.","model":"The company has reduced its debt by 40% since last year.","elementen":[{"label":"present perfect + verminderen","patronen":["\\bha(s|ve)\\s+(been\\s+)?(reduced|cut|lowered|decreased|brought down|paid down|slashed|reducing|cutting)\\b"],"uitleg":"Bij *since* hoort de present perfect; verminderen met lijdend voorwerp = *reduce* (niet *decline*).","mark":"has reduced"},{"label":"zijn schuld","patronen":["\\b(its|their)\\s+(debts?|borrowings?|debt load|indebtedness|net debt)\\b","\\b(its|their)\\s+(total|outstanding|overall)\\s+(debts?|borrowings?)\\b"],"uitleg":"Zijn schuld = *its debt* (een bedrijf = *it*).","mark":"its debt"},{"label":"met 40% (by)","patronen":["\\bby\\s+40%|\\b40%\\s+(reduction|cut|decrease)\\b"],"uitleg":"Met 40% = *by 40%*.","mark":"by 40%"},{"label":"sinds vorig jaar","patronen":["\\bsince\\s+last\\s+year\\b"],"uitleg":"Sinds vorig jaar = *since last year*.","mark":"since last year"}],"fouten":[{"id":"since_ps","patroon":"^(?!.*\\b(has|have|had)\\b).*\\bsince\\b","uitleg":"Bij *since* + startpunt gebruik je de **present perfect** (*has fallen since 2020*), geen past simple."},{"id":"declined_debt","patroon":"\\bdeclined\\s+(its|their)\\s+debt","uitleg":"*Decline* heeft geen lijdend voorwerp: het bedrijf *reduced* its debt; de schuld *declined*."}]},{"niveau":"pittig","nl":"De Fed zal de rente waarschijnlijk niet verhogen, aangezien de inflatie het afgelopen jaar sterk is gedaald.","model":"The Fed is unlikely to raise interest rates, as inflation has fallen sharply over the past year.","elementen":[{"label":"waarschijnlijk niet verhogen","patronen":["\\b(is|was)\\s+unlikely\\s+to\\s+(raise|increase|hike|lift)\\b","\\b(will|would)\\s+(probably|likely)\\s+not\\s+(raise|increase|hike|lift)\\b","\\bprobably\\s+(will\\s+not|won't)\\s+(raise|increase|hike|lift)\\b","\\bis\\s+not\\s+(likely|expected)\\s+to\\s+(raise|increase|hike|lift)\\b","\\bwill\\s+not\\s+(probably|likely)\\s+(raise|increase|hike|lift)\\b","\\bunlikely\\s+that\\b[^.]*\\bwill\\s+(raise|increase|hike|lift|put up)\\b","\\b(most|very)\\s+likely\\s+(will\\s+)?not\\s+(raise|increase|hike|lift|put up)\\b","\\bwill\\s+(most|very)\\s+likely\\s+not\\s+(raise|increase|hike|lift|put up)\\b","\\b(is|was)\\s+unlikely\\s+to\\s+put\\s+up\\b","\\b(will|would)\\s+(probably|likely)\\s+not\\s+put\\s+up\\b"],"uitleg":"Waarschijnlijk niet = *is unlikely to* (formeel) of *will probably not*; de Fed verhoogt iets, dus *raise*.","mark":"is unlikely to raise"},{"label":"aangezien","patronen":["\\b(as|since|because|given that|seeing that|now that)\\b"],"uitleg":"Aangezien = *as* of *since* (formeel), *because*.","mark":"as"},{"label":"present perfect + sterk gedaald","patronen":["\\bha(s|ve)\\s+(been\\s+)?(fallen|dropped|declined|decreased|come down|eased|slowed|falling|declining)\\s+(sharply|significantly|steeply|considerably|markedly|substantially|dramatically|rapidly)\\b","\\bha(s|ve)\\s+(been\\s+)?(sharply|significantly|steeply|considerably|markedly|substantially|dramatically|rapidly)\\s+(fallen|dropped|declined|decreased|come down|eased)\\b","\\bha(s|ve)\\s+(plunged|plummeted|tumbled|slumped|collapsed|nosedived)\\b"],"uitleg":"Het afgelopen jaar (tot nu) = present perfect: *has fallen sharply*.","mark":"has fallen sharply"},{"label":"het afgelopen jaar","patronen":["\\b(over|in|during|throughout)\\s+the\\s+(past|last)\\s+(year|twelve months|12 months)\\b","\\bover\\s+the\\s+course\\s+of\\s+the\\s+(past|last)\\s+(year|twelve months|12 months)\\b"],"uitleg":"Het afgelopen jaar = *over the past year* (*the last year*).","mark":"over the past year"}],"fouten":[{"id":"ps_past_year","patroon":"\\binflation\\s+(fell|dropped|declined|decreased)\\b.*\\b(past|last)\\s+(year|twelve months|12 months)\\b","uitleg":"*Over the past year* loopt tot nu: gebruik de **present perfect** (*has fallen*), geen past simple."},{"id":"strongly","patroon":"\\b(fallen|dropped|declined|decreased|fell)\\s+strongly\\b|\\bstrongly\\s+(fallen|dropped|declined|decreased)\\b","uitleg":"Sterk dalen = *fall sharply / significantly*; *strongly* past niet bij dalen."}]},{"niveau":"pittig","nl":"Hoewel het bedrijf zijn marktaandeel heeft vergroot, bleef de winst per aandeel achter bij de schattingen van analisten.","model":"Although the company has increased its market share, earnings per share fell short of analysts' estimates.","elementen":[{"label":"hoewel","patronen":["\\b(although|even though|though|while|whilst|despite the fact that)\\b","\\bdespite\\s+(having\\s+)?\\w+ing\\b"],"uitleg":"Hoewel + zin = *although*; *despite* staat voor een zelfstandig naamwoord of een -ing-vorm (*despite having increased*).","mark":"Although"},{"label":"marktaandeel vergroten","patronen":["\\b(increased|grown|grew|expanded|raised|gained|boosted|enlarged|extended)\\s+(its\\s+|their\\s+)?market\\s+share\\b","\\b(won|improved|increased|grown|gained|expanded|boosted)\\s+(its\\s+|a\\s+(larger|bigger|greater)\\s+)?share\\s+of\\s+the\\s+market\\b","\\b(won|improved)\\s+(its\\s+)?market\\s+share\\b","\\b(market\\s+share|share\\s+of\\s+the\\s+market)\\s+(has\\s+)?(grown|increased|risen|expanded|improved)\\b"],"uitleg":"Marktaandeel vergroten = *increase / grow its market share* (of *gain market share*).","mark":"increased its market share"},{"label":"winst per aandeel","patronen":["\\b(earnings per share|eps)\\b"],"uitleg":"Winst per aandeel = vaste term *earnings per share* (*EPS*).","mark":"earnings per share"},{"label":"achterblijven bij de schattingen","patronen":["\\b(fell|came in|were|was)\\s+short\\s+of\\s+(the\\s+)?(analysts'?|analyst|market)\\s+(estimates|expectations|forecasts)\\b","\\bmissed\\s+(the\\s+)?(analysts'?|analyst|market)\\s+(estimates|expectations|forecasts)\\b","\\b(were|was|came in|remained|stayed)\\s+below\\s+(the\\s+)?(analysts'?|analyst|market)\\s+(estimates|expectations|forecasts)\\b","\\blagged\\s+behind\\s+(the\\s+)?(analysts'?|analyst)\\s+(estimates|expectations|forecasts)\\b","\\bfailed\\s+to\\s+meet\\s+(the\\s+)?(analysts'?|analyst)\\s+(estimates|expectations|forecasts)\\b","\\b(estimates|expectations|forecasts)\\s+of\\s+(the\\s+)?analysts\\b","\\b(fell|came in|were|was)\\s+(short\\s+of|below)\\s+(the\\s+)?consensus(\\s+estimates?|\\s+forecasts?|\\s+expectations)?\\b","\\bfell\\s+short\\s+of\\s+what\\s+analysts\\s+(had\\s+)?(expected|forecast|estimated|predicted)\\b","\\b(trailed|lagged)\\s+(behind\\s+)?(the\\s+)?(analysts'?|analyst|consensus)\\s+(estimates|expectations|forecasts)\\b","\\bmissed\\s+(the\\s+)?consensus\\b"],"uitleg":"Achterblijven bij = *fall short of* (of *miss*, *come in below*) *analysts' estimates*.","mark":"fell short of analysts' estimates"}],"fouten":[{"id":"profit_per_share","patroon":"\\bprofits?\\s+per\\s+share\\b","uitleg":"Vaste term: *earnings per share* (EPS), niet *profit per share*."},{"id":"despite_zin","patroon":"\\bdespite\\s+(the\\s+)?(company|firm|group)\\s+(has|had|have)\\b","uitleg":"*Despite* + zelfstandig naamwoord of -ing-vorm (*despite having increased*); bij een volledige zin gebruik je *although*."}]},{"niveau":"pittig","nl":"Als de regering de btw niet verlaagt, zullen de consumentenbestedingen volgend jaar waarschijnlijk krimpen.","model":"If the government does not cut VAT, consumer spending is likely to shrink next year.","elementen":[{"label":"als ... niet verlaagt (present)","patronen":["\\bif\\b[^.]*\\b(does not|doesn't|fails to)\\s+(cut|reduce|lower)\\b","\\bunless\\b[^.]*\\b(cuts|reduces|lowers)\\b","\\bshould\\b[^.]*\\b(not|fail to)\\s+(cut|reduce|lower)\\b","\\bif\\b[^.]*\\bis\\s+not\\s+(cut|reduced|lowered)\\b","\\bunless\\b[^.]*\\bis\\s+(cut|reduced|lowered)\\b"],"uitleg":"Na *if* de present simple: *if the government does not cut* (of *unless it cuts*).","mark":"does not cut"},{"label":"btw","patronen":["\\bvat\\b|\\bvalue[- ]added tax\\b"],"uitleg":"Btw = *VAT* (*value added tax*).","mark":"VAT"},{"label":"consumentenbestedingen","patronen":["\\bconsumer\\s+spending\\b|\\bhousehold\\s+spending\\b|\\bconsumer\\s+expenditure\\b"],"uitleg":"Consumentenbestedingen = *consumer spending* (ontelbaar, enkelvoud: *is*).","mark":"consumer spending"},{"label":"waarschijnlijk krimpen","patronen":["\\b(is|are)\\s+likely\\s+to\\s+(shrink|fall|decline|contract|drop|decrease)\\b","\\b(will|would)\\s+(probably|likely)\\s+(shrink|fall|decline|contract|drop|decrease)\\b","\\b(is|are)\\s+expected\\s+to\\s+(shrink|fall|decline|contract|drop|decrease)\\b","\\bprobably\\s+(shrink|fall|decline|contract)\\b","\\b(is|are)\\s+likely\\s+to\\s+(go down|weaken)\\b","\\b(will|would)\\s+(probably|likely)\\s+(go down|weaken)\\b","\\b(is|are)\\s+probably\\s+going\\s+to\\s+(shrink|fall|decline|contract|drop|decrease|go down|weaken)\\b"],"uitleg":"Waarschijnlijk krimpen = *is likely to shrink* (of *will probably fall*).","mark":"is likely to shrink"},{"label":"volgend jaar","patronen":["\\bnext\\s+year\\b|\\bin\\s+the\\s+coming\\s+year\\b"],"uitleg":"Volgend jaar = *next year* (zonder *the*).","mark":"next year"}],"fouten":[{"id":"if_will_cut","patroon":"\\bif\\b[^,.;]*\\bwill\\b\\s+(not\\s+)?(cut|reduce|lower)\\b","uitleg":"Na *if* geen *will*: *if the government does not cut VAT*."}]},{"niveau":"pittig","nl":"Sinds de overname zijn de inkomsten van de groep met meer dan een derde gestegen, terwijl de kosten gelijk bleven.","model":"Since the takeover, the group's revenues have risen by more than a third, while costs have remained flat.","elementen":[{"label":"sinds de overname","patronen":["\\bsince\\s+the\\s+(takeover|acquisition|merger|buyout)\\b"],"uitleg":"Overname = *takeover* (of *acquisition*); sinds = *since*.","mark":"Since the takeover"},{"label":"inkomsten","patronen":["\\b(revenues?|turnover|sales|income|earnings)\\b"],"uitleg":"Inkomsten = *revenue(s)*.","mark":"revenues"},{"label":"present perfect + gestegen","patronen":["\\bha(s|ve)\\s+(been\\s+)?(risen|increased|grown|gone up|climbed|jumped|soared|rising|increasing|growing)\\b","\\bha(s|ve)\\s+(been\\s+)?(surged|expanded|rocketed|skyrocketed)\\b"],"uitleg":"Bij *since* hoort de present perfect: *have risen*.","mark":"have risen"},{"label":"met meer dan een derde","patronen":["\\b(by\\s+)?(more than|over|upwards of|well over)\\s+(a|one)[- ]third\\b","\\b(by\\s+)?(more than|over)\\s+33%","\\b(by\\s+)?(more than|over)\\s+33\\.3%"],"uitleg":"Met meer dan een derde = *by more than a third*.","mark":"by more than a third"},{"label":"kosten bleven gelijk","patronen":["\\bcosts\\s+(have\\s+)?(remained|stayed|held|been|kept)\\s+(flat|stable|unchanged|steady|the same|level|constant)\\b","\\bcosts\\s+(were|have been)\\s+(flat|stable|unchanged|steady|constant)\\b","\\bcosts\\s+(did|have)\\s+not\\s+(change|changed|risen|increased)\\b","\\bcosts\\s+(have\\s+)?(remained|stayed|been)\\s+(broadly\\s+|largely\\s+|virtually\\s+|essentially\\s+)?(unchanged|flat|stable|at the same level|level|steady)\\b","\\bcosts\\s+(did|have)\\s+not\\s+(rise|risen|increase|increased)\\b"],"uitleg":"Gelijk blijven = *remain flat / stable / unchanged*.","mark":"costs have remained flat"}],"fouten":[{"id":"since_ps","patroon":"^(?!.*\\b(has|have|had)\\b).*\\bsince\\b","uitleg":"Bij *since* + startpunt gebruik je de **present perfect** (*has fallen since 2020*), geen past simple."}]},{"niveau":"pittig","nl":"Analisten waarschuwen dat de banken minder geld zullen uitlenen aan kmo's, wat het economische herstel zou kunnen afremmen.","model":"Analysts warn that banks will lend less money to SMEs, which could slow down the economic recovery.","elementen":[{"label":"waarschuwen dat","patronen":["\\bwarn(s|ed|ing)?\\b"],"uitleg":"Waarschuwen dat = *warn that*.","mark":"warn"},{"label":"uitlenen aan = lend to","patronen":["\\blend\\s+less\\s+(money\\s+|capital\\s+|credit\\s+)?to\\b","\\b(reduce|cut|curb|restrict|tighten|scale back|cut back on|cut back)\\s+(their\\s+|the\\s+)?(lending|loans|credit)\\s+to\\b","\\blend\\s+(smes|small\\b[^.]*)\\s+less\\b","\\b(provide|offer|extend|grant)\\s+(less|fewer)\\s+(credit|loans|money|lending)\\s+to\\b","\\bmake\\s+(fewer|less)\\s+loans\\s+to\\b"],"uitleg":"Uitlenen *aan* = *lend to*; *borrow* = lenen *van*.","mark":"lend less money to"},{"label":"kmo's","patronen":["\\b(smes?|small and medium[- ]sized (enterprises|businesses|companies|firms)|small and medium (enterprises|businesses)|small (businesses|firms|companies))\\b"],"uitleg":"Kmo's = *SMEs* (*small and medium-sized enterprises*).","mark":"SMEs"},{"label":"zou kunnen afremmen","patronen":["\\b(could|may|might|would)\\s+(slow( down)?|hamper|hold back|hinder|curb|dampen|undermine|stall|delay|weaken|jeopardi[sz]e|threaten|derail|choke off|stifle|impede)\\b","\\b(could|may|might|would)\\s+(act as|put|be)\\s+a\\s+brake\\s+on\\b","\\b(could|may|might|would)\\s+weigh\\s+on\\b"],"uitleg":"Zou kunnen afremmen = *could slow down* (of *hamper, hold back*).","mark":"could slow down"},{"label":"economisch herstel","patronen":["\\beconomic\\s+recovery\\b|\\bthe\\s+recovery\\b","\\brecovery\\s+of\\s+the\\s+economy\\b","\\beconomy's\\s+recovery\\b"],"uitleg":"Economisch herstel = *economic recovery* (niet *economical*).","mark":"economic recovery"}],"fouten":[{"id":"borrow_to","patroon":"\\bborrow(s|ed|ing)?\\s+(less\\s+)?(money\\s+)?to\\b","uitleg":"Uitlenen *aan* = *lend to*. *Borrow* betekent lenen *van*."}]}];
+const FOUTEN_ALG = [{"id":"despite_of","patroon":"\\bdespite of\\b","uitleg":"*Despite* krijgt geen *of*: *despite the crisis* of *in spite of the crisis*."},{"id":"decimale_komma","patroon":"\\d,\\d{1,2}(?!\\d)","uitleg":"In het Engels schrijf je een decimale **punt**: *1.2%*, niet *1,2%*. De komma scheidt duizendtallen (*2,000*)."},{"id":"duizendtal_punt","patroon":"\\b[1-9]\\d{0,2}\\.\\d{3}\\b(?!\\s*%|\\s*percentage)","uitleg":"Duizendtallen krijgen in het Engels een **komma**: *2,000 jobs*, niet *2.000*."},{"id":"long_term","patroon":"\\bon the (long|short) (term|run)\\b","uitleg":"Niet *on the long term*: zeg *in the long term* (of *in the long run*)."},{"id":"win_profit","patroon":"\\b(win|wins|won|winning)\\s+(a\\s+|an\\s+)?(\\w+\\s+)?(profit|profits)\\b","uitleg":"Winst *maken* = *make a profit* (of *post/report a profit*); *win* gebruik je voor een wedstrijd of een contract."},{"id":"economical","patroon":"\\beconomical\\s+(growth|recovery|crisis|situation|outlook|policy|downturn|data|conditions|slowdown|activity)\\b","uitleg":"*Economic* = van de economie (*economic growth*); *economical* = zuinig."},{"id":"raise_zonder_vw","patroon":"(?:^|\\b(?!(?:were|was|been|be|is|are|being|am|get|got)\\b)[a-z']+\\s+)rais(e|es|ed|ing)\\s+(by|to|with|sharply|slightly|steadily|significantly|again|\\d)","uitleg":"Stijgt iets vanzelf (zonder lijdend voorwerp), dan gebruik je *rise – rose – risen*. *Raise* heeft een lijdend voorwerp (*raise rates*) of staat in de passief (*rates were raised*)."},{"id":"met_procent","patroon":"\\bwith\\s+([£€$]\\d|\\d+(\\.\\d+)?%)","uitleg":"Stijgen *met* 5% = *by* 5%, niet *with*."},{"id":"informeel","patroon":"\\b(a lot of|lots of|big|huge|got|gotten|kind of|pretty|stuff|really|okay)\\b","uitleg":"Informeel woord. In formeel Business English: *a significant/considerable* (in plaats van *a lot of*), *large/substantial* (in plaats van *big*), *received/obtained* (in plaats van *got*)."},{"id":"samentrekking","patroon":"\\b(won't|can't|isn't|aren't|doesn't|don't|didn't|wasn't|weren't|hasn't|haven't|wouldn't|couldn't|shouldn't|it's|that's|there's|they're)\\b","uitleg":"Formeel register: schrijf de vorm voluit (*will not*, *does not*), geen samentrekking."},{"id":"ontelbaar_mv","patroon":"\\b(informations|advices|evidences|equipments|feedbacks|spendings)\\b","uitleg":"Dit woord is ontelbaar en krijgt geen meervouds-s (*information, advice, evidence, spending*)."},{"id":"milliard","patroon":"\\bmilliards?\\b","uitleg":"Een miljard = *a billion* (*€2bn*); *milliard* bestaat in modern Engels niet."},{"id":"actual","patroon":"\\bactual\\b","uitleg":"Valse vriend: *actual* = werkelijk. Actueel = *current*."}];
+const KEY = "beo_vertaaltest_v1";
+
+// ---------- normaliseren en controleren ----------
+function norm(s){
+  let t = (s||"").normalize("NFKC").toLowerCase()
+    .replace(/[‘’‛`´]/g,"'").replace(/[“”]/g,'"')
+    .replace(/[‐-―−]/g,"-").replace(/\s+/g," ");
+  t = t.replace(/\s*(per\s?cent|percent)\b/g, "%").replace(/(\d)\s+%/g, "$1%");
+  const W = {one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,twenty:20,forty:40,fifty:50};
+  t = t.replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|twenty|forty|fifty)%/g, (m, w) => W[w] + "%");
+  t = t.replace(/(\d(?:[\d,.]*\d)?)\s*(million|mln|mn)\b/g, "$1m").replace(/(\d(?:[\d,.]*\d)?)\s*(billion|bn)\b/g, "$1bn");
+  t = t.replace(/\b(?:eur|euro)\s?(\d)/g, "€$1").replace(/\b(?:gbp|stg)\s?(\d)/g, "£$1").replace(/\b(?:usd|us\$)\s?(\d)/g, "$$$1");
+  t = t.replace(/([€£$])\s+(\d)/g, "$1$2");
+  t = t.replace(/(\d(?:[\d,.]*\d)?(?:m|bn)?)\s+(euros?|eur)\b/g, "€$1")
+       .replace(/(\d(?:[\d,.]*\d)?(?:m|bn)?)\s+(pounds(?: sterling)?|sterling|gbp)\b/g, "£$1")
+       .replace(/(\d(?:[\d,.]*\d)?(?:m|bn)?)\s+(us dollars|dollars|usd)\b/g, "$$$1");
+  return t.trim();
+}
+function rx(p){ return new RegExp(p, "i"); }
+function evaluate(z, text){
+  const t = norm(text);
+  const els = z.elementen.map(el => el.patronen.some(p => rx(p).test(t)));
+  const fouten = [...FOUTEN_ALG, ...z.fouten].filter(f => rx(f.patroon).test(t)).map(f => f.id);
+  return {els, fouten};
+}
+function scoreOf(a){ return a.els.filter(Boolean).length / a.els.length; }
+function foutUitleg(z, id){ const f = [...z.fouten, ...FOUTEN_ALG].find(x => x.id === id); return f ? f.uitleg : id; }
+
+// ---------- opslag ----------
+let S = load();
+function load(){
+  try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && s.oef){ s.approved = s.approved || []; return s; } }catch(e){}
+  return {round:null, oef:{}, approved:[]};
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+// ---------- weergave ----------
+const $ = id => document.getElementById(id);
+function esc(s){ return String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function rich(s){ return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>"); }
+function show(id){
+  for(const s of ["scrStart","scrQuiz","scrEnd","scrOef"]) $(s).classList.toggle("hidden", s!==id);
+  $("nOef").textContent = Object.keys(S.oef).length;
+}
+function modelHtml(z){
+  const m = z.model, spans = [];
+  for(const el of z.elementen){
+    let from = 0, i;
+    while((i = m.indexOf(el.mark, from)) !== -1){
+      if(!spans.some(s => i < s.e && i + el.mark.length > s.b)){ spans.push({b:i, e:i + el.mark.length, l:el.label}); break; }
+      from = i + 1;
+    }
+  }
+  spans.sort((a,b) => a.b - b.b);
+  let out = "", pos = 0;
+  for(const s of spans){ out += esc(m.slice(pos, s.b)) + `<mark title="${esc(s.l)}">${esc(m.slice(s.b, s.e))}</mark>`; pos = s.e; }
+  return out + esc(m.slice(pos));
+}
+function feedbackHtml(z, a, idx, interactive){
+  const sc = scoreOf(a), n = a.els.filter(Boolean).length;
+  let h = `<div class="score ${sc === 1 ? "full" : "part"}">${n} / ${a.els.length} sleutelelementen (${Math.round(100*sc)} %)</div><ul class="els">`;
+  z.elementen.forEach((el, i) => {
+    const own = a.own && a.own[i];
+    if(a.els[i]) h += `<li class="ok"><span class="ic">✓</span><span class="lab">${esc(el.label)}</span>${own ? ' <span class="muted">(jouw versie, goedgekeurd)</span>' : ""}</li>`;
+    else h += `<li class="bad"><span class="ic">✗</span><span class="lab">${esc(el.label)}</span>`
+            + (interactive ? `<button class="tiny" data-own="${i}">Mijn versie was ook juist</button>` : "")
+            + `<div class="ux">${rich(el.uitleg)}</div></li>`;
+  });
+  for(const id of a.fouten) h += `<li class="warn"><span class="ic">!</span><span class="lab">Let op</span><div class="ux">${rich(foutUitleg(z, id))}</div></li>`;
+  h += `</ul><div class="model"><div class="t">Modelvertaling (sleutelelementen gemarkeerd)</div>${modelHtml(z)}</div>`
+     + `<div class="note">Andere formuleringen kunnen ook juist zijn. De test zoekt alleen sleutelelementen en bekende fouten; het is geen volledige correctie.</div>`;
+  return h;
+}
+
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function startRound(ids, label, random){
+  const q = random ? shuffle(ids.slice()) : ids.slice();
+  S.round = {label, total:q.length, queue:q, initial:Object.fromEntries(q.map(i => [i, true])), done:0,
+             res:{}, phase:"ask", finished:false};
+  save(); render(); show("scrQuiz");
+}
+function homeScreen(){
+  const r = S.round;
+  if(r && !r.finished){
+    $("resumeBox").classList.remove("hidden");
+    $("resumeInfo").textContent = `${r.label}: ${r.done} van ${r.total} gedaan, ${r.queue.length} nog in de wachtrij.`;
+  } else $("resumeBox").classList.add("hidden");
+  show("scrStart");
+}
+function firstScore(r){
+  let ok = 0, tot = 0;
+  for(const k in r.res){ const a = r.res[k][0]; ok += a.els.filter(Boolean).length; tot += a.els.length; }
+  return {ok, tot, pct: tot ? Math.round(100*ok/tot) : 0};
+}
+function render(){
+  const r = S.round, idx = r.queue[0], z = Z[idx];
+  $("pDone").textContent = r.done; $("pTot").textContent = r.total; $("pQueue").textContent = r.queue.length;
+  $("pScore").textContent = firstScore(r).pct + " %";
+  $("pBar").style.width = (100*r.done/Math.max(1,r.total)) + "%";
+  $("nOef").textContent = Object.keys(S.oef).length;
+  const tries = (r.res[idx]||[]).length;
+  $("qMeta").textContent = `Zin ${idx+1} · ${z.niveau}` + (tries && r.phase === "ask" ? " · herhaling" : "");
+  $("qNl").textContent = z.nl;
+  const ta = $("answer"), fb = $("fb");
+  if(r.phase === "feedback"){
+    const a = r.res[idx][r.res[idx].length - 1];
+    ta.value = a.text; ta.readOnly = true;
+    fb.innerHTML = feedbackHtml(z, a, idx, true); fb.classList.remove("hidden");
+  } else {
+    ta.readOnly = false; if(r.draftFor !== idx){ ta.value = ""; }
+    fb.innerHTML = ""; fb.classList.add("hidden");
+  }
+  $("btnCheck").classList.toggle("hidden", r.phase !== "ask");
+  $("btnNext").classList.toggle("hidden", r.phase !== "feedback");
+  setTimeout(() => ta.focus(), 30);
+}
+function check(){
+  const r = S.round; if(!r || r.phase !== "ask") return;
+  const idx = r.queue[0], z = Z[idx], text = $("answer").value;
+  if(!text.trim()){ $("answer").focus(); return; }
+  const a = evaluate(z, text);
+  a.text = text; a.own = {};
+  (r.res[idx] = r.res[idx] || []).push(a);
+  r.phase = "feedback"; r.draftFor = null;
+  save(); render();
+}
+function ownCorrect(i){
+  const r = S.round; if(!r || r.phase !== "feedback") return;
+  const idx = r.queue[0], z = Z[idx], a = r.res[idx][r.res[idx].length - 1];
+  if(a.els[i]) return;
+  a.els[i] = true; a.own[i] = true;
+  S.approved.push({zin: idx + 1, element: z.elementen[i].label, antwoord: a.text.trim(), datum: new Date().toISOString()});
+  save(); render();
+}
+function next(){
+  const r = S.round; if(!r || r.phase !== "feedback") return;
+  const idx = r.queue.shift(), a = r.res[idx][r.res[idx].length - 1];
+  if(scoreOf(a) < 1){
+    const o = S.oef[idx] || {count:0, laterOk:false};
+    o.count++; o.laterOk = false; o.text = a.text; o.els = a.els.slice(); S.oef[idx] = o;
+    const gap = 5 + Math.floor(Math.random()*4);
+    r.queue.splice(Math.min(gap, r.queue.length), 0, idx);
+  } else {
+    if(S.oef[idx]) S.oef[idx].laterOk = true;
+    if(r.initial[idx]){ r.done++; delete r.initial[idx]; }
+  }
+  r.phase = "ask";
+  if(!r.queue.length){ r.finished = true; save(); endScreen(); return; }
+  save(); render();
+}
+function endScreen(){
+  const r = S.round, fs = firstScore(r);
+  $("eScore").textContent = `${fs.ok} / ${fs.tot} (${fs.pct} %)`;
+  const herhaald = Object.keys(r.res).filter(k => r.res[k].length > 1).length;
+  $("eInfo").textContent = `sleutelelementen bij de eerste poging · ${herhaald} zinnen moesten opnieuw`;
+  let h = "";
+  for(const k of Object.keys(r.res).map(Number).sort((a,b) => a-b)){
+    const z = Z[k], tries = r.res[k], first = tries[0], last = tries[tries.length-1];
+    h += `<div class="ov"><div class="meta">Zin ${k+1} · ${z.niveau} · eerste poging ${Math.round(100*scoreOf(first))} %${tries.length > 1 ? ` · ${tries.length} pogingen` : ""}</div>`
+       + `<div class="nl">${esc(z.nl)}</div><div class="t muted" style="font-size:.82rem">Jouw antwoord</div><div class="mine">${esc(last.text)}</div>`
+       + feedbackHtml(z, last, k, false) + `</div>`;
+  }
+  $("eList").innerHTML = h;
+  $("btnPractice2").disabled = Object.keys(S.oef).length === 0;
+  show("scrEnd");
+}
+function oefScreen(){
+  const ks = Object.keys(S.oef).map(Number).sort((a,b) => a-b);
+  let h = ks.length ? `<table><thead><tr><th>Zin</th><th>Jouw antwoord</th><th>Modelvertaling</th><th></th></tr></thead><tbody>` : '<p class="muted">Nog niets te oefenen.</p>';
+  for(const k of ks){
+    const o = S.oef[k], z = Z[k];
+    const mis = z.elementen.filter((el, i) => o.els && !o.els[i]).map(el => esc(el.label)).join(", ");
+    h += `<tr data-zin="${k+1}"><td>${k+1}<div class="muted" style="font-size:.8rem">${o.count}× onder 100 %</div></td>`
+       + `<td><div class="muted" style="font-size:.8rem">${esc(z.nl)}</div><div class="mine">${esc(o.text||"")}</div>${mis ? `<div class="muted" style="font-size:.8rem">Ontbrak: ${mis}</div>` : ""}</td>`
+       + `<td>${modelHtml(z)}</td><td>${o.laterOk ? '<span class="later">✓ later wel 100 %</span>' : ""}</td></tr>`;
+  }
+  if(ks.length) h += "</tbody></table>";
+  $("oefList").innerHTML = h;
+  $("btnPractice").disabled = !ks.length; $("btnClearOef").disabled = !ks.length;
+  show("scrOef");
+}
+function practice(){
+  const ks = Object.keys(S.oef).map(Number).sort((a,b) => a-b);
+  if(ks.length) startRound(ks, `Nog te oefenen (${ks.length})`, false);
+}
+
+// ---------- events ----------
+$("btnStart").onclick = () => startRound(Z.map((_, i) => i), "Alle 20 zinnen", $("optRandom").checked);
+$("btnResume").onclick = () => { render(); show("scrQuiz"); };
+$("btnCheck").onclick = check;
+$("btnNext").onclick = next;
+$("fb").addEventListener("click", e => { const b = e.target.closest("[data-own]"); if(b) ownCorrect(Number(b.dataset.own)); });
+$("btnRestart").onclick = () => { if(confirm("Deze ronde stoppen en opnieuw beginnen? De lijst 'Nog te oefenen' blijft bewaard.")){ S.round = null; save(); homeScreen(); } };
+$("btnPractice").onclick = practice; $("btnPractice2").onclick = practice;
+$("btnHome").onclick = () => { S.round = null; save(); homeScreen(); };
+$("btnClearOef").onclick = () => { if(confirm("De lijst 'Nog te oefenen' wissen?")){ S.oef = {}; save(); oefScreen(); } };
+$("tabOef").onclick = oefScreen;
+$("btnBack").onclick = $("tabTest").onclick = () => {
+  const r = S.round;
+  if(r && !r.finished){ render(); show("scrQuiz"); } else if(r && r.finished) endScreen(); else homeScreen();
+};
+$("answer").addEventListener("input", () => { const r = S.round; if(r && r.phase === "ask"){ r.draftFor = r.queue[0]; } });
+$("answer").addEventListener("keydown", e => {
+  if(e.key !== "Enter" || e.repeat) return;
+  const r = S.round; if(!r) return;
+  if(r.phase === "ask" && (e.metaKey || e.ctrlKey)){ e.preventDefault(); check(); }
+  else if(r.phase === "feedback"){ e.preventDefault(); next(); }
+});
+document.addEventListener("keydown", e => {
+  if(e.key !== "Enter" || e.repeat || e.target.tagName === "BUTTON" || e.target.id === "answer") return;
+  const r = S.round;
+  if(r && r.phase === "feedback" && !$("scrQuiz").classList.contains("hidden")){ e.preventDefault(); next(); }
+});
+
+(function init(){
+  const r = S.round;
+  if(r && !r.finished){ render(); show("scrQuiz"); } else homeScreen();
+})();
+</script>
+</body>
+</html>
