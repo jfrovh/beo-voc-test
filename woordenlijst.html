@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Business English · woordenlijst 150</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d2330;--muted:#5d6676;--line:#dcd8cf;--accent:#2f5d8a;
+--ok:#1f7a4d;--okbg:#e5f4ec;--bad:#b3261e;--badbg:#fbe9e7;--warn:#8a5a00;--chip:#eef1f5}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--card:#1d2128;--ink:#e8eaee;--muted:#a3abb8;
+--line:#333944;--accent:#7fb0e0;--ok:#5fd19a;--okbg:#17352a;--bad:#ff8a80;--badbg:#3d1d1b;--warn:#e8b85c;--chip:#272c35}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+font-size:19px;line-height:1.45;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+h1{font-size:1.15rem;margin:0;font-weight:650}
+.tabs{display:flex;gap:6px}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);
+border-radius:12px;padding:10px 16px;cursor:pointer;min-height:46px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){button.primary{color:#0e1a26}}
+button.small{padding:6px 12px;min-height:38px;font-size:.9rem}
+button:disabled{opacity:.45}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 22px;margin-bottom:14px}
+.progress{display:flex;gap:14px;flex-wrap:wrap;font-size:.92rem;color:var(--muted);margin-bottom:10px}
+.progress b{color:var(--ink)}
+.bar{height:6px;background:var(--chip);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.bar>div{height:100%;background:var(--accent);width:0}
+.meta{font-size:.82rem;color:var(--muted);margin-bottom:6px}
+.nl{font-size:1.35rem;font-weight:650;margin:2px 0 12px}
+.zin{font-size:1.25rem;margin:0 0 10px;font-style:italic}
+.zin .gap{font-style:normal;display:inline-block;min-width:4.5em;border-bottom:2px solid var(--accent);text-align:center;color:var(--accent)}
+.vorm{display:inline-block;background:var(--chip);border-radius:8px;padding:2px 10px;font-size:.9rem;margin-bottom:12px}
+#qZin{margin-bottom:14px}
+input[type=text]{width:100%;font-size:1.4rem;padding:12px 14px;border-radius:12px;border:2px solid var(--line);
+background:var(--bg);color:var(--ink);outline:none}
+input[type=text]:focus{border-color:var(--accent)}
+input.ok{border-color:var(--ok);background:var(--okbg)}
+input.bad{border-color:var(--bad);background:var(--badbg)}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.fb{margin-top:14px;border-radius:12px;padding:12px 14px;display:none}
+.fb.ok{display:block;background:var(--okbg);color:var(--ink);border-left:5px solid var(--ok)}
+.fb.bad{display:block;background:var(--badbg);color:var(--ink);border-left:5px solid var(--bad)}
+.fb .t{font-weight:700;margin-bottom:4px}
+.fb.ok .t{color:var(--ok)} .fb.bad .t{color:var(--bad)}
+.note{color:var(--warn);font-size:.9rem}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.85rem}
+.later{color:var(--ok);font-weight:600;white-space:nowrap}
+.opt{display:flex;flex-direction:column;gap:10px;margin:10px 0 16px}
+.opt label{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.opt input{width:22px;height:22px}
+.muted{color:var(--muted)}
+.big{font-size:2.2rem;font-weight:700;margin:6px 0}
+.synbox{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.synq{font-weight:600;margin-bottom:10px}
+.synq .muted{font-weight:400;font-size:.9rem;display:block}
+.fb.shown{display:block;background:var(--chip);border-left:5px solid var(--line)}
+.toplink{font-size:.85rem;color:var(--muted);display:block;margin-bottom:6px}.toplink a{color:var(--accent);text-decoration:none}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toplink"><a href="index.html">Voc-test</a> · <b>Woordenlijst 150</b> · <a href="vertaaltest.html">Vertaaltest</a></nav>
+<header>
+  <h1>Business English · woordenlijst 150</h1>
+  <div class="tabs">
+    <button class="small" id="tabTest">Test</button>
+    <button class="small" id="tabFout">Fout beantwoord (<span id="nFout">0</span>)</button>
+  </div>
+</header>
+
+<!-- START -->
+<section id="scrStart" class="card hidden">
+  <div id="resumeBox" class="hidden" style="margin-bottom:16px">
+    <button class="primary" id="btnResume">Verdergaan met je ronde</button>
+    <div class="muted" id="resumeInfo" style="font-size:.9rem;margin-top:6px"></div>
+  </div>
+  <div style="font-weight:650">Kies wat je wil oefenen</div>
+  <div class="opt" id="optSet">
+    <label><input type="radio" name="set" value="all" checked> <span>Alles (<span id="nAll"></span>)</span></label>
+    <label><input type="radio" name="set" value="Deel 1"> <span>Deel 1: Reporting · Downward · Crisis (<span id="nMM"></span>)</span></label>
+    <label><input type="radio" name="set" value="Deel 2"> <span>Deel 2: Upward · Growth · Forecasts · Acronyms (<span id="nET"></span>)</span></label>
+  </div>
+  <div class="opt">
+    <label><input type="checkbox" id="optRandom" checked> <span>Willekeurige volgorde</span></label>
+  </div>
+  <button class="primary" id="btnStart">Start</button>
+  <p class="muted" style="font-size:.88rem;margin:14px 0 0">Typ het Engelse woord of de uitdrukking en druk op Enter.
+  Hoofdletters tellen niet. Een fout woord komt een paar vragen later terug, tot je het één keer juist hebt.
+  Je voortgang wordt op dit toestel bewaard.</p>
+</section>
+
+<!-- VRAAG -->
+<section id="scrQuiz" class="hidden">
+  <div class="progress">
+    <span>Gedaan <b id="pDone">0</b>/<b id="pTot">0</b></span>
+    <span>Juist bij eerste poging <b id="pFirst">0</b></span>
+    <span>Nog in de wachtrij <b id="pQueue">0</b></span>
+  </div>
+  <div class="bar"><div id="pBar"></div></div>
+  <div class="card">
+    <div class="meta" id="qMeta"></div>
+    <div class="nl" id="qNl"></div>
+    <p class="zin" id="qZin"></p>
+    <div id="qVorm" class="vorm hidden"></div>
+    <div id="mainBox">
+    <input type="text" id="answer" autocomplete="off" autocorrect="off" autocapitalize="none"
+      spellcheck="false" enterkeyhint="go" aria-label="Jouw antwoord">
+    <div class="row">
+      <button class="primary" id="btnCheck">Controleer</button>
+      <button id="btnOwn" class="small hidden">Mijn antwoord was ook juist</button>
+    </div>
+    <div class="fb" id="fb"></div>
+    </div>
+    <div id="synBox" class="synbox hidden">
+      <div id="synQ" class="synq"></div>
+      <input type="text" id="synAnswer" autocomplete="off" autocorrect="off" autocapitalize="none"
+        spellcheck="false" enterkeyhint="go" aria-label="Synoniem">
+      <div class="row">
+        <button class="primary" id="btnSynCheck">Controleer</button>
+        <button id="btnSynSkip">Sla over</button>
+        <button id="btnSynOwn" class="small hidden">Mijn antwoord was ook juist</button>
+      </div>
+      <div class="fb" id="synFb"></div>
+    </div>
+    <div class="row"><button id="btnNext" class="primary hidden">Volgende</button></div>
+  </div>
+  <div class="row">
+    <button class="small" id="btnRestart">Opnieuw beginnen</button>
+  </div>
+</section>
+
+<!-- EINDE -->
+<section id="scrEnd" class="card hidden">
+  <div class="muted">Ronde klaar</div>
+  <div class="big" id="eScore"></div>
+  <div id="eInfo" class="muted"></div>
+  <h3 style="margin:18px 0 6px">Fout in deze ronde</h3>
+  <div id="eList"></div>
+  <h3 style="margin:18px 0 6px">Synoniemen om te onthouden</h3>
+  <div id="eSynList"></div>
+  <div class="row" style="margin-top:16px">
+    <button class="primary" id="btnPractice2">Oefen alleen mijn foute woorden</button>
+    <button id="btnHome">Nieuwe ronde kiezen</button>
+  </div>
+</section>
+
+<!-- FOUTENLIJST -->
+<section id="scrFout" class="card hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+    <h3 style="margin:0">Fout beantwoord</h3>
+    <div class="row" style="margin:0">
+      <button class="primary small" id="btnPractice">Oefen alleen mijn foute woorden</button>
+      <button class="small" id="btnClearFout">Lijst wissen</button>
+    </div>
+  </div>
+  <p class="muted" style="font-size:.88rem">Elk woord dat je ooit fout had, blijft hier staan. "Later wel juist" betekent dat je het daarna juist hebt getypt.</p>
+  <div id="foutList"></div>
+  <h3 style="margin:20px 0 4px">Synoniemen om te onthouden</h3>
+  <p class="muted" style="font-size:.88rem;margin-top:0">Een gemist synoniem maakt de hoofdvraag niet fout, maar komt later nog eens terug.</p>
+  <div id="synList"></div>
+  <div class="row"><button class="small" id="btnBack">Terug</button></div>
+</section>
+</div>
+
+<script>
+"use strict";
+const ITEMS = [{"id":"WL-001","bundel":"Deel 1","thema":"1 Reporting results","soort":"woord","nl":"bekendgemaakt, aangekondigd","zin":"The results are due to be ___ in May.","vorm":"voltooid deelwoord","antwoord":"announced","alt":["released","published","reported"],"synoniemen":["released"],"uitleg":"results are due to be announced = worden bekendgemaakt.","zn":false},{"id":"WL-002","bundel":"Deel 1","thema":"1 Reporting results","soort":"woord","nl":"jaar- (jaarwinst)","zin":"The group's ___ profits rose to £2bn.","vorm":"","antwoord":"annual","alt":["yearly","full-year"],"synoniemen":["full-year"],"uitleg":"annual profits = jaarwinst; ook full-year profits.","zn":false},{"id":"WL-003","bundel":"Deel 1","thema":"1 Reporting results","soort":"woord","nl":"dalende (beurs: a ___ market)","zin":"In a ___ market, share prices keep falling.","vorm":"","antwoord":"bear","alt":[],"synoniemen":[],"uitleg":"bear market = dalende beurs (de beer slaat naar beneden); bull = stijgend.","zn":false},{"id":"WL-004","bundel":"Deel 1","thema":"1 Reporting results","soort":"woord","nl":"stijgende (beurs: a ___ market)","zin":"Investors cheered as the ___ market entered its fifth year.","vorm":"","antwoord":"bull","alt":[],"synoniemen":[],"uitleg":"bull market = stijgende beurs (de stier stoot omhoog); bear = dalend.","zn":false},{"id":"WL-005","bundel":"Deel 1","thema":"1 Reporting results","soort":"woord","nl":"koop- (koopkracht = ___ power)","zin":"Inflation has eaten into consumers' ___ power.","vorm":"","antwoord":"purchasing","alt":["buying"],"synoniemen":["buying"],"uitleg":"purchasing power = buying power = koopkracht.","zn":false},{"id":"WL-006","bundel":"Deel 1","thema":"1 Reporting results","soort":"woord","nl":"kracht (koopkracht = purchasing ___)","zin":"Lower wages have reduced households' purchasing ___.","vorm":"","antwoord":"power","alt":[],"synoniemen":[],"uitleg":"purchasing / buying power = koopkracht.","zn":false},{"id":"WL-007","bundel":"Deel 1","thema":"1 Reporting results","soort":"woord","nl":"omstandigheden (marktomstandigheden)","zin":"Tough market ___ hit retailers last year.","vorm":"meervoud","antwoord":"conditions","alt":[],"synoniemen":[],"uitleg":"market conditions, tough trading conditions: altijd meervoud.","zn":false},{"id":"WL-008","bundel":"Deel 1","thema":"1 Reporting results","soort":"woord","nl":"vertrouwen (consumentenvertrouwen)","zin":"Lower petrol prices boosted consumer ___.","vorm":"","antwoord":"confidence","alt":["sentiment"],"synoniemen":[],"uitleg":"consumer confidence = consumentenvertrouwen.","zn":false},{"id":"WL-009","bundel":"Deel 1","thema":"1 Reporting results","soort":"woord","nl":"bestedingen (consumentenbestedingen)","zin":"A slowdown in consumer ___ hurt retailers.","vorm":"","antwoord":"spending","alt":["demand","expenditure"],"synoniemen":[],"uitleg":"consumer spending = consumentenbestedingen (ontelbaar).","zn":false},{"id":"WL-010","bundel":"Deel 1","thema":"1 Reporting results","soort":"woord","nl":"bleek, kwam aan het licht","zin":"It ___ that the firm had hidden its losses.","vorm":"verleden tijd","antwoord":"emerged","alt":["transpired"],"synoniemen":[],"uitleg":"it emerged that ... (zonder lijdend voorwerp).","zn":false},{"id":"WL-011","bundel":"Deel 1","thema":"1 Reporting results","soort":"woord","nl":"bewijs (ontelbaar)","zin":"The figures provide further ___ that the economy is slowing.","vorm":"","antwoord":"evidence","alt":["proof","signs","indication","indications"],"synoniemen":[],"uitleg":"evidence is ontelbaar: nooit evidences.","zn":false},{"id":"WL-012","bundel":"Deel 1","thema":"1 Reporting results","soort":"woord","nl":"vrijgegeven, gepubliceerd","zin":"Figures ___ yesterday show a rise in exports.","vorm":"voltooid deelwoord","antwoord":"released","alt":["published","issued","announced","out"],"synoniemen":["published"],"uitleg":"released figures = gepubliceerde cijfers.","zn":false},{"id":"WL-013","bundel":"Deel 1","thema":"1 Reporting results","soort":"woord","nl":"boek- (boekjaar = ___ year)","zin":"Profits are expected to rise in the current ___ year.","vorm":"","antwoord":"financial","alt":["fiscal"],"synoniemen":["fiscal"],"uitleg":"the (current) financial year = boekjaar (AmE fiscal year).","zn":false},{"id":"WL-014","bundel":"Deel 1","thema":"1 Reporting results","soort":"woord","nl":"stelde vast (door onderzoek)","zin":"The survey ___ that most firms expect lower sales.","vorm":"verleden tijd","antwoord":"found","alt":["showed","revealed","suggested","concluded","indicated"],"synoniemen":["showed"],"uitleg":"the survey found that ... = de enquête stelde vast.","zn":false},{"id":"WL-015","bundel":"Deel 1","thema":"1 Reporting results","soort":"woord","nl":"over het hele jaar (jaar-)","zin":"The bank will publish its ___ results on Thursday.","vorm":"","antwoord":"full-year","alt":["annual","yearly"],"synoniemen":["annual"],"uitleg":"full-year results / profits / figures / earnings.","zn":false},{"id":"WL-016","bundel":"Deel 1","thema":"1 Reporting results","soort":"woord","nl":"boekte (een winst of verlies)","zin":"The airline ___ a loss of £300m.","vorm":"verleden tijd","antwoord":"posted","alt":["reported","recorded","made","suffered","booked","announced","incurred"],"synoniemen":["reported","recorded"],"uitleg":"the company posted a profit / loss.","zn":false},{"id":"WL-017","bundel":"Deel 1","thema":"1 Reporting results","soort":"woord","nl":"kwartaal (eerstekwartaal- = first-___)","zin":"Apple's first-___ profits beat forecasts.","vorm":"","antwoord":"quarter","alt":[],"synoniemen":[],"uitleg":"first-quarter profits (met koppelteken vóór een zn.); quarterly = per kwartaal.","zn":false},{"id":"WL-018","bundel":"Deel 1","thema":"1 Reporting results","soort":"woord","nl":"per kwartaal, kwartaal-","zin":"The bank's ___ earnings were weaker than expected.","vorm":"","antwoord":"quarterly","alt":[],"synoniemen":[],"uitleg":"quarterly earnings / profit; met rangtelwoord: first-quarter.","zn":false},{"id":"WL-019","bundel":"Deel 1","thema":"1 Reporting results","soort":"woord","nl":"ooit opgetekend","zin":"It was the wettest summer ___.","vorm":"","antwoord":"on record","alt":["ever recorded","since records began"],"synoniemen":[],"uitleg":"on record = ooit gemeten (the lowest level on record).","zn":false},{"id":"WL-020","bundel":"Deel 1","thema":"1 Reporting results","soort":"woord","nl":"maakte bekend, meldde (cijfers)","zin":"The company ___ a 10% fall in sales.","vorm":"verleden tijd","antwoord":"reported","alt":["posted","announced","recorded","revealed","saw","suffered"],"synoniemen":["announced"],"uitleg":"the company reported a loss / a profit / a fall in sales.","zn":false},{"id":"WL-021","bundel":"Deel 1","thema":"1 Reporting results","soort":"woord","nl":"maakte bekend, onthulde","zin":"The firm ___ that it was in merger talks.","vorm":"verleden tijd","antwoord":"revealed","alt":["announced","disclosed","confirmed","said","reported"],"synoniemen":["disclosed"],"uitleg":"revealed that ...: een onderwerp maakt iets bekend.","zn":false},{"id":"WL-022","bundel":"Deel 1","thema":"1 Reporting results","soort":"woord","nl":"vertonend (tekenen ___)","zin":"The housing market is ___ signs of recovery.","vorm":"-ing-vorm","antwoord":"showing","alt":["displaying"],"synoniemen":[],"uitleg":"show signs of (growth / recovery).","zn":false},{"id":"WL-023","bundel":"Deel 1","thema":"1 Reporting results","soort":"woord","nl":"enquête","zin":"According to a ___ by the CBI, orders fell in May.","vorm":"","antwoord":"survey","alt":["poll","study","report"],"synoniemen":["poll"],"uitleg":"according to a survey (by); the survey found that.","zn":false},{"id":"WL-024","bundel":"Deel 1","thema":"1 Reporting results","soort":"woord","nl":"vóór belasting","zin":"___ profits rose 8% to £1.1bn.","vorm":"","antwoord":"pre-tax","alt":["before-tax"],"synoniemen":[],"uitleg":"pre-tax profits = winst vóór belasting.","zn":false},{"id":"WL-025","bundel":"Deel 1","thema":"2 Downward trends","soort":"woord","nl":"doen dalen, omlaag brengen","zin":"The government wants to ___ inflation.","vorm":"","antwoord":"bring down","alt":["reduce","lower","cut","curb","push down","drive down"],"synoniemen":["reduce","lower"],"uitleg":"bring down (prices / rates) = doen dalen.","zn":false},{"id":"WL-026","bundel":"Deel 1","thema":"2 Downward trends","soort":"woord","nl":"kromp (economie)","zin":"The economy ___ by 0.4% in the third quarter.","vorm":"verleden tijd","antwoord":"contracted","alt":["shrank","declined","fell"],"synoniemen":["shrank"],"uitleg":"the economy contracted = shrank.","zn":false},{"id":"WL-027","bundel":"Deel 1","thema":"2 Downward trends","soort":"woord","nl":"daling (zn.)","zin":"Analysts warned of a sharp ___ in sales.","vorm":"","antwoord":"decline","alt":["drop","fall","decrease","downturn","slump","dip"],"synoniemen":["drop","fall"],"uitleg":"a sharp / steep decline in (sales).","zn":false},{"id":"WL-028","bundel":"Deel 1","thema":"2 Downward trends","soort":"woord","nl":"daalde even, zakte licht","zin":"Prices ___ by 0.2% in March before rising again.","vorm":"verleden tijd","antwoord":"dipped","alt":["slipped","fell","dropped","eased","declined","edged down","edged lower","decreased"],"synoniemen":["slipped"],"uitleg":"prices dipped (by ... percent) = even en licht.","zn":false},{"id":"WL-029","bundel":"Deel 1","thema":"2 Downward trends","soort":"woord","nl":"daling (zn.)","zin":"Exporters reported a 5% ___ in orders.","vorm":"","antwoord":"drop","alt":["fall","decline","decrease","dip","slump"],"synoniemen":["fall"],"uitleg":"a (sharp) drop in (sales).","zn":false},{"id":"WL-030","bundel":"Deel 1","thema":"2 Downward trends","soort":"woord","nl":"zakte lichtjes (___ lower)","zin":"Shares ___ lower in quiet trading.","vorm":"verleden tijd","antwoord":"edged","alt":["inched","drifted","crept","slipped","moved","ticked"],"synoniemen":["inched"],"uitleg":"edged down / edged lower = een randje lager.","zn":false},{"id":"WL-031","bundel":"Deel 1","thema":"2 Downward trends","soort":"woord","nl":"daalde","zin":"Sales ___ by 6% last month.","vorm":"verleden tijd","antwoord":"fell","alt":["dropped","declined","decreased","slipped","slumped","went down"],"synoniemen":["dropped","declined"],"uitleg":"fell by ... percent; fall – fell – fallen.","zn":false},{"id":"WL-032","bundel":"Deel 1","thema":"2 Downward trends","soort":"woord","nl":"sterk, fors","zin":"Profits are expected to fall ___ this year.","vorm":"","antwoord":"sharply","alt":["steeply","significantly","considerably","dramatically","substantially","markedly"],"synoniemen":["steeply"],"uitleg":"fall sharply = sterk dalen.","zn":false},{"id":"WL-033","bundel":"Deel 1","thema":"2 Downward trends","soort":"woord","nl":"bleef achter (___ behind)","zin":"The firm's shares have ___ behind those of its rivals.","vorm":"voltooid deelwoord","antwoord":"lagged","alt":["fallen","trailed"],"synoniemen":[],"uitleg":"(shares) lagged behind = bleven achter.","zn":false},{"id":"WL-034","bundel":"Deel 1","thema":"2 Downward trends","soort":"woord","nl":"verloor (terrein: ___ ground)","zin":"The euro ___ ground against the dollar.","vorm":"verleden tijd","antwoord":"lost","alt":[],"synoniemen":[],"uitleg":"lost ground = terrein verloren; lose – lost – lost.","zn":false},{"id":"WL-035","bundel":"Deel 1","thema":"2 Downward trends","soort":"woord","nl":"dieptepunt (zn.)","zin":"Interest rates fell to a five-year ___.","vorm":"","antwoord":"low","alt":[],"synoniemen":[],"uitleg":"a two-week / three-month / five-year low (zn.).","zn":false},{"id":"WL-036","bundel":"Deel 1","thema":"2 Downward trends","soort":"woord","nl":"record- (laagste peil ooit = ___ low)","zin":"Interest rates are at a ___ low.","vorm":"","antwoord":"record","alt":["historic"],"synoniemen":[],"uitleg":"a record low / record-low interest rates.","zn":false},{"id":"WL-037","bundel":"Deel 1","thema":"2 Downward trends","soort":"woord","nl":"kelderden (zeer sterk gedaald)","zin":"Shares ___ after the CEO resigned.","vorm":"verleden tijd","antwoord":"plummeted","alt":["plunged","tumbled","slumped","crashed","collapsed","dived","sank","nosedived"],"synoniemen":["plunged"],"uitleg":"(shares) plummeted: dubbele m, enkele t.","zn":false},{"id":"WL-038","bundel":"Deel 1","thema":"2 Downward trends","soort":"woord","nl":"sterke daling (zn.)","zin":"The report warned of a ___ in house prices.","vorm":"","antwoord":"plunge","alt":["drop","fall","slump","collapse","crash","decline","tumble","dive"],"synoniemen":["slump"],"uitleg":"a plunge in (prices) = sterke daling.","zn":false},{"id":"WL-039","bundel":"Deel 1","thema":"2 Downward trends","soort":"woord","nl":"verminderen, verlagen (iemand doet het)","zin":"The firm plans to ___ costs by 10%.","vorm":"","antwoord":"reduce","alt":["cut","lower","slash","trim","bring down"],"synoniemen":["cut"],"uitleg":"reduce (costs / debt): met lijdend voorwerp (≠ decline).","zn":false},{"id":"WL-040","bundel":"Deel 1","thema":"2 Downward trends","soort":"woord","nl":"verloor (koers)","zin":"Shares in the miner ___ 4% yesterday.","vorm":"verleden tijd","antwoord":"shed","alt":["lost","fell","dropped","slipped","slid","declined","dipped","gave up","tumbled"],"synoniemen":["lost"],"uitleg":"(shares) shed ... percent; shed – shed – shed.","zn":false},{"id":"WL-041","bundel":"Deel 1","thema":"2 Downward trends","soort":"woord","nl":"kromp","zin":"Manufacturing output ___ for the third month in a row.","vorm":"verleden tijd","antwoord":"shrank","alt":["contracted","declined","fell","dropped","decreased"],"synoniemen":["contracted"],"uitleg":"the economy shrank; shrink – shrank – shrunk.","zn":false},{"id":"WL-042","bundel":"Deel 1","thema":"2 Downward trends","soort":"woord","nl":"zakte licht","zin":"Retail sales ___ 0.5% in June.","vorm":"verleden tijd","antwoord":"slipped","alt":["dipped","fell","dropped","eased","declined","edged down","edged lower","slid","decreased"],"synoniemen":["dipped"],"uitleg":"(shares) slipped ... percent = licht dalen.","zn":false},{"id":"WL-043","bundel":"Deel 1","thema":"2 Downward trends","soort":"woord","nl":"kelderde (sterk gedaald)","zin":"Car sales ___ by 20% last year.","vorm":"verleden tijd","antwoord":"slumped","alt":["plunged","plummeted","tumbled","collapsed","fell","dropped","sank"],"synoniemen":["plunged"],"uitleg":"sales / profits slumped = sterk gedaald.","zn":false},{"id":"WL-044","bundel":"Deel 1","thema":"2 Downward trends","soort":"woord","nl":"sterke terugval (zn.)","zin":"Investors fear a ___ in profits next year.","vorm":"","antwoord":"slump","alt":["fall","drop","decline","plunge","collapse","downturn"],"synoniemen":["plunge"],"uitleg":"a slump in sales / profits.","zn":false},{"id":"WL-045","bundel":"Deel 1","thema":"2 Downward trends","soort":"woord","nl":"sterk, steil","zin":"Profits suffered a ___ decline in 2024.","vorm":"","antwoord":"steep","alt":["sharp","significant","severe","dramatic","major","substantial","big","marked"],"synoniemen":["sharp"],"uitleg":"a steep drop / decline.","zn":false},{"id":"WL-046","bundel":"Deel 1","thema":"2 Downward trends","soort":"woord","nl":"scherp, sterk","zin":"There was a ___ fall in oil prices last week.","vorm":"","antwoord":"sharp","alt":["steep","significant","dramatic","big","major","substantial","sudden","marked","severe"],"synoniemen":["steep"],"uitleg":"a sharp fall / decline; fall sharply.","zn":false},{"id":"WL-047","bundel":"Deel 1","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"failliet (informeel: go ___)","zin":"The retailer went ___ last year after years of losses.","vorm":"","antwoord":"bust","alt":["bankrupt","under"],"synoniemen":["bankrupt"],"uitleg":"went bust (informeel) = went bankrupt.","zn":false},{"id":"WL-048","bundel":"Deel 1","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"failliet (go ___)","zin":"Hundreds of small firms could go ___ this winter.","vorm":"","antwoord":"bankrupt","alt":["bust","under"],"synoniemen":["bust"],"uitleg":"go bankrupt = failliet gaan.","zn":false},{"id":"WL-049","bundel":"Deel 1","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"rand (op de ___ van de ondergang)","zin":"The bank was on the ___ of collapse.","vorm":"","antwoord":"brink","alt":["verge","edge"],"synoniemen":["verge"],"uitleg":"on the brink of collapse = op de rand van de ondergang.","zn":false},{"id":"WL-050","bundel":"Deel 1","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"ondergang, ineenstorting","zin":"The company came close to ___ last year.","vorm":"","antwoord":"collapse","alt":["bankruptcy","failure","insolvency","ruin"],"synoniemen":[],"uitleg":"close to collapse / on the brink of collapse.","zn":false},{"id":"WL-051","bundel":"Deel 1","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"hard, moordend (concurrentie)","zin":"The firm faces ___ competition from Asian rivals.","vorm":"","antwoord":"tough","alt":["stiff","fierce","strong","intense","increasing","growing","heavy","severe","stronger"],"synoniemen":["stiff","fierce"],"uitleg":"tough competition; tough trading conditions.","zn":false},{"id":"WL-052","bundel":"Deel 1","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"handels- (marktomstandigheden)","zin":"Retailers blamed tough ___ conditions.","vorm":"","antwoord":"trading","alt":["market","economic","business"],"synoniemen":["market"],"uitleg":"tough trading conditions.","zn":false},{"id":"WL-053","bundel":"Deel 1","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"kostenbesparend","zin":"The board announced new ___ measures.","vorm":"","antwoord":"cost-cutting","alt":["cost-saving","austerity"],"synoniemen":["cost-saving"],"uitleg":"cost-cutting measures (vóór een zn., koppelteken).","zn":false},{"id":"WL-054","bundel":"Deel 1","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"stijgend","zin":"Margins were hit by ___ costs.","vorm":"","antwoord":"rising","alt":["higher","increasing","soaring","mounting","growing","escalating"],"synoniemen":["increasing"],"uitleg":"rising costs = stijgende kosten.","zn":false},{"id":"WL-055","bundel":"Deel 1","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"plotse ineenstorting (van de beurs)","zin":"Many investors lost money in the 1987 stock market ___.","vorm":"","antwoord":"crash","alt":["collapse"],"synoniemen":["collapse"],"uitleg":"a market crash.","zn":false},{"id":"WL-056","bundel":"Deel 1","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"ontslagen (banen: job ___)","zin":"The bank announced 5,000 job ___.","vorm":"meervoud","antwoord":"cuts","alt":["losses"],"synoniemen":["losses"],"uitleg":"job cuts = ontslagen; cost cuts.","zn":false},{"id":"WL-057","bundel":"Deel 1","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"verlaagd (prijzen)","zin":"Supermarkets have ___ prices to win customers.","vorm":"voltooid deelwoord","antwoord":"cut","alt":["slashed","lowered","reduced"],"synoniemen":["slashed"],"uitleg":"cut prices / costs; cut – cut – cut.","zn":false},{"id":"WL-058","bundel":"Deel 1","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"tekort (handelstekort)","zin":"The country's trade ___ widened to $60bn.","vorm":"","antwoord":"deficit","alt":["gap"],"synoniemen":["gap"],"uitleg":"trade deficit / budget deficit.","zn":false},{"id":"WL-059","bundel":"Deel 1","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"tegenvallend","zin":"Shares fell after ___ sales figures.","vorm":"","antwoord":"disappointing","alt":["weak","poor","lower","weaker-than-expected","worse-than-expected"],"synoniemen":["weak"],"uitleg":"disappointing sales.","zn":false},{"id":"WL-060","bundel":"Deel 1","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"neergang, terugval","zin":"Many firms struggled during the economic ___.","vorm":"","antwoord":"downturn","alt":["slowdown","crisis","recession","slump","decline"],"synoniemen":["slowdown"],"uitleg":"an economic downturn.","zn":false},{"id":"WL-061","bundel":"Deel 1","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"verlieslatend","zin":"The group will sell its ___ division.","vorm":"","antwoord":"loss-making","alt":["unprofitable","failing","struggling","ailing"],"synoniemen":["unprofitable"],"uitleg":"loss-making (+ company or division).","zn":false},{"id":"WL-062","bundel":"Deel 1","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"slecht, zwak","zin":"The CEO resigned after years of ___ performance.","vorm":"","antwoord":"poor","alt":["weak","bad","disappointing"],"synoniemen":["weak"],"uitleg":"poor performance / poor sales.","zn":false},{"id":"WL-063","bundel":"Deel 1","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"waarschuwing (winstwaarschuwing)","zin":"The retailer issued a profit ___ yesterday.","vorm":"","antwoord":"warning","alt":[],"synoniemen":[],"uitleg":"issue a profit(s) warning.","zn":false},{"id":"WL-064","bundel":"Deel 1","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"rood (verlieslatend: in the ___)","zin":"The company slipped into the ___ last year.","vorm":"","antwoord":"red","alt":[],"synoniemen":[],"uitleg":"in / into the red = met verlies; in the black = winst.","zn":false},{"id":"WL-065","bundel":"Deel 1","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"redding(s-)","zin":"Creditors approved a ___ plan for the airline.","vorm":"","antwoord":"rescue","alt":["restructuring","recovery","survival","turnaround","bailout"],"synoniemen":[],"uitleg":"a rescue plan.","zn":false},{"id":"WL-066","bundel":"Deel 1","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"herstructurering(s-)","zin":"The group unveiled a ___ plan to cut its debt.","vorm":"","antwoord":"restructuring","alt":["recovery","rescue","reorganisation","reorganization","turnaround"],"synoniemen":[],"uitleg":"a restructuring plan.","zn":false},{"id":"WL-067","bundel":"Deel 1","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"zonder ... vallen","zin":"The airline could ___ cash by March.","vorm":"","antwoord":"run out of","alt":[],"synoniemen":[],"uitleg":"run out of (time / money / oil / steam).","zn":false},{"id":"WL-068","bundel":"Deel 1","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"fors schrappen","zin":"The carmaker plans to ___ 6,000 jobs.","vorm":"","antwoord":"slash","alt":["cut","axe","shed","eliminate","scrap"],"synoniemen":["cut","axe"],"uitleg":"slash prices / costs / jobs.","zn":false},{"id":"WL-069","bundel":"Deel 1","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"vertragen","zin":"Growth is expected to ___ next year.","vorm":"","antwoord":"slow down","alt":["slow","ease","weaken","decelerate","moderate","cool"],"synoniemen":[],"uitleg":"to slow down (ww., twee woorden); a slowdown (zn.).","zn":false},{"id":"WL-070","bundel":"Deel 1","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"vertraging (zn.)","zin":"Economists warn of a ___ in investment.","vorm":"","antwoord":"slowdown","alt":["fall","drop","decline","downturn","slump"],"synoniemen":[],"uitleg":"a slowdown in (consumer spending): zn., één woord.","zn":false},{"id":"WL-071","bundel":"Deel 1","thema":"3 Crisis and cost-cutting","soort":"woord","nl":"zwak","zin":"___ sales in China hit profits.","vorm":"","antwoord":"weak","alt":["poor","lower","disappointing","slow","falling","sluggish"],"synoniemen":["poor"],"uitleg":"weak sales.","zn":false},{"id":"WL-072","bundel":"Deel 2","thema":"4 Upward trends","soort":"woord","nl":"hoogconjunctuur, sterke groei (zn.)","zin":"The country enjoyed a long property ___ in the 2000s.","vorm":"","antwoord":"boom","alt":[],"synoniemen":[],"uitleg":"a property boom; boom and bust.","zn":false},{"id":"WL-073","bundel":"Deel 2","thema":"4 Upward trends","soort":"woord","nl":"steeg (klom)","zin":"Shares ___ 2% to 450p.","vorm":"verleden tijd","antwoord":"climbed","alt":["rose","gained","increased","advanced","went up","jumped","added"],"synoniemen":["rose"],"uitleg":"(shares / prices) climbed ... %.","zn":false},{"id":"WL-074","bundel":"Deel 2","thema":"4 Upward trends","soort":"woord","nl":"steeg lichtjes (___ up)","zin":"Unemployment ___ up to 4.4% in May.","vorm":"verleden tijd","antwoord":"edged","alt":["ticked","crept","inched","moved"],"synoniemen":["ticked","inched"],"uitleg":"edge up / edge higher = een randje hoger.","zn":false},{"id":"WL-075","bundel":"Deel 2","thema":"4 Upward trends","soort":"woord","nl":"steeg (ging omhoog)","zin":"Interest rates ___ three times last year.","vorm":"verleden tijd","antwoord":"went up","alt":["rose","increased","climbed"],"synoniemen":["rose"],"uitleg":"(interest rates / prices) went up; go – went – gone.","zn":false},{"id":"WL-076","bundel":"Deel 2","thema":"4 Upward trends","soort":"woord","nl":"tempo","zin":"The economy is growing at a steady ___.","vorm":"","antwoord":"pace","alt":["rate"],"synoniemen":["rate"],"uitleg":"grow at a ... pace / rate.","zn":false},{"id":"WL-077","bundel":"Deel 2","thema":"4 Upward trends","soort":"woord","nl":"hoogtepunt (zn.)","zin":"Gold hit a record ___ of $2,500 an ounce.","vorm":"","antwoord":"high","alt":["peak"],"synoniemen":[],"uitleg":"a record high; a two-year high (zn.).","zn":false},{"id":"WL-078","bundel":"Deel 2","thema":"4 Upward trends","soort":"woord","nl":"bereikten","zin":"Shares ___ a record high on Monday.","vorm":"verleden tijd","antwoord":"hit","alt":["reached","touched","struck"],"synoniemen":["reached"],"uitleg":"hit a record high / record levels; hit – hit – hit.","zn":false},{"id":"WL-079","bundel":"Deel 2","thema":"4 Upward trends","soort":"woord","nl":"vergeleken met (een stijging ___ vorig jaar)","zin":"Sales showed a 12% increase ___ last year.","vorm":"","antwoord":"on","alt":["over","compared with","compared to"],"synoniemen":[],"uitleg":"an increase on (last year) = vergeleken met; an increase in = wat stijgt.","zn":false},{"id":"WL-080","bundel":"Deel 2","thema":"4 Upward trends","soort":"woord","nl":"stegen","zin":"Exports ___ by 7% in the first half.","vorm":"verleden tijd","antwoord":"increased","alt":["rose","grew","climbed","went up","jumped"],"synoniemen":["rose"],"uitleg":"(sales) increased by ... %.","zn":false},{"id":"WL-081","bundel":"Deel 2","thema":"4 Upward trends","soort":"woord","nl":"sprong (sterke stijging, zn.)","zin":"The bank reported a 30% ___ in earnings.","vorm":"","antwoord":"jump","alt":["rise","increase","surge","leap","gain"],"synoniemen":["surge","leap"],"uitleg":"a jump in (prices / earnings).","zn":false},{"id":"WL-082","bundel":"Deel 2","thema":"4 Upward trends","soort":"woord","nl":"sprongen omhoog","zin":"Shares ___ 15% on news of the deal.","vorm":"verleden tijd","antwoord":"jumped","alt":["soared","surged","rose","climbed","rocketed","leapt","leaped","gained"],"synoniemen":["surged"],"uitleg":"(sales / shares) jumped ... %.","zn":false},{"id":"WL-083","bundel":"Deel 2","thema":"4 Upward trends","soort":"woord","nl":"niveaus (recordniveau)","zin":"House prices are now at record ___.","vorm":"meervoud","antwoord":"levels","alt":["highs"],"synoniemen":["highs"],"uitleg":"at record levels; hit record levels.","zn":false},{"id":"WL-084","bundel":"Deel 2","thema":"4 Upward trends","soort":"woord","nl":"piek, hoogtepunt","zin":"Unemployment reached a ___ of 10% in 2010.","vorm":"","antwoord":"peak","alt":["high"],"synoniemen":["high"],"uitleg":"a peak of ... %; a peak in demand.","zn":false},{"id":"WL-085","bundel":"Deel 2","thema":"4 Upward trends","soort":"woord","nl":"kwartpunt (0,25 procentpunt)","zin":"The Bank announced a ___ rise in interest rates.","vorm":"","antwoord":"quarter-point","alt":["25-basis-point","0.25-point","quarter-percentage-point"],"synoniemen":[],"uitleg":"a quarter-point rise.","zn":false},{"id":"WL-086","bundel":"Deel 2","thema":"4 Upward trends","soort":"woord","nl":"stijging (prijsstijging = price ___)","zin":"Customers are angry about the latest price ___.","vorm":"","antwoord":"rise","alt":["increase","hike","rises","increases","hikes"],"synoniemen":["increase","hike"],"uitleg":"a price rise / a rate rise (zn.); rise ≠ raise.","zn":false},{"id":"WL-087","bundel":"Deel 2","thema":"4 Upward trends","soort":"woord","nl":"verhogen (iemand verhoogt iets)","zin":"The airline will ___ prices by 5% in April.","vorm":"","antwoord":"raise","alt":["increase","hike","put up","lift"],"synoniemen":["increase","put up"],"uitleg":"raise prices: met lijdend voorwerp; rise gebeurt vanzelf.","zn":false},{"id":"WL-088","bundel":"Deel 2","thema":"4 Upward trends","soort":"woord","nl":"steeg (vanzelf)","zin":"Sales ___ by 4% in the second quarter.","vorm":"verleden tijd","antwoord":"rose","alt":["increased","grew","climbed","went up","jumped"],"synoniemen":["increased"],"uitleg":"rose by ... %; rose to ...; rise – rose – risen.","zn":false},{"id":"WL-089","bundel":"Deel 2","thema":"4 Upward trends","soort":"woord","nl":"zijn de hoogte ingeschoten","zin":"Demand for chips has ___ this year.","vorm":"voltooid deelwoord","antwoord":"soared","alt":["surged","rocketed","jumped","risen","climbed","increased","grown","shot up","boomed","skyrocketed"],"synoniemen":["surged"],"uitleg":"(prices / shares / demand) soared.","zn":false},{"id":"WL-090","bundel":"Deel 2","thema":"4 Upward trends","soort":"woord","nl":"plotse piek (zn.)","zin":"There was a sudden ___ in sales after the advert.","vorm":"","antwoord":"spike","alt":["jump","surge","rise","increase","leap"],"synoniemen":["surge"],"uitleg":"a spike in sales.","zn":false},{"id":"WL-091","bundel":"Deel 2","thema":"4 Upward trends","soort":"woord","nl":"sterke stijging (zn.)","zin":"A ___ in oil prices hit airline shares.","vorm":"","antwoord":"surge","alt":["spike","jump","rise","increase","leap"],"synoniemen":["spike"],"uitleg":"a surge in (oil prices); prices surged.","zn":false},{"id":"WL-092","bundel":"Deel 2","thema":"4 Upward trends","soort":"woord","nl":"ongewijzigd","zin":"The share price was virtually ___ at the close.","vorm":"","antwoord":"unchanged","alt":["flat","steady","stable"],"synoniemen":["flat"],"uitleg":"remained unchanged; virtually unchanged.","zn":false},{"id":"WL-093","bundel":"Deel 2","thema":"4 Upward trends","soort":"woord","nl":"hoger (bijwoord: were ___ 8%)","zin":"Profits were ___ 8% on last year.","vorm":"","antwoord":"up","alt":["higher"],"synoniemen":[],"uitleg":"(sales / profits) were up ... %; up from ...; ≠ down.","zn":false},{"id":"WL-094","bundel":"Deel 2","thema":"5 Growth and recovery","soort":"woord","nl":"profiteren (___ from)","zin":"Exporters will ___ from the weaker pound.","vorm":"","antwoord":"benefit","alt":["profit","gain"],"synoniemen":["profit"],"uitleg":"benefit from = profiteren van.","zn":false},{"id":"WL-095","bundel":"Deel 2","thema":"5 Growth and recovery","soort":"woord","nl":"stimuleren, een duw geven","zin":"The tax cut should ___ consumer spending.","vorm":"","antwoord":"boost","alt":["increase","lift","stimulate","raise","support","encourage","drive"],"synoniemen":["stimulate"],"uitleg":"boost sales / profits / growth.","zn":false},{"id":"WL-096","bundel":"Deel 2","thema":"5 Growth and recovery","soort":"woord","nl":"scheppen (banen)","zin":"The new factory will ___ 2,000 jobs.","vorm":"","antwoord":"create","alt":["generate","add","provide"],"synoniemen":["generate"],"uitleg":"create jobs; job creation.","zn":false},{"id":"WL-097","bundel":"Deel 2","thema":"5 Growth and recovery","soort":"woord","nl":"herstel","zin":"Low interest rates are supporting the economic ___.","vorm":"","antwoord":"recovery","alt":["growth","upturn","expansion"],"synoniemen":["upturn"],"uitleg":"economic recovery.","zn":false},{"id":"WL-098","bundel":"Deel 2","thema":"5 Growth and recovery","soort":"woord","nl":"uitbreiding(s-)","zin":"The retailer has put its ___ plans on hold.","vorm":"","antwoord":"expansion","alt":["growth","investment"],"synoniemen":[],"uitleg":"expansion plans.","zn":false},{"id":"WL-099","bundel":"Deel 2","thema":"5 Growth and recovery","soort":"woord","nl":"snelgroeiend","zin":"The firm sells software in a ___ market.","vorm":"","antwoord":"fast-growing","alt":["booming","rapidly growing","expanding","growing","fast-expanding"],"synoniemen":["booming"],"uitleg":"fast-growing (koppelteken vóór een zn.).","zn":false},{"id":"WL-100","bundel":"Deel 2","thema":"5 Growth and recovery","soort":"woord","nl":"groei (groeicijfer = ___ rate)","zin":"China's ___ rate slowed to 4.5%.","vorm":"","antwoord":"growth","alt":[],"synoniemen":[],"uitleg":"growth rate; strong / steady growth.","zn":false},{"id":"WL-101","bundel":"Deel 2","thema":"5 Growth and recovery","soort":"woord","nl":"gezond","zin":"The company reported ___ growth in sales.","vorm":"","antwoord":"healthy","alt":["strong","solid","robust","steady","rapid","significant"],"synoniemen":["strong","solid"],"uitleg":"healthy growth / sales.","zn":false},{"id":"WL-102","bundel":"Deel 2","thema":"5 Growth and recovery","soort":"woord","nl":"verbeterd","zin":"Shares rose on the back of ___ performance in Asia.","vorm":"","antwoord":"improved","alt":["strong","stronger","better","solid","good"],"synoniemen":[],"uitleg":"improved performance.","zn":false},{"id":"WL-103","bundel":"Deel 2","thema":"5 Growth and recovery","soort":"woord","nl":"maken (winst)","zin":"The start-up hopes to ___ a profit next year.","vorm":"","antwoord":"make","alt":["turn","post","report","earn"],"synoniemen":["turn"],"uitleg":"make a profit (niet do, niet win).","zn":false},{"id":"WL-104","bundel":"Deel 2","thema":"5 Growth and recovery","soort":"woord","nl":"tempo (groeitempo = the ___ of growth)","zin":"The ___ of growth slowed in the third quarter.","vorm":"","antwoord":"pace","alt":["rate"],"synoniemen":["rate"],"uitleg":"the pace of growth.","zn":false},{"id":"WL-105","bundel":"Deel 2","thema":"5 Growth and recovery","soort":"woord","nl":"trok aan (___ up)","zin":"Demand ___ up in the spring.","vorm":"verleden tijd","antwoord":"picked","alt":[],"synoniemen":[],"uitleg":"(growth / demand) picked up = trok aan.","zn":false},{"id":"WL-106","bundel":"Deel 2","thema":"5 Growth and recovery","soort":"woord","nl":"opleving (zn.)","zin":"Economists expect a ___ in demand.","vorm":"","antwoord":"pick-up","alt":["upturn","rise","increase","recovery","rebound","improvement","upswing"],"synoniemen":["upturn"],"uitleg":"a pick-up in (demand): zn. met koppelteken.","zn":false},{"id":"WL-107","bundel":"Deel 2","thema":"5 Growth and recovery","soort":"woord","nl":"potentieel","zin":"Investors see huge ___ for growth in Africa.","vorm":"","antwoord":"potential","alt":["scope","room"],"synoniemen":["scope"],"uitleg":"potential for growth; growth potential.","zn":false},{"id":"WL-108","bundel":"Deel 2","thema":"5 Growth and recovery","soort":"woord","nl":"winstgevendheid","zin":"The airline expects to return to ___ next year.","vorm":"","antwoord":"profitability","alt":["profit","the black"],"synoniemen":["profit"],"uitleg":"return to profitability (zn.); profitable = bn.","zn":false},{"id":"WL-109","bundel":"Deel 2","thema":"5 Growth and recovery","soort":"woord","nl":"snel","zin":"The region has seen ___ growth in tourism.","vorm":"","antwoord":"rapid","alt":["strong","fast","robust","healthy","steady","significant","solid"],"synoniemen":[],"uitleg":"rapid growth.","zn":false},{"id":"WL-110","bundel":"Deel 2","thema":"5 Growth and recovery","soort":"woord","nl":"opveren, herstellen","zin":"Prices should ___ next year.","vorm":"","antwoord":"rebound","alt":["recover","rise","bounce back","pick up"],"synoniemen":["recover"],"uitleg":"rebound = recover.","zn":false},{"id":"WL-111","bundel":"Deel 2","thema":"5 Growth and recovery","soort":"woord","nl":"herstellen","zin":"The economy will take years to ___.","vorm":"","antwoord":"recover","alt":["rebound","bounce back"],"synoniemen":["rebound"],"uitleg":"recover = rebound; recovery = zn.","zn":false},{"id":"WL-112","bundel":"Deel 2","thema":"5 Growth and recovery","soort":"woord","nl":"traag, moeizaam","zin":"Growth remains ___ in the eurozone.","vorm":"","antwoord":"sluggish","alt":["slow","weak","subdued","modest","stagnant","anaemic","anemic","lacklustre","lackluster","tepid","fragile","soft"],"synoniemen":["slow","weak"],"uitleg":"sluggish growth / recovery.","zn":false},{"id":"WL-113","bundel":"Deel 2","thema":"5 Growth and recovery","soort":"woord","nl":"stabiel (bleef ___)","zin":"Inflation held ___ at 2%.","vorm":"","antwoord":"steady","alt":["stable","firm"],"synoniemen":["stable"],"uitleg":"held steady at = bleef stabiel op.","zn":false},{"id":"WL-114","bundel":"Deel 2","thema":"5 Growth and recovery","soort":"woord","nl":"sterk","zin":"The bank posted ___ earnings for the quarter.","vorm":"","antwoord":"strong","alt":["solid","robust","healthy","record","impressive","good","higher"],"synoniemen":["solid"],"uitleg":"strong growth / earnings / performance / sales.","zn":false},{"id":"WL-115","bundel":"Deel 2","thema":"5 Growth and recovery","soort":"woord","nl":"halen (doelstellingen)","zin":"The firm failed to ___ its targets.","vorm":"","antwoord":"meet","alt":["hit","reach","achieve"],"synoniemen":["hit"],"uitleg":"meet targets / hit targets.","zn":false},{"id":"WL-116","bundel":"Deel 2","thema":"5 Growth and recovery","soort":"woord","nl":"spoor (op schema: back on ___)","zin":"After a difficult year, the company is back on ___.","vorm":"","antwoord":"track","alt":[],"synoniemen":[],"uitleg":"(back) on track = terug op schema.","zn":false},{"id":"WL-117","bundel":"Deel 2","thema":"6 Forecasts and estimates","soort":"woord","nl":"overtrof","zin":"Results ___ expectations, sending shares higher.","vorm":"verleden tijd","antwoord":"beat","alt":["exceeded","surpassed","topped"],"synoniemen":["exceeded"],"uitleg":"beat expectations / forecasts; beat – beat – beaten.","zn":false},{"id":"WL-118","bundel":"Deel 2","thema":"6 Forecasts and estimates","soort":"woord","nl":"schattingen","zin":"Profits were below analysts' ___.","vorm":"meervoud","antwoord":"estimates","alt":["expectations","forecasts","predictions"],"synoniemen":["expectations"],"uitleg":"analysts' estimates.","zn":false},{"id":"WL-119","bundel":"Deel 2","thema":"6 Forecasts and estimates","soort":"woord","nl":"verwacht (passief)","zin":"The Fed is widely ___ to raise rates.","vorm":"voltooid deelwoord","antwoord":"expected","alt":["tipped","predicted","forecast","anticipated"],"synoniemen":[],"uitleg":"is / are widely expected to.","zn":false},{"id":"WL-120","bundel":"Deel 2","thema":"6 Forecasts and estimates","soort":"woord","nl":"onder (de verwachtingen)","zin":"Sales came in ___ expectations.","vorm":"","antwoord":"below","alt":["under"],"synoniemen":[],"uitleg":"below expectations = onder de verwachtingen.","zn":false},{"id":"WL-121","bundel":"Deel 2","thema":"6 Forecasts and estimates","soort":"woord","nl":"somber","zin":"The company gave a ___ outlook for 2026.","vorm":"","antwoord":"gloomy","alt":["bleak","weak","cautious","downbeat","pessimistic","grim","negative"],"synoniemen":["bleak"],"uitleg":"a gloomy outlook; prospects remain gloomy.","zn":false},{"id":"WL-122","bundel":"Deel 2","thema":"6 Forecasts and estimates","soort":"woord","nl":"bleef (achter bij: ___ short of)","zin":"Sales ___ short of forecasts.","vorm":"verleden tijd","antwoord":"fell","alt":[],"synoniemen":[],"uitleg":"fall short of (estimates / expectations / forecasts).","zn":false},{"id":"WL-123","bundel":"Deel 2","thema":"6 Forecasts and estimates","soort":"woord","nl":"voorspeld","zin":"Growth is ___ to slow next year.","vorm":"voltooid deelwoord","antwoord":"forecast","alt":["expected","predicted","projected","estimated"],"synoniemen":["predicted","projected"],"uitleg":"are forecast to; forecast – forecast – forecast (niet forecasted).","zn":false},{"id":"WL-124","bundel":"Deel 2","thema":"6 Forecasts and estimates","soort":"woord","nl":"waarschijnlijk","zin":"Prices are ___ to rise further.","vorm":"","antwoord":"likely","alt":["expected","set","poised","bound"],"synoniemen":["expected"],"uitleg":"is likely to (rise).","zn":false},{"id":"WL-125","bundel":"Deel 2","thema":"6 Forecasts and estimates","soort":"woord","nl":"in lijn met","zin":"Results were ___ market expectations.","vorm":"","antwoord":"in line with","alt":["consistent with","in keeping with"],"synoniemen":["consistent with"],"uitleg":"in line with (market expectations).","zn":false},{"id":"WL-126","bundel":"Deel 2","thema":"6 Forecasts and estimates","soort":"woord","nl":"verwachtingen (marktverwachtingen)","zin":"Profits beat market ___.","vorm":"meervoud","antwoord":"expectations","alt":["forecasts","estimates"],"synoniemen":["forecasts"],"uitleg":"market expectations.","zn":false},{"id":"WL-127","bundel":"Deel 2","thema":"6 Forecasts and estimates","soort":"woord","nl":"vooruitzicht (de algemene sfeer)","zin":"The earnings ___ for next year is positive.","vorm":"","antwoord":"outlook","alt":["picture","guidance"],"synoniemen":[],"uitleg":"economic / earnings / profit outlook; outlook = sfeer, forecast = getal.","zn":false},{"id":"WL-128","bundel":"Deel 2","thema":"6 Forecasts and estimates","soort":"woord","nl":"voorspellen","zin":"Analysts ___ that interest rates will fall.","vorm":"","antwoord":"predict","alt":["expect","forecast","believe","think","say","estimate","anticipate"],"synoniemen":["forecast"],"uitleg":"predict = forecast.","zn":false},{"id":"WL-129","bundel":"Deel 2","thema":"6 Forecasts and estimates","soort":"woord","nl":"blijft (nog af te wachten)","zin":"It ___ to be seen whether the deal will succeed.","vorm":"3e persoon enkelvoud (-s)","antwoord":"remains","alt":[],"synoniemen":[],"uitleg":"it remains to be seen whether ...","zn":false},{"id":"WL-130","bundel":"Deel 2","thema":"6 Forecasts and estimates","soort":"woord","nl":"zo goed als zeker (are ___ to)","zin":"Prices are ___ to rise in January.","vorm":"","antwoord":"set","alt":["expected","likely","due","poised","bound","forecast"],"synoniemen":[],"uitleg":"(prices are) set to rise / fall.","zn":false},{"id":"WL-131","bundel":"Deel 2","thema":"6 Forecasts and estimates","soort":"woord","nl":"speculatie, geruchten","zin":"Shares rose amid ___ of a takeover.","vorm":"","antwoord":"speculation","alt":["rumours","rumors","talk","reports"],"synoniemen":["rumours"],"uitleg":"amid speculation (ontelbaar).","zn":false},{"id":"WL-132","bundel":"Deel 2","thema":"6 Forecasts and estimates","soort":"woord","nl":"sterker dan verwacht","zin":"Shares rose after ___ growth.","vorm":"","antwoord":"stronger-than-expected","alt":["better-than-expected","faster-than-expected"],"synoniemen":["better-than-expected"],"uitleg":"a stronger-than-expected pace / growth (koppeltekens vóór een zn.).","zn":false},{"id":"WL-133","bundel":"Deel 2","thema":"6 Forecasts and estimates","soort":"woord","nl":"zwakker (___ than expected)","zin":"Exports were ___ than expected in May.","vorm":"","antwoord":"weaker","alt":["lower","worse","softer"],"synoniemen":["worse"],"uitleg":"weaker than expected.","zn":false},{"id":"WL-134","bundel":"Deel 2","thema":"7 Acronyms and cultural references","soort":"afkorting","nl":"algemene vergadering van aandeelhouders (AGM)","zin":"Shareholders will vote at the ___ (AGM) in May.","vorm":"","antwoord":"annual general meeting","alt":[],"synoniemen":[],"uitleg":"AGM = annual general meeting.","zn":false},{"id":"WL-135","bundel":"Deel 2","thema":"7 Acronyms and cultural references","soort":"afkorting","nl":"topman (CEO)","zin":"The ___ (CEO) resigned after the scandal.","vorm":"","antwoord":"chief executive officer","alt":[],"synoniemen":[],"uitleg":"CEO = chief executive officer.","zn":false},{"id":"WL-136","bundel":"Deel 2","thema":"7 Acronyms and cultural references","soort":"afkorting","nl":"Europese Centrale Bank (ECB)","zin":"The ___ (ECB) left interest rates unchanged.","vorm":"","antwoord":"European Central Bank","alt":[],"synoniemen":[],"uitleg":"ECB = European Central Bank.","zn":false},{"id":"WL-137","bundel":"Deel 2","thema":"7 Acronyms and cultural references","soort":"afkorting","nl":"bbp (GDP)","zin":"The country's ___ (GDP) grew by 2% last year.","vorm":"","antwoord":"gross domestic product","alt":[],"synoniemen":[],"uitleg":"GDP = gross domestic product.","zn":false},{"id":"WL-138","bundel":"Deel 2","thema":"7 Acronyms and cultural references","soort":"afkorting","nl":"beursintroductie (IPO)","zin":"The company raised $1bn in its ___ (IPO).","vorm":"","antwoord":"initial public offering","alt":[],"synoniemen":[],"uitleg":"IPO = initial public offering.","zn":false},{"id":"WL-139","bundel":"Deel 2","thema":"7 Acronyms and cultural references","soort":"afkorting","nl":"OESO (OECD)","zin":"The ___ (OECD) cut its growth forecast.","vorm":"","antwoord":"Organisation for Economic Co-operation and Development","alt":["Organization for Economic Co-operation and Development"],"synoniemen":[],"uitleg":"OECD = Organisation for Economic Co-operation and Development.","zn":false},{"id":"WL-140","bundel":"Deel 2","thema":"7 Acronyms and cultural references","soort":"afkorting","nl":"kartel van olie-exporterende landen (OPEC)","zin":"The ___ (OPEC) agreed to cut oil output.","vorm":"","antwoord":"Organization of the Petroleum Exporting Countries","alt":["Organisation of the Petroleum Exporting Countries","Organization of Petroleum Exporting Countries","Organisation of Petroleum Exporting Countries"],"synoniemen":[],"uitleg":"OPEC = Organization of the Petroleum Exporting Countries.","zn":false},{"id":"WL-141","bundel":"Deel 2","thema":"7 Acronyms and cultural references","soort":"afkorting","nl":"onderzoek en ontwikkeling (R&D)","zin":"The firm spends 15% of its revenue on ___ (R&D).","vorm":"","antwoord":"research and development","alt":[],"synoniemen":[],"uitleg":"R&D = research and development.","zn":false},{"id":"WL-142","bundel":"Deel 2","thema":"7 Acronyms and cultural references","soort":"afkorting","nl":"Amerikaanse beurswaakhond (SEC)","zin":"The ___ (SEC) is investigating the bank.","vorm":"","antwoord":"Securities and Exchange Commission","alt":[],"synoniemen":[],"uitleg":"SEC = Securities and Exchange Commission.","zn":false},{"id":"WL-143","bundel":"Deel 2","thema":"7 Acronyms and cultural references","soort":"afkorting","nl":"kmo (SME)","zin":"Every ___ (SME) needs access to finance.","vorm":"","antwoord":"small and medium-sized enterprise","alt":["small and medium enterprise","small and mid-sized enterprise","small or medium-sized enterprise"],"synoniemen":[],"uitleg":"SME = small and medium-sized enterprise.","zn":false},{"id":"WL-144","bundel":"Deel 2","thema":"7 Acronyms and cultural references","soort":"afkorting","nl":"btw (VAT)","zin":"All prices include ___ (VAT) at 21%.","vorm":"","antwoord":"value added tax","alt":[],"synoniemen":[],"uitleg":"VAT = value added tax.","zn":false},{"id":"WL-145","bundel":"Deel 2","thema":"7 Acronyms and cultural references","soort":"afkorting","nl":"Wereldhandelsorganisatie (WTO)","zin":"China joined the ___ (WTO) in 2001.","vorm":"","antwoord":"World Trade Organization","alt":["World Trade Organisation"],"synoniemen":[],"uitleg":"WTO = World Trade Organization.","zn":false},{"id":"WL-146","bundel":"Deel 2","thema":"7 Acronyms and cultural references","soort":"afkorting","nl":"Londense beurs (LSE)","zin":"The firm moved its listing to the ___ (LSE).","vorm":"","antwoord":"London Stock Exchange","alt":[],"synoniemen":[],"uitleg":"LSE = London Stock Exchange.","zn":false},{"id":"WL-147","bundel":"Deel 2","thema":"7 Acronyms and cultural references","soort":"cultuur","nl":"de winkelstraat; de Britse detailhandel","zin":"Retailers on the ___ had a bad Christmas.","vorm":"","antwoord":"High Street","alt":[],"synoniemen":[],"uitleg":"the High Street = de (Britse) detailhandel.","zn":false},{"id":"WL-148","bundel":"Deel 2","thema":"7 Acronyms and cultural references","soort":"cultuur","nl":"het financiële district van New York; de beleggerswereld","zin":"Traders on ___ reacted badly to the Fed's decision.","vorm":"","antwoord":"Wall Street","alt":[],"synoniemen":[],"uitleg":"Wall Street = de beurs en de beleggers in New York.","zn":false},{"id":"WL-149","bundel":"Deel 2","thema":"7 Acronyms and cultural references","soort":"cultuur","nl":"wettelijke feestdag (VK)","zin":"The banks are closed on Monday because it is a ___.","vorm":"","antwoord":"bank holiday","alt":["public holiday","national holiday"],"synoniemen":["public holiday"],"uitleg":"bank holiday (BrE) = public holiday.","zn":false},{"id":"WL-150","bundel":"Deel 1","thema":"2 Downward trends","soort":"woord","nl":"netto (nettoverlies = a ___ loss)","zin":"The group made a ___ loss of €40m last year.","vorm":"","antwoord":"net","alt":[],"synoniemen":[],"uitleg":"a net loss = nettoverlies; a loss of ...","zn":false}];
+const BYID = Object.fromEntries(ITEMS.map(i => [i.id, i]));
+const KEY = "beo_woordenlijst150_v1";
+
+// ---------- antwoordcontrole ----------
+function norm(s){
+  return (s||"").normalize("NFKC").toLowerCase()
+    .replace(/[‘’‛`´]/g,"'")
+    .replace(/[‐-―−]/g,"-")
+    .replace(/[.,!?;:]+$/,"")
+    .trim().replace(/\s+/g," ");
+}
+function key(s){ return norm(s).replace(/&/g," and ").replace(/[-\s']/g,""); }
+function judge(item, typed){
+  const k = key(typed);
+  if(!k) return {ok:false, empty:true};
+  if(k === key(item.antwoord)){
+    // zelfstandig naamwoord getypt als werkwoord met spatie (slow down, pick up, buy back)
+    const spatie = item.zn && norm(typed).includes(" ") && !norm(item.antwoord).includes(" ");
+    return {ok:true, alt:false, spatie};
+  }
+  for(const a of item.alt){ if(k === key(a)) return {ok:true, alt:true}; }
+  for(const g of (S.approved||[])){ if(g.id === item.id && key(g.typed) === k) return {ok:true, alt:true, own:true}; }
+  return {ok:false};
+}
+
+// ---------- opslag ----------
+let S = load();
+function load(){
+  try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && s.wrong){ s.approved = s.approved || []; s.synWrong = s.synWrong || {}; return s; } }catch(e){}
+  return {round:null, wrong:{}, approved:[], synWrong:{}};
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+// ---------- schermen ----------
+const $ = id => document.getElementById(id);
+function show(id){
+  for(const s of ["scrStart","scrQuiz","scrEnd","scrFout"]) $(s).classList.toggle("hidden", s!==id);
+  $("nFout").textContent = Object.keys(S.wrong).length + Object.keys(S.synWrong).length;
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function rich(s){ return esc(s).replace(/\*(.+?)\*/g, "<i>$1</i>"); }
+
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+function startRound(ids, label, random, synIds){
+  let q = random ? shuffle(ids.slice()) : ids.slice();
+  for(const s of (synIds||[])) q.splice(Math.floor(Math.random()*(q.length+1)), 0, "syn:" + s);
+  const initial = Object.fromEntries(q.map(e => [e, true]));
+  S.round = {label, total:q.length, mainTotal:ids.length, queue:q, initial, done:0, first:0,
+             seen:{}, wrongThisRound:{}, synMissedThisRound:{}, phase:"ask", last:null, syn:null, finished:false};
+  prepareTurn(); save(); renderQuestion(); show("scrQuiz");
+}
+
+function homeScreen(){
+  $("nAll").textContent = ITEMS.length;
+  $("nMM").textContent = ITEMS.filter(i=>i.bundel==="Deel 1").length;
+  $("nET").textContent = ITEMS.filter(i=>i.bundel==="Deel 2").length;
+  const r = S.round;
+  if(r && !r.finished){
+    $("resumeBox").classList.remove("hidden");
+    $("resumeInfo").textContent = `${r.label}: ${r.done} van ${r.total} gedaan, ${r.queue.length} nog in de wachtrij.`;
+  } else $("resumeBox").classList.add("hidden");
+  show("scrStart");
+}
+
+const isSyn = e => typeof e === "string" && e.startsWith("syn:");
+function headId(){ const h = S.round.queue[0]; return isSyn(h) ? h.slice(4) : h; }
+function cur(){ return BYID[headId()]; }
+
+// synoniemvraag later in de ronde: vertrekt van het bundelwoord
+function prepareTurn(){
+  const r = S.round; if(!r || !r.queue.length) return;
+  if(isSyn(r.queue[0])){
+    const it = cur();
+    r.phase = "synonly";
+    r.syn = {id: it.id, given: it.antwoord, targets: it.synoniemen.slice(), phase: "ask", revisit: true};
+  }
+}
+
+// ---------- synoniemen ----------
+function synTargets(it, typed){
+  const set = [it.antwoord, ...it.synoniemen];
+  const k = key(typed);
+  const rest = set.filter(w => key(w) !== k);
+  return rest.length === set.length ? set : rest;   // typte hij een gewoon alternatief, dan telt de hele set
+}
+function judgeSyn(syn, typed){
+  const k = key(typed);
+  if(!k) return false;
+  if(key(syn.given) === k) return false;              // hetzelfde woord nog eens telt niet
+  if(syn.targets.some(w => key(w) === k)) return true;
+  return (S.approved||[]).some(g => g.id === syn.id && g.soort === "synoniem" && key(g.typed) === k);
+}
+function synMissed(id){
+  const w = S.synWrong[id] || {count:0, laterCorrect:false};
+  w.count++; w.laterCorrect = false; S.synWrong[id] = w;
+  S.round.synMissedThisRound[id] = (S.round.synMissedThisRound[id]||0) + 1;
+}
+function queueSyn(id){
+  const r = S.round, e = "syn:" + id;
+  if(r.queue.indexOf(e, 1) !== -1) return false;
+  const gap = 5 + Math.floor(Math.random()*4);
+  r.queue.splice(Math.min(gap, r.queue.length), 0, e);
+  return true;
+}
+function checkSyn(){
+  const r = S.round; if(!r || !r.syn || r.syn.phase !== "ask") return;
+  const syn = r.syn, typed = $("synAnswer").value, ok = judgeSyn(syn, typed);
+  const all = syn.targets.map(w => `<b>${esc(w)}</b>`).join(" of ");
+  syn.typed = typed; syn.ok = ok; syn.phase = "fb";
+  if(ok){
+    if(S.synWrong[syn.id]) S.synWrong[syn.id].laterCorrect = true;
+    syn.html = `<div class="t">Juist</div>` + (syn.targets.length > 1 ? `<div>Synoniemen hier: ${all}</div>` : "");
+  } else {
+    synMissed(syn.id);
+    syn.queued = syn.revisit ? true : queueSyn(syn.id);
+    syn.html = `<div class="t">${key(typed) ? "Niet juist" : "Geen antwoord"}</div><div>Synoniem: ${all}</div>`
+             + (key(typed) ? `<div>Jij typte: <b>${esc(typed.trim())}</b></div>` : "")
+             + `<div class="muted" style="font-size:.9rem">Dit telt niet als fout op de hoofdvraag. Het synoniem komt later nog eens terug.</div>`;
+  }
+  save(); renderQuestion(); show("scrQuiz");
+}
+function skipSyn(){
+  const r = S.round; if(!r || !r.syn || r.syn.phase !== "ask") return;
+  const syn = r.syn;
+  syn.skipped = true; syn.phase = "fb"; syn.ok = true;   // geen straf; nu mag het synoniem getoond worden
+  syn.html = `<div class="t">Overgeslagen</div><div>Synoniem: ${syn.targets.map(w => `<b>${esc(w)}</b>`).join(" of ")}</div>`;
+  save(); renderQuestion();
+}
+function ownSyn(){
+  const r = S.round; if(!r || !r.syn || r.syn.phase !== "fb" || r.syn.ok) return;
+  const syn = r.syn;
+  S.approved.push({id: syn.id, antwoord: syn.targets.join(" / "), typed: syn.typed.trim(), soort: "synoniem", datum: new Date().toISOString()});
+  const w = S.synWrong[syn.id]; if(w){ w.count--; if(w.count <= 0) delete S.synWrong[syn.id]; }
+  const m = r.synMissedThisRound; if(m[syn.id]){ m[syn.id]--; if(m[syn.id] <= 0) delete m[syn.id]; }
+  if(syn.queued && !syn.revisit){ const i = r.queue.indexOf("syn:" + syn.id, 1); if(i !== -1) r.queue.splice(i, 1); }
+  syn.ok = true; syn.queued = false;
+  syn.html = `<div class="t">Goedgekeurd</div><div>Je synoniem <b>${esc(syn.typed.trim())}</b> telt als juist en staat in de lijst "door Oscar goedgekeurd".</div>`;
+  save(); renderQuestion(); show("scrQuiz");
+}
+
+function renderQuestion(){
+  const r = S.round, it = cur();
+  $("pDone").textContent = r.done; $("pTot").textContent = r.total;
+  $("pFirst").textContent = r.first; $("pQueue").textContent = r.queue.length;
+  $("pBar").style.width = (100*r.done/Math.max(1,r.total)) + "%";
+  const synOnly = r.phase === "synonly";
+  const soort = synOnly ? " · synoniemvraag"
+              : it.soort === "afkorting" ? " · schrijf de afkorting voluit"
+              : it.soort === "cultuur" ? " · culturele verwijzing" : "";
+  const synOpen = r.syn && r.syn.phase === "ask";   // themanaam kan het synoniem bevatten (Stock exchange, Growth and recovery)
+  $("qMeta").textContent = synOpen ? `${it.bundel}${synOnly ? " · synoniemvraag" : ""}`
+    : `${it.bundel} · ${it.thema}${soort}` + (!synOnly && (r.seen[it.id]||0) > (r.phase === "feedback" ? 1 : 0) ? " · herhaling" : "");
+  $("qNl").textContent = it.nl;
+  $("qZin").innerHTML = esc(it.zin).replace("___", '<span class="gap">?</span>');
+  if(it.vorm){ $("qVorm").textContent = "Vorm: " + it.vorm; $("qVorm").classList.remove("hidden"); }
+  else $("qVorm").classList.add("hidden");
+  // hoofdvraag
+  $("mainBox").classList.toggle("hidden", synOnly);
+  const inp = $("answer");
+  inp.value = r.phase === "feedback" && r.last ? r.last.typed : "";
+  inp.readOnly = r.phase === "feedback";
+  inp.className = r.phase === "feedback" && r.last ? (r.last.ok ? "ok" : "bad") : "";
+  const synAsk = r.syn && r.syn.phase === "ask";
+  $("btnCheck").classList.toggle("hidden", r.phase !== "ask");
+  $("btnNext").classList.toggle("hidden", !(r.phase === "feedback" && !synAsk) && !(synOnly && r.syn.phase === "fb"));
+  $("btnOwn").classList.toggle("hidden", !(r.phase === "feedback" && r.last && !r.last.ok));
+  const fb = $("fb");
+  // zolang de synoniemvraag openstaat: niets tonen dat het synoniem verklapt (uitleg, bundelwoord, alternatieven)
+  if(r.phase === "feedback" && r.last && synAsk)
+    fb.className = "fb ok", fb.innerHTML = `<div class="t">Juist</div><div class="muted" style="font-size:.9rem">De uitleg volgt na de synoniemvraag.</div>`;
+  else if(r.phase === "feedback" && r.last) fb.className = "fb " + (r.last.ok ? "ok":"bad"), fb.innerHTML = r.last.html;
+  else { fb.className = "fb"; fb.innerHTML = ""; }
+  // synoniemvraag
+  const sb = $("synBox");
+  sb.classList.toggle("hidden", !r.syn);
+  if(r.syn){
+    $("synQ").innerHTML = synOnly
+      ? `Synoniemvraag: welk ander woord past hier, naast <b>${esc(r.syn.given)}</b>?`
+      : `Juist! Ken je ook een synoniem? <span class="muted">Een ander woord dat hier past, naast <b>${esc(r.syn.given)}</b>.</span>`;
+    const si = $("synAnswer");
+    si.value = r.syn.phase === "fb" && !r.syn.skipped ? (r.syn.typed||"") : "";
+    si.readOnly = r.syn.phase === "fb";
+    si.className = r.syn.phase === "fb" && !r.syn.skipped ? (r.syn.ok ? "ok" : "bad") : "";
+    $("btnSynCheck").classList.toggle("hidden", !synAsk);
+    $("btnSynSkip").classList.toggle("hidden", !synAsk);
+    $("btnSynOwn").classList.toggle("hidden", !(r.syn.phase === "fb" && !r.syn.ok));
+    const sf = $("synFb");
+    if(r.syn.phase === "fb" && r.syn.html) sf.className = "fb " + (r.syn.skipped ? "" : (r.syn.ok ? "ok" : "bad")) + (r.syn.skipped ? " shown" : ""), sf.innerHTML = r.syn.html;
+    else { sf.className = "fb"; sf.innerHTML = ""; }
+  }
+  setTimeout(()=>{ (r.syn ? $("synAnswer") : inp).focus(); }, 30);
+}
+
+let autoTimer = null;
+function check(){
+  const r = S.round; if(!r || r.phase !== "ask") return;
+  const it = cur(), typed = $("answer").value;
+  const res = judge(it, typed);
+  if(res.empty){ $("answer").focus(); return; }
+  const firstTime = !r.seen[it.id];
+  r.seen[it.id] = (r.seen[it.id]||0) + 1;
+  let html;
+  if(res.ok){
+    if(firstTime) r.first++;
+    if(S.wrong[it.id]) S.wrong[it.id].laterCorrect = true;   // ooit fout, nu juist
+    html = `<div class="t">Juist</div>`
+         + (res.alt ? `<div>Ook goed. De bundel gebruikt: <b>${esc(it.antwoord)}</b></div>` : "")
+         + (res.spatie ? `<div class="note">Juist, maar als zelfstandig naamwoord schrijf je <i>${esc(it.antwoord)}</i> (één woord of met koppelteken).</div>` : "")
+         + `<div>${rich(it.uitleg)}</div>`;
+  } else {
+    r.wrongThisRound[it.id] = (r.wrongThisRound[it.id]||0) + 1;
+    const w = S.wrong[it.id] || {count:0, laterCorrect:false};
+    w.count++; w.laterCorrect = false; S.wrong[it.id] = w;
+    const alts = it.alt.length ? `<div class="muted" style="font-size:.9rem">Ook goed: ${it.alt.map(esc).join(", ")}</div>` : "";
+    html = `<div class="t">Niet juist</div>`
+         + `<div>Juist antwoord: <b>${esc(it.antwoord)}</b></div>`
+         + `<div>Jij typte: <b>${esc(typed.trim())}</b></div>${alts}`
+         + `<div style="margin-top:6px">${rich(it.uitleg)}</div>`;
+  }
+  r.last = {ok:res.ok, typed, html, firstTime};
+  r.phase = "feedback";
+  if(res.ok && it.synoniemen.length)
+    r.syn = {id: it.id, given: typed.trim(), targets: synTargets(it, typed), phase: "ask", revisit: false};
+  save(); renderQuestion(); show("scrQuiz");
+  clearTimeout(autoTimer);
+  if(res.ok && !r.syn) autoTimer = setTimeout(next, 2200);
+}
+
+function next(){
+  clearTimeout(autoTimer);
+  const r = S.round; if(!r) return;
+  if(r.syn && r.syn.phase === "ask") return;            // eerst de synoniemvraag (of Sla over)
+  const head = r.queue[0];
+  if(r.phase === "synonly"){
+    if(!r.syn || r.syn.phase !== "fb") return;
+    r.queue.shift();
+    if(!r.syn.ok && !r.syn.skipped){
+      const gap = 5 + Math.floor(Math.random()*4);
+      r.queue.splice(Math.min(gap, r.queue.length), 0, head);
+    } else if(r.initial[head]){ r.done++; delete r.initial[head]; }
+  } else {
+    if(r.phase !== "feedback") return;
+    r.queue.shift();
+    if(r.last && !r.last.ok){
+      const gap = 5 + Math.floor(Math.random()*4);   // 5 tot 8 vragen verder
+      r.queue.splice(Math.min(gap, r.queue.length), 0, head);
+    } else if(r.initial[head]){ r.done++; delete r.initial[head]; }
+  }
+  r.phase = "ask"; r.last = null; r.syn = null;
+  if(r.queue.length === 0){ r.finished = true; save(); endScreen(); return; }
+  prepareTurn(); save(); renderQuestion();
+}
+
+// "Mijn antwoord was ook juist": telt als juist, uit wachtrij en foutenlijst, en gelogd om na te kijken
+function ownCorrect(){
+  const r = S.round; if(!r || r.phase !== "feedback" || !r.last || r.last.ok) return;
+  const it = cur();
+  S.approved.push({id: it.id, antwoord: it.antwoord, typed: r.last.typed.trim(), datum: new Date().toISOString()});
+  const w = S.wrong[it.id];
+  if(w){ w.count--; if(w.count <= 0) delete S.wrong[it.id]; }
+  if(r.wrongThisRound[it.id]){ r.wrongThisRound[it.id]--; if(r.wrongThisRound[it.id] <= 0) delete r.wrongThisRound[it.id]; }
+  if(r.last.firstTime) r.first++;
+  r.last.ok = true;
+  r.last.html = `<div class="t">Goedgekeurd</div><div>Je antwoord <b>${esc(r.last.typed.trim())}</b> telt als juist en staat in de lijst "door Oscar goedgekeurd" om na te kijken.</div><div>De bundel gebruikt: <b>${esc(it.antwoord)}</b></div>`;
+  save(); renderQuestion(); show("scrQuiz");
+}
+
+function endScreen(){
+  const r = S.round;
+  const tot = r.mainTotal ?? r.total;
+  const pct = Math.round(100*r.first/Math.max(1,tot));
+  $("eScore").textContent = `${r.first} / ${tot} (${pct} %)`;
+  const nSyn = Object.keys(r.synMissedThisRound||{}).length;
+  $("eInfo").textContent = `juist bij de eerste poging · ${Object.keys(r.wrongThisRound).length} woorden minstens één keer fout · ${nSyn} synoniemen gemist`;
+  const ids = Object.keys(r.wrongThisRound);
+  $("eList").innerHTML = ids.length ? table(ids, id => r.wrongThisRound[id], false) : '<p class="muted">Geen enkele fout. Sterk.</p>';
+  const sids = Object.keys(r.synMissedThisRound||{});
+  $("eSynList").innerHTML = sids.length ? synTable(sids, id => r.synMissedThisRound[id], false) : '<p class="muted">Geen synoniemen gemist.</p>';
+  $("btnPractice2").disabled = Object.keys(S.wrong).length + Object.keys(S.synWrong).length === 0;
+  show("scrEnd");
+}
+
+function table(ids, countOf, withLater){
+  ids.sort((a,b)=>countOf(b)-countOf(a) || a.localeCompare(b));
+  let h = `<table><thead><tr><th>Woord</th><th>Betekenis</th><th>Fout</th>${withLater?"<th></th>":""}</tr></thead><tbody>`;
+  for(const id of ids){
+    const it = BYID[id]; if(!it) continue;
+    h += `<tr data-id="${id}"><td><b>${esc(it.antwoord)}</b><div class="muted" style="font-size:.8rem">${esc(it.bundel)}</div></td>`
+       + `<td>${esc(it.nl)}</td><td>${countOf(id)}×</td>`
+       + (withLater ? `<td>${S.wrong[id].laterCorrect ? '<span class="later">✓ later wel juist</span>' : ""}</td>` : "")
+       + `</tr>`;
+  }
+  return h + "</tbody></table>";
+}
+function synTable(ids, countOf, withLater){
+  ids.sort((a,b)=>countOf(b)-countOf(a) || a.localeCompare(b));
+  let h = `<table><thead><tr><th>Woord</th><th>Synoniem(en)</th><th>Gemist</th>${withLater?"<th></th>":""}</tr></thead><tbody>`;
+  for(const id of ids){
+    const it = BYID[id]; if(!it) continue;
+    h += `<tr data-syn="${id}"><td><b>${esc(it.antwoord)}</b><div class="muted" style="font-size:.8rem">${esc(it.nl)}</div></td>`
+       + `<td>${it.synoniemen.map(esc).join(", ")}</td><td>${countOf(id)}×</td>`
+       + (withLater ? `<td>${S.synWrong[id].laterCorrect ? '<span class="later">✓ later wel juist</span>' : ""}</td>` : "")
+       + `</tr>`;
+  }
+  return h + "</tbody></table>";
+}
+
+function foutScreen(){
+  const ids = Object.keys(S.wrong), sids = Object.keys(S.synWrong);
+  $("foutList").innerHTML = ids.length ? table(ids, id => S.wrong[id].count, true)
+    : '<p class="muted">Nog geen foute woorden.</p>';
+  $("synList").innerHTML = sids.length ? synTable(sids, id => S.synWrong[id].count, true)
+    : '<p class="muted">Nog geen gemiste synoniemen.</p>';
+  $("btnPractice").disabled = ids.length + sids.length === 0;
+  $("btnClearFout").disabled = ids.length + sids.length === 0;
+  show("scrFout");
+}
+
+function practiceWrong(){
+  const ids = Object.keys(S.wrong);
+  const sids = Object.keys(S.synWrong).filter(id => !S.wrong[id]);
+  if(!ids.length && !sids.length) return;
+  startRound(ids, `Foute woorden (${ids.length + sids.length})`, true, sids);
+}
+
+// ---------- events ----------
+$("btnStart").onclick = () => {
+  const set = document.querySelector('input[name=set]:checked').value;
+  const ids = ITEMS.filter(i => set === "all" || i.bundel === set).map(i => i.id);
+  const label = set === "all" ? `Alles (${ids.length})` : `${set} (${ids.length})`;
+  startRound(ids, label, $("optRandom").checked);
+};
+$("btnResume").onclick = () => { renderQuestion(); show("scrQuiz"); };
+$("btnCheck").onclick = check;
+$("btnNext").onclick = next;
+$("btnOwn").onclick = ownCorrect;
+$("btnSynCheck").onclick = checkSyn;
+$("btnSynSkip").onclick = skipSyn;
+$("btnSynOwn").onclick = ownSyn;
+$("btnRestart").onclick = () => {
+  if(confirm("Deze ronde stoppen en opnieuw beginnen? Je foutenlijst blijft bewaard.")){
+    clearTimeout(autoTimer); S.round = null; save(); homeScreen();
+  }
+};
+$("btnPractice").onclick = practiceWrong;
+$("btnPractice2").onclick = practiceWrong;
+$("btnHome").onclick = () => { S.round = null; save(); homeScreen(); };
+$("btnClearFout").onclick = () => { if(confirm("De hele foutenlijst wissen (ook de synoniemen)?")){ S.wrong = {}; S.synWrong = {}; save(); foutScreen(); } };
+$("tabFout").onclick = foutScreen;
+$("btnBack").onclick = $("tabTest").onclick = () => {
+  const r = S.round;
+  if(r && !r.finished){ renderQuestion(); show("scrQuiz"); }
+  else if(r && r.finished) endScreen();
+  else homeScreen();
+};
+function onEnter(){
+  const r = S.round; if(!r || $("scrQuiz").classList.contains("hidden")) return;
+  if(r.syn && r.syn.phase === "ask") return checkSyn();
+  if(r.phase === "ask") return check();
+  next();
+}
+for(const id of ["answer", "synAnswer"]){
+  $(id).addEventListener("keydown", e => {
+    if(e.key !== "Enter") return;
+    e.preventDefault(); e.stopPropagation();
+    if(!e.repeat) onEnter();
+  });
+}
+document.addEventListener("keydown", e => {
+  if(e.key !== "Enter" || e.repeat || e.target.tagName === "BUTTON") return;
+  const r = S.round;
+  if(r && (r.phase === "feedback" || r.phase === "synonly")){ e.preventDefault(); onEnter(); }
+});
+
+// ---------- start ----------
+(function init(){
+  const r = S.round;
+  if(r && !r.finished){ renderQuestion(); show("scrQuiz"); }
+  else homeScreen();
+})();
+</script>
+</body>
+</html>
