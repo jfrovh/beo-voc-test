@@ -60,6 +60,7 @@ th{color:var(--muted);font-weight:600;font-size:.85rem}
 .synbox{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
 .synq{font-weight:600;margin-bottom:10px}
 .synq .muted{font-weight:400;font-size:.9rem;display:block}
+.fb.shown{display:block;background:var(--chip);border-left:5px solid var(--line)}
 .hidden{display:none!important}
 </style>
 </head>
@@ -294,8 +295,10 @@ function checkSyn(){
 }
 function skipSyn(){
   const r = S.round; if(!r || !r.syn || r.syn.phase !== "ask") return;
-  r.syn.skipped = true; r.syn.phase = "fb"; r.syn.ok = true;
-  next();
+  const syn = r.syn;
+  syn.skipped = true; syn.phase = "fb"; syn.ok = true;   // geen straf; nu mag het synoniem getoond worden
+  syn.html = `<div class="t">Overgeslagen</div><div>Synoniem: ${syn.targets.map(w => `<b>${esc(w)}</b>`).join(" of ")}</div>`;
+  save(); renderQuestion();
 }
 function ownSyn(){
   const r = S.round; if(!r || !r.syn || r.syn.phase !== "fb" || r.syn.ok) return;
@@ -318,7 +321,9 @@ function renderQuestion(){
   const soort = synOnly ? " · synoniemvraag"
               : it.soort === "afkorting" ? " · schrijf de afkorting voluit"
               : it.soort === "cultuur" ? " · culturele verwijzing" : "";
-  $("qMeta").textContent = `${it.bundel} · ${it.thema}${soort}` + (!synOnly && (r.seen[it.id]||0) > (r.phase === "feedback" ? 1 : 0) ? " · herhaling" : "");
+  const synOpen = r.syn && r.syn.phase === "ask";   // themanaam kan het synoniem bevatten (Stock exchange, Growth and recovery)
+  $("qMeta").textContent = synOpen ? `${it.bundel}${synOnly ? " · synoniemvraag" : ""}`
+    : `${it.bundel} · ${it.thema}${soort}` + (!synOnly && (r.seen[it.id]||0) > (r.phase === "feedback" ? 1 : 0) ? " · herhaling" : "");
   $("qNl").textContent = it.nl;
   $("qZin").innerHTML = esc(it.zin).replace("___", '<span class="gap">?</span>');
   if(it.vorm){ $("qVorm").textContent = "Vorm: " + it.vorm; $("qVorm").classList.remove("hidden"); }
@@ -334,7 +339,10 @@ function renderQuestion(){
   $("btnNext").classList.toggle("hidden", !(r.phase === "feedback" && !synAsk) && !(synOnly && r.syn.phase === "fb"));
   $("btnOwn").classList.toggle("hidden", !(r.phase === "feedback" && r.last && !r.last.ok));
   const fb = $("fb");
-  if(r.phase === "feedback" && r.last) fb.className = "fb " + (r.last.ok ? "ok":"bad"), fb.innerHTML = r.last.html;
+  // zolang de synoniemvraag openstaat: niets tonen dat het synoniem verklapt (uitleg, bundelwoord, alternatieven)
+  if(r.phase === "feedback" && r.last && synAsk)
+    fb.className = "fb ok", fb.innerHTML = `<div class="t">Juist</div><div class="muted" style="font-size:.9rem">De uitleg volgt na de synoniemvraag.</div>`;
+  else if(r.phase === "feedback" && r.last) fb.className = "fb " + (r.last.ok ? "ok":"bad"), fb.innerHTML = r.last.html;
   else { fb.className = "fb"; fb.innerHTML = ""; }
   // synoniemvraag
   const sb = $("synBox");
@@ -346,12 +354,12 @@ function renderQuestion(){
     const si = $("synAnswer");
     si.value = r.syn.phase === "fb" && !r.syn.skipped ? (r.syn.typed||"") : "";
     si.readOnly = r.syn.phase === "fb";
-    si.className = r.syn.phase === "fb" ? (r.syn.ok ? "ok" : "bad") : "";
+    si.className = r.syn.phase === "fb" && !r.syn.skipped ? (r.syn.ok ? "ok" : "bad") : "";
     $("btnSynCheck").classList.toggle("hidden", !synAsk);
     $("btnSynSkip").classList.toggle("hidden", !synAsk);
     $("btnSynOwn").classList.toggle("hidden", !(r.syn.phase === "fb" && !r.syn.ok));
     const sf = $("synFb");
-    if(r.syn.phase === "fb" && r.syn.html) sf.className = "fb " + (r.syn.ok ? "ok" : "bad"), sf.innerHTML = r.syn.html;
+    if(r.syn.phase === "fb" && r.syn.html) sf.className = "fb " + (r.syn.skipped ? "" : (r.syn.ok ? "ok" : "bad")) + (r.syn.skipped ? " shown" : ""), sf.innerHTML = r.syn.html;
     else { sf.className = "fb"; sf.innerHTML = ""; }
   }
   setTimeout(()=>{ (r.syn ? $("synAnswer") : inp).focus(); }, 30);
